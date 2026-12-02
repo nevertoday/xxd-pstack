@@ -21,6 +21,8 @@
     title: [...el.children].map((c) => c.textContent.trim()).filter(Boolean).join(". "), el,
   }));
   const done = (p) => !!p.check && isDone(p.check);
+  // 一句界面文字：先看元素自己的 data-*，没有就看侧栏上的（有的站把这几句统一放在侧栏那个标签上）
+  const str = (el, k) => (el && el.dataset[k]) || nav.dataset[k] || "";
 
   const markDone = () => {
     for (const el of document.querySelectorAll("[data-check], [data-lesson-check]")) {
@@ -73,7 +75,7 @@
     const to = i < 0 ? null : !done(track[i]) ? track[i] : track.slice(i + 1).find((p) => !done(p));
     if (to) {
       cta.href = to.href;
-      cta.querySelector("span").textContent = (to === track[i] ? cta.dataset.resume : cta.dataset.next).replace("{title}", to.title);
+      cta.querySelector("span").textContent = str(cta, to === track[i] ? "resume" : "next").replace("{title}", to.title);
     }
   }
 
@@ -82,16 +84,18 @@
   if (reset) {
     const own = new RegExp("^" + P.replace(/[^\w-]/g, "") + "-(check|last|slot):");
     const mine = () => { try { return Object.keys(localStorage).filter((k) => own.test(k)); } catch { return []; } };
+    const label = reset.dataset.label || str(reset, "reset");
+    if (!reset.textContent.trim()) reset.textContent = label;
     reset.hidden = !mine().length;
     let armed = false;
     reset.addEventListener("click", () => {
-      if (!armed) { armed = true; reset.textContent = reset.dataset.sure; return; }
+      if (!armed) { armed = true; reset.textContent = str(reset, "sure"); return; }
       mine().forEach(drop);
-      reset.textContent = reset.dataset.cleared; reset.disabled = true;
+      reset.textContent = str(reset, "cleared"); reset.disabled = true;
       markDone();
       if (cta) { cta.href = cta.dataset.href; cta.querySelector("span").textContent = cta.dataset.label; }
     });
-    reset.addEventListener("blur", () => { if (armed && !reset.disabled) { armed = false; reset.textContent = reset.dataset.label; } });
+    reset.addEventListener("blur", () => { if (armed && !reset.disabled) { armed = false; reset.textContent = label; } });
   }
 
   // 卡住了贴给 AI 的那段话：这一页有检查点，就把每一条接进去（放在最后一句前面）。
