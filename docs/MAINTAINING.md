@@ -63,7 +63,7 @@ npm run build      # 输出到 dist/
   - 首页的大按钮：没来过是原来那句；来过以后，上次那页没做完就是「接着上次」，做完了就是它后面第一个没做完的。首页新手三课下面有一行小字「清掉我的学习记录」，有记录才出现，点两次才清。各语言的进度互不串。
   - **卡住了，贴给 AI**：每一课、每一步、每篇 How-to 末尾自动带一个折叠块（`src/components/AskAgent.astro`）：页面标题、地址、这一页的 `tldr`，有检查点的页再带上每一条。所以 `tldr` 要写成「这一页做成什么」。
   - **可以改的空**：`Copy` 的 `code` 里用 `[[…]]` 括起来的字，页面上带虚线，读者可以换成自己的话再复制。组件已经支持，**正文里还没有用**；要用的话 10 种语言同一个 `id` 的空个数要一样。
-  - 这一批界面文字（`progress`、`askAgent`、`copy.titleSlots`、`copy.slot`，每种语言 13 句）的另外 8 种语言**是 Claude 直接翻的，没有走 Gemini**：当时机器上 worker 已满，不能再起 agy。用词对过各语言的术语表（「卡住了」那句用的是术语表里的说法），`l10n check` 全过。下次跑 Gemini 时顺手把这 13 句过一遍。翻完由另一个 Claude 对照 `docs/l10n` 的风格要求和各语言术语表独立审了一轮（在 pstack 仓库里审的），改了 6 种语言里的问题：法语补上冒号、问号前的不换行空格，韩语改成해요体，俄语去掉分性别的词，德语、阿拉伯语、葡语各一处。
+  - 这一批界面文字（`progress`、`askAgent`、`copy.titleSlots`、`copy.slot`，每种语言 13 句）的另外 8 种语言**是 Claude 直接翻的，没有走 Gemini**：当时机器上 worker 已满，不能再起 agy。用词对过各语言的术语表（「卡住了」那句用的是术语表里的说法），`l10n check` 全过。Gemini 那一遍还欠着（2026-12-02 等了四个多小时，别的批次一直占着 40 多个 worker）。任务说明已经写好：worker 空出来以后跑 `agy -p "$(cat docs/l10n/briefs/2026-12-progress-strings.md)" --model gemini-4-neon-xhigh`，它把 8 种语言的 13 句从英文重新翻一遍，写到 `/Volumes/Base512/tmp/gemini-ui-strings.json`；拿它和现在的 `ui.json` 逐句对照后再定稿，`progress` 那 6 句定了以后同步到 Keyboard Maestro、Grok Bot、Saily、Apple ID 地区四个站。翻完由另一个 Claude 对照 `docs/l10n` 的风格要求和各语言术语表独立审了一轮（在 pstack 仓库里审的），改了 6 种语言里的问题：法语补上冒号、问号前的不换行空格，韩语改成해요体，俄语去掉分性别的词，德语、阿拉伯语、葡语各一处。
   - 这套做法先在 Orca 教程站试的，取舍和量到的数字在 `../xxd-orca/docs/plans/lively-experience.md`。
 - **搜索**（⌘K）自动收录主线每一步、每篇 How-to、每个技能、每个 Wiki 条目和每条常见问题，正文按小节做全文搜索。
 - **界面文字**（顶栏、侧栏、页面框架、组件里固定的字）只改 `src/data/ui.js`：中文、英文各一份，另外 8 种语言照 `en` 的结构翻在 `src/l10n/<语言>/ui.json`。改完 `node scripts/l10n.mjs export`。
