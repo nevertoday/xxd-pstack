@@ -308,7 +308,7 @@
   "copy": {
     "title": "Zum Kopieren",
     "copy": "Kopieren",
-    "titleSlots": "Ersetze die gestrichelten Stellen durch deine eigenen Worte, dann kopieren",
+    "titleSlots": "Ersetze die gestrichelten Stellen durch deine eigenen Worte und kopiere dann",
     "slot": "Bearbeitbar: Trag hier deine eigenen Worte ein"
   },
   "progress": {

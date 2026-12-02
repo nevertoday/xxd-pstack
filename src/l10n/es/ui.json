@@ -308,7 +308,7 @@
   "copy": {
     "title": "Copia esto",
     "copy": "Copiar",
-    "titleSlots": "Cambia las partes con línea discontinua por tus propias palabras y luego copia",
+    "titleSlots": "Cambia las partes con línea discontinua por tus propias palabras y luego cópialo",
     "slot": "Editable: escribe aquí tus propias palabras"
   },
   "progress": {
