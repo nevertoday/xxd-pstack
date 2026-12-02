@@ -307,7 +307,24 @@
   },
   "copy": {
     "title": "Copie isto",
-    "copy": "Copiar"
+    "copy": "Copiar",
+    "titleSlots": "Troque as partes tracejadas pelas suas próprias palavras e depois copie",
+    "slot": "Editável: escreva aqui com as suas palavras"
+  },
+  "progress": {
+    "done": "Concluído",
+    "resume": "Continue de onde parou: {title}",
+    "next": "A seguir: {title}",
+    "reset": "Apagar meu progresso",
+    "resetSure": "Clique de novo para apagar",
+    "resetDone": "Progresso apagado."
+  },
+  "askAgent": {
+    "summary": "Travou? Peça para a sua IA verificar",
+    "lead": "Cole este texto na IA com que você está trabalhando. Ela vai descobrir até onde você chegou e depois dizer o que fazer em seguida.",
+    "title": "Cole na sua IA",
+    "checks": "Quando esta página estiver concluída, tudo isto deve ser verdade:",
+    "prompt": "Estou seguindo um tutorial do pstack e travei. A página é \"{title}\": {url} (se não conseguir abrir, use as informações abaixo)\nO que esta página pretende deixar pronto: {tldr}\nNão altere nenhum arquivo ainda. Veja o meu projeto e como o pstack está instalado, e me diga em que passo eu cheguei, o que está diferente do tutorial e o que devo fazer em seguida. Se não der para saber, pergunte para mim."
   },
   "cmd": {
     "done": "Comando copiado",

@@ -2,6 +2,7 @@
 // 主线教程的一步：进度、标题、预计时间，正文，上一步 / 下一步
 import Site from "./Site.astro";
 import Feedback from "../components/Feedback.astro";
+import AskAgent from "../components/AskAgent.astro";
 import { STEPS, stepHref, langOf, t } from "../data/nav.js";
 import { ui } from "../data/ui.js";
 import { fmt } from "../l10n/load.js";
@@ -27,6 +28,7 @@ const page = lang === "zh" ? `第 ${s.n} 步 ${title}` : lang === "en" ? `Step $
     </div>
   </header>
   <article class="xxd-prose"><slot /></article>
+  <AskAgent title={fmt(T.head, v)} tldr={frontmatter.tldr} />
   <Feedback page={page} />
   <nav class="prevnext" aria-label={T.nav}>
     {prev && (prev.ready

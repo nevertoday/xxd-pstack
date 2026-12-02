@@ -307,7 +307,24 @@
   },
   "copy": {
     "title": "À copier",
-    "copy": "Copier"
+    "copy": "Copier",
+    "titleSlots": "Remplacez les passages en pointillés par vos propres mots, puis copiez",
+    "slot": "Modifiable : mettez-y vos propres mots"
+  },
+  "progress": {
+    "done": "Terminé",
+    "resume": "Reprendre où vous en étiez : {title}",
+    "next": "À suivre : {title}",
+    "reset": "Effacer ma progression",
+    "resetSure": "Cliquez encore une fois pour effacer",
+    "resetDone": "Progression effacée."
+  },
+  "askAgent": {
+    "summary": "Un blocage ? Demandez à votre IA de regarder",
+    "lead": "Collez ce texte dans l'IA avec laquelle vous travaillez. Elle verra d'abord où vous en êtes, puis vous dira quoi faire ensuite.",
+    "title": "À coller dans votre IA",
+    "checks": "Une fois cette page terminée, chacun de ces points doit être vrai :",
+    "prompt": "Je suis un tutoriel pstack et je suis bloqué. La page est « {title} » : {url} (si tu ne peux pas l'ouvrir, fie-toi à ce qui suit)\nCe que cette page doit permettre d'obtenir : {tldr}\nNe modifie aucun fichier pour l'instant. Regarde mon projet et la façon dont pstack est installé, puis dis-moi à quelle étape j'en suis, ce qui diffère du tutoriel et ce que je dois faire ensuite. Si tu ne peux pas le savoir, demande-moi."
   },
   "cmd": {
     "done": "Commande copiée",

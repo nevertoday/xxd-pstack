@@ -307,7 +307,24 @@
   },
   "copy": {
     "title": "Zum Kopieren",
-    "copy": "Kopieren"
+    "copy": "Kopieren",
+    "titleSlots": "Ersetze die gestrichelten Stellen durch deine eigenen Worte, dann kopieren",
+    "slot": "Bearbeitbar: Trag hier deine eigenen Worte ein"
+  },
+  "progress": {
+    "done": "Erledigt",
+    "resume": "Mach weiter, wo du aufgehört hast: {title}",
+    "next": "Als Nächstes: {title}",
+    "reset": "Meinen Fortschritt löschen",
+    "resetSure": "Zum Löschen noch einmal klicken",
+    "resetDone": "Fortschritt gelöscht."
+  },
+  "askAgent": {
+    "summary": "Kommst du nicht weiter? Lass deine KI nachsehen",
+    "lead": "Füge diesen Text in die KI ein, mit der du gerade arbeitest. Sie stellt zuerst fest, wie weit du gekommen bist, und sagt dir dann, was als Nächstes zu tun ist.",
+    "title": "In deine KI einfügen",
+    "checks": "Wenn diese Seite erledigt ist, sollte jeder dieser Punkte zutreffen:",
+    "prompt": "Ich arbeite ein pstack-Tutorial durch und komme nicht weiter. Die Seite heißt „{title}“: {url} (falls du sie nicht öffnen kannst, halte dich an das Folgende)\nWas mit dieser Seite erreicht werden soll: {tldr}\nÄndere noch keine Dateien. Sieh dir mein Projekt und die pstack-Installation an und sag mir dann, bei welchem Schritt ich bin, was vom Tutorial abweicht und was ich als Nächstes tun soll. Wenn du es nicht erkennen kannst, frag mich."
   },
   "cmd": {
     "done": "Befehl kopiert",

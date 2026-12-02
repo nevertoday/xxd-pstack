@@ -307,7 +307,24 @@
   },
   "copy": {
     "title": "Copy this",
-    "copy": "Copy"
+    "copy": "Copy",
+    "titleSlots": "Change the dashed parts to your own words, then copy",
+    "slot": "Editable: put your own words here"
+  },
+  "progress": {
+    "done": "Done",
+    "resume": "Pick up where you left off: {title}",
+    "next": "Up next: {title}",
+    "reset": "Clear my progress",
+    "resetSure": "Click again to clear it",
+    "resetDone": "Progress cleared."
+  },
+  "askAgent": {
+    "summary": "Stuck? Have your AI look into it",
+    "lead": "Paste this to the AI you're working with. It will work out how far you got, then tell you what to do next.",
+    "title": "Paste to your AI",
+    "checks": "When this page is done, each of these should be true:",
+    "prompt": "I'm following a pstack tutorial and I'm stuck. The page is \"{title}\": {url} (if you can't open it, go by what follows)\nWhat this page is meant to get done: {tldr}\nDon't change any files yet. Look at my project and at how pstack is installed, then tell me which step I've reached, what differs from the tutorial, and what I should do next. If you can't tell, ask me."
   },
   "cmd": {
     "done": "Command copied",

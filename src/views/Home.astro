@@ -8,6 +8,8 @@ import { ui } from "../data/ui.js";
 import { fmt } from "../l10n/load.js";
 
 const lang = langOf(Astro.url.pathname);
+// 学习进度的几句话（首页按钮「接着上次」、清掉记录）；逻辑在 public/progress.js
+const PG = ui(lang).progress;
 // 文字在 src/data/ui.js 的 home（另外 8 种语言在 src/l10n/<语言>/ui.json）；还不是全站的语言，完整教程链到英文版
 const S = ui(lang);
 const C = S.home;
@@ -20,7 +22,7 @@ const headings = [["h-pain", C.painH], ["h-diff", C.diffH], ["h-lessons", C.less
     <h1>{C.h1}</h1>
     <p class="home__lead">{C.lead[0]}<mark>{C.lead[1]}</mark>{C.lead[2]}</p>
     <div class="home__cta">
-      <a class="xxd-btn" data-variant="primary" href={lessonHref(LESSONS[0], lang)}>{C.cta}<i data-xxd-icon="ArrowRight" data-size="16"></i></a>
+      <a class="xxd-btn" data-variant="primary" id="home-cta" href={lessonHref(LESSONS[0], lang)} data-href={lessonHref(LESSONS[0], lang)} data-label={C.cta} data-resume={PG.resume} data-next={PG.next}><span>{C.cta}</span><i data-xxd-icon="ArrowRight" data-size="16"></i></a>
       <a class="xxd-btn" data-variant="ghost" href={stepHref(STEPS[0], fl)} hreflang={fl === lang ? undefined : fl}>{C.ctaFull}</a>
     </div>
     <p class="home__note">{C.ctaNote}</p>
@@ -54,6 +56,7 @@ const headings = [["h-pain", C.painH], ["h-diff", C.diffH], ["h-lessons", C.less
           </li>
         ))}
       </ol>
+      <button class="progress-reset" id="progress-reset" type="button" hidden data-label={PG.reset} data-sure={PG.resetSure} data-cleared={PG.resetDone}>{PG.reset}</button>
     </section>
 
     <section aria-labelledby="h-fit">

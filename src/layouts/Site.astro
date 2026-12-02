@@ -51,6 +51,8 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const cur = (href) => (href.replace(/\/$/, "") || "/") === path;
 // 搜索关键词去掉行内标记（**粗体**、==荧光笔==、++粗墨线++）
 const plain = (x) => x.replace(/\*\*|==|\+\+/g, "");
+// 检查点的存储键：和 Checkpoint.astro 一样，中文不带前缀，其他语言带（各语言的进度互不串）。完整教程每一步的检查点 id 固定是 s<n>
+const ck = (id) => (lang === "zh" ? id : `${lang}-${id}`);
 const toc = headings.filter((h) => h.depth === 2); // 只列二级标题：标签页里的小标题不进目录
 // 搜索：主线每一步、每篇 How-to、每个技能、每个 Wiki 条目、每条常见问题（xxd 的命令面板，⌘K 打开）
 const searchIndex = JSON.stringify([
@@ -148,7 +150,7 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
     </header>
 
     <div class="site-body">
-      <nav class="xxd-sidebar site-nav" id="site-nav" aria-label={L.navLabel}>
+      <nav class="xxd-sidebar site-nav" id="site-nav" aria-label={L.navLabel} data-done-label={ui(lang).progress.done}>
         <div class="xxd-sidebar__body">
           <section class="xxd-sidebar__group">
             <h2 class="xxd-sidebar__label">{L.start}</h2>
@@ -157,7 +159,7 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
           <section class="xxd-sidebar__group">
             <h2 class="xxd-sidebar__label">{L.lessons}</h2>
             {LESSONS.map((s) => (
-              <a class="xxd-sidebar__item" href={lessonHref(s, lang)} aria-current={cur(lessonHref(s, lang)) ? "page" : undefined}>
+              <a class="xxd-sidebar__item" href={lessonHref(s, lang)} aria-current={cur(lessonHref(s, lang)) ? "page" : undefined} data-track={`lesson-${s.n}`}>
                 <span class="site-nav__num">{s.n}</span><span>{t(s, "title", lang)}</span>
               </a>
             ))}
@@ -176,7 +178,7 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
           <section class="xxd-sidebar__group">
             <h2 class="xxd-sidebar__label">{L.main}</h2>
             {STEPS.map((s) => s.ready ? (
-              <a class="xxd-sidebar__item" href={stepHref(s, lang)} aria-current={cur(stepHref(s, lang)) ? "page" : undefined}>
+              <a class="xxd-sidebar__item" href={stepHref(s, lang)} aria-current={cur(stepHref(s, lang)) ? "page" : undefined} data-track={`s${s.n}`} data-check={ck(`s${s.n}`)}>
                 <span class="site-nav__num">{s.n}</span><span>{t(s, "title", lang)}</span>
               </a>
             ) : (
@@ -320,23 +322,9 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
         scrim.addEventListener("click", () => toggle(false));
         nav.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.hasAttribute("data-open")) { e.preventDefault(); toggle(false); } });
 
-        // 检查点：打勾只存在这个浏览器里；存不了（无痕、禁用存储）也照常能勾
-        for (const box of document.querySelectorAll("[data-checkpoint]")) {
-          const key = "xxd-pstack-check:" + box.dataset.checkpoint;
-          const inputs = [...box.querySelectorAll("input[type=checkbox]")];
-          const done = box.querySelector(".checkpoint__done");
-          let saved = [];
-          try { saved = JSON.parse(localStorage.getItem(key) || "[]"); } catch {}
-          inputs.forEach((el, i) => { el.checked = !!saved[i]; });
-          const update = () => {
-            const all = inputs.every((el) => el.checked);
-            if (done) done.hidden = !all;
-            try { localStorage.setItem(key, JSON.stringify(inputs.map((el) => el.checked))); } catch {}
-          };
-          inputs.forEach((el) => el.addEventListener("change", update));
-          update();
-        }
+        // 检查点、学习进度、可以改的空、贴给 AI 的那段话：在 public/progress.js
       })();
     </script>
+    <script is:inline src={asset("progress.js")}></script>
   </body>
 </html>

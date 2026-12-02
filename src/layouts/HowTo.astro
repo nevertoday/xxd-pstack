@@ -2,6 +2,7 @@
 // How-to 一篇：面包屑、标题、适用于谁、正文、同类文章
 import Site from "./Site.astro";
 import Feedback from "../components/Feedback.astro";
+import AskAgent from "../components/AskAgent.astro";
 import { HOWTO_FLAT, howtoHref, stepHref, STEPS, link, langOf, t } from "../data/nav.js";
 import { ui } from "../data/ui.js";
 import { fmt } from "../l10n/load.js";
@@ -29,6 +30,7 @@ const page = lang === "zh" || lang === "en" ? `How-to: ${title}` : `[${lang}] Ho
     </div>
   </header>
   <article class="xxd-prose"><slot /></article>
+  <AskAgent title={title} tldr={frontmatter.tldr} />
   <Feedback page={page} />
   {sameGroup.length > 0 && (
     <nav class="related" aria-label={T.related}>
