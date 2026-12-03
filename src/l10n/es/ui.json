@@ -324,7 +324,7 @@
     "lead": "Pega este texto en la IA con la que estás trabajando. Primero averiguará hasta dónde llegaste y luego te dirá qué hacer a continuación.",
     "title": "Pégaselo a tu IA",
     "checks": "Cuando esta página esté terminada, todo esto debería cumplirse:",
-    "prompt": "Estoy siguiendo un tutorial de pstack y me he atascado. La página es «{title}»: {url} (si no puedes abrirla, guíate por lo que sigue)\nLo que se busca conseguir en esta página: {tldr}\nNo cambies ningún archivo todavía. Revisa mi proyecto y cómo está instalado pstack, y dime a qué paso he llegado, en qué se diferencia de lo que dice el tutorial y qué debería hacer ahora. Si no puedes saberlo, pregúntame."
+    "prompt": "Estoy siguiendo un tutorial de pstack y me atasqué. La página es «{title}»: {url} (si no puedes abrirla, guíate por lo que sigue)\nLo que esta página busca lograr: {tldr}\nTodavía no cambies ningún archivo. Revisa mi proyecto y cómo está instalado pstack, y luego dime a qué paso llegué, en qué se diferencia del tutorial y qué debo hacer a continuación. Si no puedes saberlo, pregúntame."
   },
   "cmd": {
     "done": "Comando copiado",
