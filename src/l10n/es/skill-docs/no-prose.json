@@ -1,0 +1,84 @@
+{
+  "description": "Audita la prosa sin estructura dirigida a agentes, sustituye las reglas que se pueden hacer cumplir por código, tipos, lints y tests, y poda el texto restante mediante una comparación por eliminación a ciegas. Úsala para /no-prose.",
+  "brief": {
+    "compare": [
+      {
+        "without": "La IA recorta algunos párrafos a ojo y acorta las frases largas.",
+        "with": "La skill clasifica cada afirmación: borra lo que repite el código y convierte lo que puede en lints o tests."
+      },
+      {
+        "without": "La IA deja el texto antiguo junto a la comprobación nueva.",
+        "with": "La skill confirma que la comprobación nueva falla ante una infracción real y solo entonces borra el texto antiguo por completo."
+      },
+      {
+        "without": "La IA dice «ahora está más claro» y se detiene.",
+        "with": "La skill pone a prueba el texto restante en tres variantes y borra lo que no alcanza un umbral fijado de antemano."
+      }
+    ],
+    "intro": "La skill conserva solo el texto que demuestra su valor en una prueba a ciegas. El alcance es todo el repositorio, salvo que indiques carpetas o archivos.",
+    "sections": [
+      "La skill enumera cada archivo de instrucciones escrito para la IA con su tamaño y clasifica cada afirmación: repite código, comprobable por máquina o decisión de criterio.",
+      "La skill borra las afirmaciones que repiten código, convierte las comprobables en tipos, lints o tests, comprueba que fallen y después borra el texto. Las reglas de seguridad se quedan hasta que código real las haga cumplir.",
+      "Pone a prueba lo que queda en tres variantes (completa, solo dominio y casi nada), con 3 ejecuciones cada una, la regla de poda fijada antes y calificación a ciegas.",
+      "Presenta la tabla de resultados y los archivos que nunca se abrieron, borra lo que no alcanzó el umbral y convierte los fallos repetidos en tests o lints."
+    ]
+  },
+  "lessons": [
+    {
+      "quote": "Verify each new check fails on a real violation, then delete the replaced prose completely.",
+      "quoteTr": "Verifica que cada comprobación nueva falle ante una infracción real y luego borra por completo la prosa sustituida.",
+      "title": "Comprueba que falle y luego borra el texto",
+      "does": "Después de convertir una regla en un lint o un test, la IA incumple la regla a propósito una vez, observa que la comprobación falla y solo entonces borra el texto antiguo.",
+      "why": "Una comprobación que nadie ha visto fallar podría no dispararse nunca. Verla fallar una vez es lo que hace seguro borrar el texto.",
+      "try": "Cuando pidas un test, escribe: «Muéstrame primero cómo falla este test con el código antiguo y luego arréglalo»."
+    },
+    {
+      "quote": "Never leave duplicate prose beside the check.",
+      "quoteTr": "Nunca dejes prosa duplicada junto a la comprobación.",
+      "title": "Mantén cada regla en un solo lugar",
+      "does": "En cuanto una regla se convierte en comprobación, el archivo de instrucciones deja de repetirla.",
+      "why": "Cuando lo mismo vive en dos sitios, uno se queda desactualizado y la IA no sabe de cuál fiarse.",
+      "try": "Después de cambiar una configuración, dile a la IA: «Borra los párrafos de documentación que repiten esta configuración y deja una sola línea que apunte al archivo»."
+    },
+    {
+      "quote": "Pre-register the prune rule before running any arm.",
+      "quoteTr": "Registra de antemano la regla de poda antes de ejecutar ninguna variante.",
+      "title": "Fija el umbral antes de mirar",
+      "does": "Antes de ejecutar la comparación, la IA anota cuántos puntos cuentan como mejora y luego poda siguiendo esa línea.",
+      "why": "Si fijas el umbral después de ver los resultados, tanto las personas como las IA encuentran razones para conservar lo que les gusta.",
+      "try": "Cuando la IA pruebe un cambio, escribe: «Anota primero qué resultado cuenta como éxito, luego ejecútalo y juzga según eso»."
+    },
+    {
+      "quote": "Distinguish files the agent actually opened from files merely sitting in the system prompt",
+      "quoteTr": "Distingue los archivos que el agente abrió realmente de los archivos que solo estaban en el prompt del sistema",
+      "title": "Comprueba qué leyó realmente",
+      "does": "La skill lee las transcripciones de las ejecuciones para ver qué archivos abrió realmente la IA. Un documento que nadie abrió no sirvió de nada.",
+      "why": "Que un archivo esté ahí no significa que se haya usado. Solo la transcripción muestra qué texto llegó realmente a la IA.",
+      "try": "Después de una tarea, pregunta: «Enumera los archivos que abriste realmente. No digas que usaste ninguno que no hayas abierto»."
+    },
+    {
+      "quote": "Never delete an operational, runtime, or security rule based on a speculative sketch for code you did not inspect or edit.",
+      "quoteTr": "Nunca borres una regla operativa, de ejecución o de seguridad basándote en un boceto especulativo de código que no inspeccionaste ni editaste.",
+      "title": "Pon límites a lo que se borra",
+      "does": "La skill borra una regla operativa o de seguridad solo después de que exista código real que la haga cumplir y pase la verificación.",
+      "why": "La limpieza suele irse de las manos. Nombrar de antemano qué está fuera de alcance evita que las protecciones desaparezcan con ella.",
+      "try": "Cuando la IA limpie la configuración, escribe: «No borres nada sobre permisos o claves hasta que se confirme un reemplazo. Enumera esas reglas y pregúntame»."
+    }
+  ],
+  "blocks": [
+    "# Sin prosa",
+    "Audita el texto sin estructura dirigido a agentes dentro del alcance, sustituye las reglas que se pueden hacer cumplir por código ejecutable, tipos, lints o tests, y conserva solo la prosa que demuestre su valor en una comparación por eliminación a ciegas.",
+    "Por defecto, el alcance es la raíz del repositorio, o los directorios y archivos que indique quien invoca la skill.",
+    "## 1. Inventariar y clasificar",
+    "Enumera todos los archivos sin estructura dirigidos a agentes dentro del alcance, incluidos `AGENTS.md`, `CLAUDE.md`, las carpetas de reglas y skills de tu harness (`.cursor/rules/**` y `.cursor/skills/**` en Cursor, `.claude/rules/**` y `.claude/skills/**` en Claude Code, `.agents/skills/**` en Codex, OpenCode y otros) y los documentos de arquitectura o especificación. En auditorías de varios archivos, registra el tamaño en bytes de cada archivo y el total de bytes antes y después de las ediciones. Clasifica cada afirmación individual, no solo archivos enteros, en: repite código o tipos, comprobable de forma mecánica o decisión de criterio irreducible.",
+    "## 2. Hacer cumplir primero y borrar la prosa muerta",
+    "Aplica la skill **principle-encode-lessons-in-structure** antes de hacer una comparación por eliminación a ciegas sobre cualquier prosa.",
+    "1. Borra las afirmaciones que repitan código, tipos, scripts de paquete o reglas que ya haga cumplir un linter o una comprobación del compilador existente.\n2. Convierte las afirmaciones restantes dentro del alcance que se puedan hacer cumplir mecánicamente en tipos, API tipadas, lints cuyo mensaje de error indique el reemplazo o tests. Verifica que cada comprobación nueva falle ante una infracción real y luego borra por completo la prosa sustituida. Nunca dejes prosa duplicada junto a la comprobación.\n3. Nunca borres una regla operativa, de ejecución o de seguridad basándote en un boceto especulativo de código que no inspeccionaste ni editaste. Conserva las protecciones operativas, de riesgo y de política hasta que exista código real que las haga cumplir y supere la verificación.\n4. Reduce los archivos raíz siempre activos como `AGENTS.md` y `CLAUDE.md` a las reglas concisas supervivientes que las comprobaciones no pueden detectar. Mantén las decisiones de criterio específicas de cada tarea en skills bajo demanda o reglas delimitadas por ruta en lugar de moverlas a archivos raíz siempre activos.",
+    "Si no sobrevive nada de prosa tras el paso 2, o si estás revisando un único archivo corto cuyos únicos elementos supervivientes son protecciones operativas o de política concisas que no se pueden codificar, detente aquí y responde de forma concisa sin añadir una sección de comparación por eliminación a ciegas ni formalismos de recuento de bytes. Cuando quien invoca solo pidió una auditoría y se podaron archivos en varios documentos, cierra con una breve indicación del siguiente paso hacia el paso 3 para la prosa restante en lugar de rellenar la respuesta con un plan sin ejecutar.",
+    "## 3. Ejecutar una evaluación de comparación por eliminación a ciegas sobre la prosa restante",
+    "Sigue el [playbook Eval](../poteto-mode/playbooks/eval.md) de la skill **poteto-mode** para el enmascaramiento a ciegas y la higiene de calificación siempre que quede prosa restante por justificar.",
+    "1. Elige 1 o 2 tareas reales representativas del repositorio, cada una con una rúbrica objetiva y tests automatizados de estrés o de sondeo.\n2. Registra de antemano la regla de poda antes de ejecutar ninguna variante. Por ejemplo, descarta el conjunto de texto más grande salvo que su mediana supere al conjunto más pequeño en al menos 2 puntos sin regresiones en los sondeos.\n3. Ejecuta 3 réplicas nuevas aisladas por condición sobre commits limpios que difieran solo en el texto sometido a prueba:\n   - La condición A tiene las instrucciones y skills actuales completas.\n   - La condición B tiene solo las instrucciones de dominio.\n   - La condición C tiene solo instrucciones raíz mínimas, con cero skills y cero documentos adicionales.\n4. Audita la transcripción sin procesar de cada ejecución en busca de aperturas reales de archivos y filtraciones. Distingue los archivos que el agente abrió realmente de los archivos que solo estaban en el prompt del sistema, y señala cualquier lectura cruzada entre condiciones del historial de Git, ramas hermanas u otras ejecuciones.\n5. Califica únicamente diffs enmascarados a ciegas y artefactos compilados. Quita los nombres de rama, los SHA de commit y las notas del agente antes de calificar. Puntúa con los tests automatizados de sondeo más un modelo juez aparte de otro proveedor, alternando el orden en las comparaciones por pares.",
+    "## 4. Informar, podar según la regla y codificar los fallos",
+    "1. Presenta la tabla de resultados entre las condiciones A, B y C con las medianas, la dispersión entre réplicas, las tasas de aprobación de los sondeos y los tamaños en bytes antes y después.\n2. Enumera cada documento y skill que nunca se abrió, cada filtración o defecto de enmascaramiento hallado en transcripciones o artefactos, y cada caso en que el texto adicional ayudó o perjudicó.\n3. Borra cada documento, regla o skill que no supere la regla de poda registrada de antemano. Nunca busques excusas para conservar prosa que no alcanzó el umbral.\n4. Convierte cada modo de fallo recurrente observado entre réplicas en un test, un tipo o un lint en lugar de añadir nueva prosa."
+  ]
+}

@@ -159,6 +159,12 @@ O veredito só pode ser: mais rápido, mais lento, sem diferença ou não dá pa
 
 O `/correct` altera o próprio repositório, para que a próxima IA não consiga cometer esse erro.
 
+**Enxugue instruções para a IA que cresceram demais**
+
+<Copy id="r-no-prose" code={`/no-prose <pasta ou o repositório inteiro>`} />
+
+Regras que uma verificação consegue garantir viram lints ou testes. O texto restante passa por um teste lado a lado, e o que não ajudou é apagado.
+
 **Abra um PR e acompanhe até poder fazer merge**
 
 <Copy id="r-pr" code={`/poteto-mode abra um PR. Commits pequenos, em ordem, com evidências na descrição.`} />

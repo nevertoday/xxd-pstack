@@ -3,7 +3,7 @@ layout: ../../../layouts/Guide.astro
 step: 8
 need: Quelques vraies tâches réalisées avec pstack
 tldr: "Corrigez l'IA en une ligne avec le nom d'un principe. Quand une erreur se produit deux fois, utilisez /correct pour la bloquer dans le dépôt."
-description: "Recadrez l'IA avec le nom d'un principe ; /reflect note les leçons d'une tâche ; /correct bloque les erreurs répétées ; /automate-me crée votre propre mode ; testez un skill avant de le modifier."
+description: "Recadrez l'IA avec le nom d'un principe ; /reflect note les leçons d'une tâche ; /correct bloque les erreurs répétées ; /no-prose élimine les instructions qui n'aident pas ; /automate-me crée votre propre mode ; testez un skill avant de le modifier."
 ---
 import Callout from "../../../components/Callout.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
@@ -45,6 +45,14 @@ Tapez simplement `/correct` sans argument, et il parcourt l'historique tout seul
 
 `/reflect` modifie les skills. `/correct` modifie votre dépôt.
 
+## Vos instructions pour l'IA ne cessent de grossir : /no-prose
+
+<Copy id="no-prose" code="/no-prose CLAUDE.md et les règles sous .claude/" />
+
+**Ce que vous obtenez** : il trie chaque instruction en trois catégories. Celles qui répètent le code sont supprimées. Celles qu'une vérification peut imposer deviennent un lint ou un test, et le texte est retiré une fois qu'on a vu la vérification échouer. Le reste passe un test côte à côte, et ce qui n'a pas aidé est supprimé aussi. À la fin, il montre la longueur des fichiers avant et après.
+
+`/correct` part des erreurs répétées. `/no-prose` part des fichiers d'instructions que vous avez déjà.
+
 ## Créez votre propre mode : /automate-me
 
 <Copy id="automate" code="/automate-me" />
@@ -57,7 +65,7 @@ Quand vos habitudes évoluent, relancez-le : « /automate-me Mets à jour mon 
 
 <Copy id="eval" code="/poteto-mode Mets à jour le skill de revue pour qu'il détecte les migrations de base de données manquantes, et lance une évaluation sur cette modification." />
 
-**Ce que vous obtenez** : plusieurs IA font la même tâche sans savoir qu'elles sont testées, et un juge les note. Regardez aussi chaque résultat vous-même.
+**Ce que vous obtenez** : il note d'abord ce qui compte comme une amélioration, puis fait faire les mêmes tâches au skill modifié et à l'original inchangé, sans qu'aucune IA sache qu'elle est testée. Tout ce qu'une commande peut décider est décidé par une commande ; seul le reste est envoyé à un juge à l'aveugle d'un autre fournisseur de modèles. Ensuite, il vous indique s'il faut adopter, réduire ou abandonner la modification. Regardez aussi chaque résultat vous-même.
 
 <Callout type="warn" title="Ne modifiez pas un skill au milieu d'une tâche">
 Si un skill donne de mauvais résultats, prenez-en note et corrigez-le plus tard dans sa propre PR. Les relecteurs ne peuvent pas voir une modification de skill noyée dans les changements d'une fonctionnalité.

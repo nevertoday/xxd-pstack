@@ -3,7 +3,7 @@ layout: ../../../layouts/Guide.astro
 step: 8
 need: Algumas tarefas reais feitas com o pstack
 tldr: "Corrija a IA em uma linha com o nome de um princípio. Quando um erro acontecer duas vezes, use /correct para bloqueá-lo no repositório."
-description: "Corrija o rumo com o nome de um princípio; /reflect registra as lições de uma tarefa; /correct bloqueia erros repetidos; /automate-me cria o seu próprio modo; teste uma skill antes de alterá-la."
+description: "Corrija o rumo com o nome de um princípio; /reflect registra as lições de uma tarefa; /correct bloqueia erros repetidos; /no-prose limpa instruções que não ajudam; /automate-me cria o seu próprio modo; teste uma skill antes de alterá-la."
 ---
 import Callout from "../../../components/Callout.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
@@ -45,6 +45,14 @@ Digite só `/correct`, sem argumentos, e ele pesquisa no histórico sozinho.
 
 `/reflect` altera as skills. `/correct` altera o seu repositório.
 
+## Suas instruções para a IA continuam crescendo: /no-prose
+
+<Copy id="no-prose" code="/no-prose CLAUDE.md e as regras em .claude/" />
+
+**O que você recebe**: ele separa cada instrução em três tipos. As que repetem o código são apagadas. As que uma verificação consegue garantir viram um lint ou teste, e o texto sai depois de ver a verificação falhar. O restante passa por um teste lado a lado, e o que não ajudou também é apagado. No final, ele mostra o tamanho dos arquivos antes e depois.
+
+`/correct` parte de erros repetidos. `/no-prose` parte dos arquivos de instruções que você já tem.
+
 ## Crie o seu próprio modo: /automate-me
 
 <Copy id="automate" code="/automate-me" />
@@ -57,7 +65,7 @@ Quando seus hábitos mudarem, rode de novo: “/automate-me Atualize minha skill
 
 <Copy id="eval" code="/poteto-mode Atualize a skill de revisão para pegar migrações de banco de dados faltando e rode um eval na alteração." />
 
-**O que você recebe**: várias IAs fazem a mesma tarefa sem saber que estão sendo testadas, e um juiz dá notas a elas. Confira cada resultado pessoalmente também.
+**O que você recebe**: ele primeiro anota o que conta como melhor e depois coloca a skill alterada e a original sem alterações para fazer as mesmas tarefas, sem nenhuma IA saber que está sendo testada. O que um comando conseguir decidir é decidido por um comando; só o restante vai para um juiz às cegas de outro fornecedor de modelos. Depois ele diz para você adotar, enxugar ou descartar a alteração. Confira cada resultado pessoalmente também.
 
 <Callout type="warn" title="Não altere uma skill no meio de uma tarefa">
 Se uma skill se sair mal, anote e corrija depois em um PR próprio. Quem revisa não consegue ver uma alteração de skill enterrada em uma alteração de funcionalidade.

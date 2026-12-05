@@ -1,0 +1,84 @@
+{
+  "description": "Audite prosa não estruturada voltada para agentes, troque regras que podem ser garantidas automaticamente por código, tipos, lints e testes e corte o restante por ablação às cegas. Use para /no-prose.",
+  "brief": {
+    "compare": [
+      {
+        "without": "Corta alguns parágrafos por intuição e encurta frases longas.",
+        "with": "Classifica cada afirmação: apaga o que só repete o código e transforma o que consegue em lints ou testes."
+      },
+      {
+        "without": "Mantém o texto antigo ao lado da nova verificação.",
+        "with": "Confirma que a nova verificação falha em uma violação real e só então apaga o texto antigo por completo."
+      },
+      {
+        "without": "Diz “ficou mais claro agora” e para por aí.",
+        "with": "Testa o texto restante em três grupos e apaga o que não atinge a meta definida antes."
+      }
+    ],
+    "intro": "A skill mantém só o texto que prova seu valor em um teste às cegas. O escopo é o repositório inteiro, a menos que você cite pastas ou arquivos.",
+    "sections": [
+      "Lista todo arquivo de instruções escrito para a IA com o tamanho dele e classifica cada afirmação: repete código, verificável por máquina ou depende de julgamento.",
+      "Apaga afirmações que repetem código, transforma as verificáveis em tipos, lints ou testes, vê cada uma falhar e apaga o texto. Regras de segurança ficam até que código real as faça cumprir.",
+      "Testa o que sobrou em três grupos (completo, só domínio e quase nada), com 3 execuções cada, regra de corte definida antes e avaliação às cegas.",
+      "Entrega o placar e os arquivos nunca abertos, apaga o que não atingiu a meta e transforma falhas repetidas em testes ou lints."
+    ]
+  },
+  "lessons": [
+    {
+      "quote": "Verify each new check fails on a real violation, then delete the replaced prose completely.",
+      "quoteTr": "Confirme que cada nova verificação falha em uma violação real e depois apague por completo a prosa substituída.",
+      "title": "Veja a verificação falhar e só depois apague o texto",
+      "does": "Depois de transformar uma regra em lint ou teste, a skill quebra a regra de propósito uma vez, vê a verificação falhar e só então apaga o texto antigo.",
+      "why": "Uma verificação que ninguém viu falhar pode nunca disparar. Vê-la falhar uma vez é o que torna seguro apagar o texto.",
+      "try": "Quando pedir um teste, escreva: “Me mostre este teste falhando no código antigo primeiro e só depois corrija.”"
+    },
+    {
+      "quote": "Never leave duplicate prose beside the check.",
+      "quoteTr": "Nunca deixe prosa duplicada ao lado da verificação.",
+      "title": "Mantenha cada regra em um só lugar",
+      "does": "Quando uma regra vira uma verificação, o arquivo de instruções não a repete mais.",
+      "why": "Quando a mesma coisa mora em dois lugares, um fica desatualizado e a IA não sabe em qual confiar.",
+      "try": "Depois de mudar uma configuração, diga à IA: “Apague os parágrafos da documentação que repetem essa configuração e deixe uma única linha apontando para o arquivo.”"
+    },
+    {
+      "quote": "Pre-register the prune rule before running any arm.",
+      "quoteTr": "Registre previamente a regra de corte antes de rodar qualquer grupo.",
+      "title": "Defina a meta antes de olhar",
+      "does": "Antes de rodar a comparação, a skill anota quantos pontos contam como ajuda real e faz o corte seguindo essa linha.",
+      "why": "Se a meta for definida depois de ver os resultados, tanto pessoas quanto IAs encontram desculpas para manter o que preferem.",
+      "try": "Quando a IA testar uma mudança, escreva: “Primeiro anote que resultado conta como sucesso, depois rode e julgue por esse critério.”"
+    },
+    {
+      "quote": "Distinguish files the agent actually opened from files merely sitting in the system prompt",
+      "quoteTr": "Diferencie os arquivos que o agente realmente abriu dos arquivos que apenas estavam no prompt de sistema",
+      "title": "Confira o que ela realmente leu",
+      "does": "A skill lê as transcrições da execução para ver quais arquivos a IA abriu de fato. Um documento que ninguém abriu não fez nada.",
+      "why": "O fato de um arquivo existir ali não significa que ele foi usado. Só a transcrição mostra qual texto realmente chegou à IA.",
+      "try": "Depois de uma tarefa, peça: “Liste os arquivos que você realmente abriu. Não diga que usou nenhum que não tenha aberto.”"
+    },
+    {
+      "quote": "Never delete an operational, runtime, or security rule based on a speculative sketch for code you did not inspect or edit.",
+      "quoteTr": "Nunca apague uma regra operacional, de tempo de execução ou de segurança com base em um esboço especulativo de código que você não inspecionou nem editou.",
+      "title": "Trace um limite para o que pode apagar",
+      "does": "A skill só apaga uma regra operacional ou de segurança depois que existe código real que a faz cumprir e passa na verificação.",
+      "why": "Na hora de limpar, é fácil ir longe demais. Deixar claro logo de início o que não pode ser tocado evita que as proteções vão junto.",
+      "try": "Quando a IA limpar configurações, escreva: “Não apague nada sobre permissões ou chaves até confirmar que existe um substituto. Liste esses itens e me pergunte.”"
+    }
+  ],
+  "blocks": [
+    "# Sem prosa",
+    "Audite o texto não estruturado voltado para agentes dentro do escopo, substitua regras que podem ser garantidas automaticamente por código executável, tipos, lints ou testes e mantenha apenas a prosa que comprova seu valor sob ablação às cegas.",
+    "Por padrão, o escopo é a raiz do repositório, ou os diretórios e arquivos que quem chamou indicar.",
+    "## 1. Faça o inventário e classifique",
+    "Liste todo arquivo não estruturado voltado para agentes no escopo, incluindo `AGENTS.md`, `CLAUDE.md`, as pastas de regras e skills do seu harness (`.cursor/rules/**` e `.cursor/skills/**` no Cursor, `.claude/rules/**` e `.claude/skills/**` no Claude Code, `.agents/skills/**` no Codex, OpenCode e outros) e documentos de arquitetura ou especificação. Em auditorias com vários arquivos, registre o tamanho em bytes de cada arquivo e o total de bytes antes e depois das edições. Classifique cada afirmação individualmente, não apenas arquivos inteiros, em: repete código ou tipos, garantível mecanicamente ou decisão irredutível de julgamento.",
+    "## 2. Faça cumprir primeiro e apague a prosa morta",
+    "Aplique a skill **principle-encode-lessons-in-structure** antes de fazer ablação de qualquer prosa.",
+    "1. Apague afirmações que apenas repetem código, tipos, scripts de pacote ou regras que um linter ou verificação do compilador já faz cumprir.\n2. Converta as demais afirmações garantíveis mecanicamente dentro do escopo em tipos, APIs tipadas, lints cujas mensagens de erro indiquem o que usar no lugar ou testes. Confirme que cada nova verificação falha em uma violação real e depois apague por completo a prosa substituída. Nunca deixe prosa duplicada ao lado da verificação.\n3. Nunca apague uma regra operacional, de tempo de execução ou de segurança com base em um esboço especulativo de código que você não inspecionou nem editou. Mantenha proteções operacionais, de risco e de política até existir código real que as faça cumprir e passe na verificação.\n4. Reduza arquivos raiz sempre ativos, como `AGENTS.md` e `CLAUDE.md`, ao que sobreviveu de forma concisa e que verificações não conseguem pegar. Mantenha decisões de julgamento específicas de tarefas em skills sob demanda ou regras com escopo de caminho, em vez de movê-las para arquivos raiz sempre ativos.",
+    "Se nenhuma prosa sobreviver ao Passo 2, ou se você estiver revisando um único arquivo curto cujos únicos trechos restantes são proteções operacionais ou de política concisas e impossíveis de codificar, pare aqui e responda de forma concisa, sem adicionar uma seção de ablação nem formalidade de contagem de bytes. Quando quem chamou pediu apenas uma auditoria e você enxugou vários documentos, encerre com uma breve indicação do próximo passo apontando para o Passo 3 para a prosa restante, em vez de alongar a resposta com um plano que não foi rodado.",
+    "## 3. Rode um eval de ablação às cegas na prosa restante",
+    "Siga o [playbook Eval](../poteto-mode/playbooks/eval.md) da skill **poteto-mode** para higiene de cegamento e avaliação sempre que ainda restar prosa para justificar.",
+    "1. Escolha 1 ou 2 tarefas reais representativas do repositório, cada uma com uma grade de avaliação objetiva e testes automatizados de estresse ou de sondagem.\n2. Registre previamente a regra de corte antes de rodar qualquer grupo. Por exemplo, descarte o conjunto de texto maior a menos que a mediana dele supere o menor em pelo menos 2 pontos, sem regressões nos testes de sondagem.\n3. Rode 3 repetições novas e isoladas por condição em commits limpos que diferem apenas no texto em teste:\n   - A Condição A tem as instruções e skills atuais completas.\n   - A Condição B tem apenas instruções de domínio.\n   - A Condição C tem apenas instruções mínimas na raiz, sem skills e sem documentos extras.\n4. Audite a transcrição bruta de cada execução para verificar aberturas reais de arquivos e vazamentos. Diferencie os arquivos que o agente realmente abriu dos arquivos que apenas estavam no prompt de sistema e sinalize qualquer leitura entre condições do histórico do git, de branches irmãs ou de outras execuções.\n5. Avalie apenas diffs e artefatos compilados sob cegamento. Remova nomes de branches, SHAs de commit e notas do agente antes da avaliação. Pontue com testes automatizados de sondagem mais um modelo juiz separado de outro fornecedor, alternando a ordem nas comparações em pares.",
+    "## 4. Relate, corte pela regra e codifique as falhas",
+    "1. Relate o placar entre as Condições A, B e C com medianas, variação entre repetições, taxas de aprovação nos testes de sondagem e tamanhos em bytes antes e depois.\n2. Liste todo documento e skill que nunca foi aberto, todo vazamento ou defeito de cegamento encontrado nas transcrições ou artefatos e todo caso em que o texto extra ajudou ou atrapalhou.\n3. Apague todo documento, regra ou skill que falhar na regra de corte registrada previamente. Nunca invente justificativas para manter prosa que não atingiu a meta.\n4. Converta todo modo de falha recorrente visto entre as repetições em um teste, tipo ou lint em vez de adicionar nova prosa."
+  ]
+}

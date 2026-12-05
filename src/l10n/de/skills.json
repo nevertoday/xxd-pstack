@@ -170,7 +170,7 @@
       "ex": "/maintain-formal-verification-skill"
     },
     "statechart": {
-      "one": "Zeichnet die Zustände auf, die Nutzer durchlaufen, und markiert alle, die eine Regel brechen – und wie man dorthin kommt.",
+      "one": "Zeichnet die Zustände auf, die Nutzer durchlaufen, und markiert alle, die eine Regel brechen – und wie man dorthin kommt. Auch ein Lean-4-Beweis lässt sich als Diagramm zeichnen, mit Markierung dessen, was noch nicht bewiesen ist.",
       "use": "Leute, die keinen Code lesen, etwa aus Produkt und Design, müssen „sehen“, wie es sich verhält.",
       "ex": "/statechart Was sehen Nutzer, wenn sie Notizen offline bearbeiten"
     },
@@ -215,6 +215,15 @@
       "one": "Findet wiederkehrende Fehler der KI und blockiert sie – zuerst über Struktur und Typen, zuletzt über Doku.",
       "use": "Du korrigierst denselben Fehler schon zum zweiten Mal.",
       "ex": "/correct Die KI überspringt ständig die Repository-Schicht und ruft den Datenbank-Client direkt auf"
+    },
+    "no-prose": {
+      "one": "Räumt die für die KI geschriebenen Anweisungsdateien auf: macht aus allem, was geht, Code-Prüfungen, testet den Rest im direkten Vergleich und löscht, was nicht geholfen hat.",
+      "use": "AGENTS.md, CLAUDE.md und deine Regeln wachsen immer weiter, und du kannst nicht mehr sagen, welche Teile noch helfen.",
+      "ex": "/no-prose CLAUDE.md und die Regeln unter .claude/",
+      "needs": [
+        "poteto-mode",
+        "principle-encode-lessons-in-structure"
+      ]
     },
     "automate-me": {
       "one": "Liest deine Chats und baut einen „<dein-name>-mode“-Skill, der so arbeitet wie du.",

@@ -159,6 +159,12 @@ El veredicto solo puede ser: más rápido, más lento, sin diferencia o no se pu
 
 `/correct` cambia el propio repositorio para que la próxima IA no pueda cometer ese error.
 
+**Recorta las instrucciones para la IA que crecieron demasiado**
+
+<Copy id="r-no-prose" code={`/no-prose <carpeta o todo el repositorio>`} />
+
+Las reglas que una comprobación puede hacer cumplir se convierten en lints o tests. El texto restante se prueba lado a lado, y lo que no ayudó se borra.
+
 **Abre un PR y vigílalo hasta que se pueda fusionar**
 
 <Copy id="r-pr" code={`/poteto-mode abre un PR. Commits pequeños, en orden y con evidencia en la descripción.`} />

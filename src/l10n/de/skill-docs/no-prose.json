@@ -1,0 +1,84 @@
+{
+  "description": "Prüfe unstrukturierten Fließtext für Agents, ersetze durchsetzbare Regeln durch Code, Typen, Lints und Tests und streiche den übrigen Text per verblindetem Weglasstest. Für /no-prose verwenden.",
+  "brief": {
+    "compare": [
+      {
+        "without": "Streicht nach Gefühl ein paar Absätze und kürzt lange Sätze.",
+        "with": "Sortiert jede Aussage: löscht, was nur Code wiederholt, und macht aus allem, was geht, Lints oder Tests."
+      },
+      {
+        "without": "Behält den alten Text neben der neuen Prüfung.",
+        "with": "Bestätigt, dass die neue Prüfung bei einem echten Verstoß fehlschlägt, und löscht den alten Text dann komplett."
+      },
+      {
+        "without": "Sagt „Jetzt ist es klarer“ und hört auf.",
+        "with": "Testet den restlichen Text in drei Gruppen und löscht alles, was eine vorab festgelegte Hürde verfehlt."
+      }
+    ],
+    "intro": "Der Skill behält nur den Text, der sich in einem verblindeten Test bewährt. Als Umfang gilt das gesamte Repo, sofern du keine Ordner oder Dateien nennst.",
+    "sections": [
+      "Listet jede für die KI geschriebene Anweisungsdatei samt Größe auf und ordnet jede Aussage ein: wiederholt Code, maschinell prüfbar oder Ermessenssache.",
+      "Löscht Aussagen, die Code wiederholen, macht aus prüfbaren Aussagen Typen, Lints oder Tests, sieht sie fehlschlagen und löscht dann den Text. Sicherheitsregeln bleiben, bis echter Code sie durchsetzt.",
+      "Testet das Übrige in drei Gruppen (vollständig, nur fachbereichsbezogen, fast nichts) mit je 3 Durchläufen, vorab festgelegter Streichregel und verblindeter Bewertung.",
+      "Meldet die Auswertungstabelle und nie geöffnete Dateien, löscht alles unterhalb der Hürde und macht aus wiederholten Fehlern Tests oder Lints."
+    ]
+  },
+  "lessons": [
+    {
+      "quote": "Verify each new check fails on a real violation, then delete the replaced prose completely.",
+      "quoteTr": "Prüfe, dass jede neue Prüfung bei einem echten Verstoß fehlschlägt, und lösche den ersetzten Fließtext dann komplett.",
+      "title": "Erst die Prüfung scheitern sehen, dann den Text löschen",
+      "does": "Nachdem der Skill eine Regel in einen Lint oder Test überführt hat, bricht er die Regel einmal absichtlich, sieht die Prüfung fehlschlagen und löscht erst dann den alten Text.",
+      "why": "Eine Prüfung, die noch niemand fehlschlagen gesehen hat, schlägt vielleicht nie an. Erst zu sehen, wie sie einmal fehlschlägt, macht das Löschen des Texts sicher.",
+      "try": "Wenn du einen Test anforderst, schreib: „Zeig mir zuerst, wie dieser Test am alten Code fehlschlägt, und beheb es dann.“"
+    },
+    {
+      "quote": "Never leave duplicate prose beside the check.",
+      "quoteTr": "Lass niemals doppelten Fließtext neben der Prüfung stehen.",
+      "title": "Halte jede Regel an einem Ort",
+      "does": "Sobald eine Regel zur Prüfung geworden ist, wiederholt die Anweisungsdatei sie nicht mehr.",
+      "why": "Wenn dasselbe an zwei Orten steht, veraltet eine Stelle, und die KI weiß nicht mehr, welcher sie vertrauen soll.",
+      "try": "Nach einer Konfigurationsänderung sag zur KI: „Lösch die Absätze in der Doku, die diese Konfiguration wiederholen, und lass nur eine Zeile stehen, die auf die Datei verweist.“"
+    },
+    {
+      "quote": "Pre-register the prune rule before running any arm.",
+      "quoteTr": "Leg die Streichregel vorab fest, bevor eine Gruppe läuft.",
+      "title": "Die Messlatte festlegen, bevor du hinschaust",
+      "does": "Vor dem Vergleich schreibt der Skill auf, ab wie vielen Punkten ein Text als hilfreich gilt, und streicht danach genau anhand dieser Linie.",
+      "why": "Legst du die Messlatte erst nach den Ergebnissen fest, finden sowohl Menschen als auch KIs Gründe, zu behalten, was ihnen gefällt.",
+      "try": "Wenn die KI eine Änderung ausprobiert, schreib: „Schreib zuerst auf, welches Ergebnis als Erfolg zählt, führ es dann aus und urteile danach.“"
+    },
+    {
+      "quote": "Distinguish files the agent actually opened from files merely sitting in the system prompt",
+      "quoteTr": "Unterscheide Dateien, die der Agent tatsächlich geöffnet hat, von Dateien, die bloß im System-Prompt stehen",
+      "title": "Prüf, was sie wirklich gelesen hat",
+      "does": "Der Skill liest die Lauf-Transkripte, um zu sehen, welche Dateien die KI wirklich geöffnet hat. Eine Doku, die niemand geöffnet hat, hat nichts bewirkt.",
+      "why": "Dass eine Datei existiert, heißt nicht, dass sie genutzt wurde. Nur das Transkript zeigt, welcher Text die KI wirklich erreicht hat.",
+      "try": "Nach einer Aufgabe frag: „Liste die Dateien auf, die du tatsächlich geöffnet hast. Behaupte bei keiner Datei, du hättest sie genutzt, wenn du sie nicht geöffnet hast.“"
+    },
+    {
+      "quote": "Never delete an operational, runtime, or security rule based on a speculative sketch for code you did not inspect or edit.",
+      "quoteTr": "Lösche niemals eine Betriebs-, Laufzeit- oder Sicherheitsregel aufgrund einer spekulativen Skizze für Code, den du weder geprüft noch bearbeitet hast.",
+      "title": "Eine rote Linie beim Löschen ziehen",
+      "does": "Der Skill löscht eine Betriebs- oder Sicherheitsregel erst dann, wenn echter Code existiert, der sie durchsetzt, und die Prüfung besteht.",
+      "why": "Beim Aufräumen schießt man leicht übers Ziel hinaus. Vorab zu benennen, was tabu ist, verhindert, dass auch die Leitplanken gelöscht werden.",
+      "try": "Wenn die KI Konfigurationen aufräumt, schreib: „Lösch nichts zu Berechtigungen oder Schlüsseln, bis ein Ersatz bestätigt ist. Liste sie auf und frag mich.“"
+    }
+  ],
+  "blocks": [
+    "# Kein Fließtext",
+    "Prüfe unstrukturierten Text für Agents im festgelegten Umfang, ersetze durchsetzbare Regeln durch ausführbaren Code, Typen, Lints oder Tests und behalte nur Fließtext, der seinen Nutzen in einem verblindeten Weglasstest beweist.",
+    "Als Umfang gilt standardmäßig das Stammverzeichnis des Repositorys oder die Verzeichnisse und Dateien, die der Aufrufer nennt.",
+    "## 1. Bestand aufnehmen und einordnen",
+    "Liste jede unstrukturierte Datei für Agents im Umfang auf, einschließlich `AGENTS.md`, `CLAUDE.md`, der Regel- und Skill-Ordner deines Harness (`.cursor/rules/**` und `.cursor/skills/**` in Cursor, `.claude/rules/**` und `.claude/skills/**` in Claude Code, `.agents/skills/**` in Codex, OpenCode und anderen) sowie Architektur- oder Spezifikationsdokumente. Erfasse bei Prüfungen über mehrere Dateien für jede Datei die Größe in Bytes sowie die Gesamtbytes vor und nach den Änderungen. Ordne jede einzelne Aussage – nicht nur ganze Dateien – in eine von drei Kategorien ein: wiederholt Code oder Typen, maschinell durchsetzbar oder nicht weiter reduzierbare Ermessensfrage.",
+    "## 2. Zuerst durchsetzen und toten Fließtext löschen",
+    "Wende den Skill **principle-encode-lessons-in-structure** an, bevor du Fließtext im Weglasstest prüfst.",
+    "1. Lösche Aussagen, die Code, Typen, Paket-Skripte oder Regeln wiederholen, die ein vorhandener Linter oder eine Compiler-Prüfung bereits durchsetzt.\n2. Überführe die übrigen maschinell durchsetzbaren Aussagen im Umfang in Typen, typisierte APIs, Lints, deren Fehlermeldung den Ersatz benennt, oder Tests. Prüfe, dass jede neue Prüfung bei einem echten Verstoß fehlschlägt, und lösche den ersetzten Fließtext dann komplett. Lass niemals doppelten Fließtext neben der Prüfung stehen.\n3. Lösche niemals eine Betriebs-, Laufzeit- oder Sicherheitsregel aufgrund einer spekulativen Skizze für Code, den du weder geprüft noch bearbeitet hast. Behalte Betriebs-, Risiko- und Richtlinien-Leitplanken bei, bis echter Code existiert, der sie durchsetzt, und die Prüfung besteht.\n4. Kürze immer geladene Stammdateien wie `AGENTS.md` und `CLAUDE.md` auf knappe Reste, die Prüfungen nicht abfangen können. Behalte aufgabenspezifische Ermessensfragen in bei Bedarf geladenen Skills oder pfadbasierten Regeln, statt sie in immer geladene Stammdateien zu verschieben.",
+    "Wenn nach Schritt 2 kein Fließtext übrig bleibt oder du eine einzelne kurze Datei prüfst, in der nur knappe, nicht in Code abbildbare Betriebs- oder Richtlinien-Leitplanken übrig bleiben, hör hier auf und antworte knapp, ohne einen Abschnitt zum Weglasstest oder eine Byte-Zähl-Zeremonie anzuhängen. Hat der Aufrufer nur um eine Prüfung gebeten und du hast über mehrere Dokumente hinweg gekürzt, schließ mit einem kurzen Hinweis auf Schritt 3 als nächsten Schritt für den verbliebenen Fließtext, statt die Antwort mit einem nicht ausgeführten Plan aufzublähen.",
+    "## 3. Einen verblindeten Weglasstest-Eval für den verbliebenen Fließtext ausführen",
+    "Folge dem [Eval-Playbook](../poteto-mode/playbooks/eval.md) des Skills **poteto-mode** zur Verblindung und Bewertungs-Hygiene, wann immer noch verbliebener Fließtext zu rechtfertigen ist.",
+    "1. Wähle 1 oder 2 repräsentative echte Aufgaben aus dem Repository, jeweils mit objektivem Bewertungsraster und automatisierten Belastungs- oder Kontrolltests.\n2. Leg die Streichregel vorab fest, bevor eine Gruppe läuft. Streich zum Beispiel die größere Textmenge, sofern ihr Median die kleinere Menge nicht um mindestens 2 Punkte ohne Regressionen bei den Kontrolltests schlägt.\n3. Führe pro Bedingung 3 frische, isolierte Wiederholungen auf sauberen Commits aus, die sich nur im getesteten Text unterscheiden:\n   - Bedingung A enthält die vollständigen aktuellen Anweisungen und Skills.\n   - Bedingung B enthält nur fachbereichsbezogene Anweisungen.\n   - Bedingung C enthält nur minimale Stammanweisungen, ganz ohne Skills und ohne zusätzliche Doku.\n4. Prüfe das Rohtranskript jedes Laufs auf tatsächlich geöffnete Dateien und undichte Stellen. Unterscheide Dateien, die der Agent tatsächlich geöffnet hat, von Dateien, die bloß im System-Prompt stehen, und markiere jeden bedingungsübergreifenden Zugriff auf Git-Historie, Nachbar-Branches oder andere Läufe.\n5. Bewerte ausschließlich verblindete Diffs und erzeugte Artefakte. Entferne vor der Bewertung Branch-Namen, Commit-SHAs und Notizen des Agents. Bewerte mit automatisierten Kontrolltests sowie einem separaten Bewertungsmodell eines anderen Anbieters und wechsele bei paarweisen Vergleichen die Reihenfolge ab.",
+    "## 4. Berichten, nach Regel streichen und Fehler im Code verankern",
+    "1. Melde die Auswertungstabelle über die Bedingungen A, B und C mit Medianen, Spannweiten der Wiederholungen, Bestehensraten der Kontrolltests sowie den Byte-Größen vor und nachher.\n2. Liste jede Doku und jeden Skill auf, der nie geöffnet wurde, jede undichte Stelle und jeden Verblindungsfehler in Transkripten oder Artefakten sowie jeden Fall, in dem zusätzlicher Text geholfen oder geschadet hat.\n3. Lösche jede Doku, jede Regel und jeden Skill, der an der vorab festgelegten Streichregel scheitert. Rechtfertige niemals das Behalten von Fließtext, der die Hürde verfehlt hat.\n4. Überführe jedes wiederkehrende Fehlermuster über die Wiederholungen hinweg in einen Test, Typ oder Lint, statt neuen Fließtext hinzuzufügen."
+  ]
+}

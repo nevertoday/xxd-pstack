@@ -1,0 +1,84 @@
+{
+  "description": "Auditer les textes non structurés destinés à l'agent, remplacer les règles qu'on peut faire respecter automatiquement par du code, des types, du lint et des tests, et élaguer le texte restant par ablation à l'aveugle. À utiliser pour /no-prose.",
+  "brief": {
+    "compare": [
+      {
+        "without": "Supprime quelques paragraphes au ressenti et raccourcit les phrases longues.",
+        "with": "Trie chaque affirmation : supprime ce qui répète le code et transforme ce qui peut l'être en règles de lint ou en tests."
+      },
+      {
+        "without": "Garde l'ancien texte à côté de la nouvelle vérification.",
+        "with": "Confirme que la nouvelle vérification échoue sur une vraie violation, puis supprime entièrement l'ancien texte."
+      },
+      {
+        "without": "Dit « c'est plus clair maintenant » et s'arrête là.",
+        "with": "Teste le texte restant dans trois groupes et supprime ce qui n'atteint pas un seuil fixé à l'avance."
+      }
+    ],
+    "intro": "Il ne garde que le texte qui fait ses preuves dans un test à l'aveugle. Le périmètre couvre tout le dépôt, sauf si vous nommez des dossiers ou des fichiers.",
+    "sections": [
+      "Liste chaque fichier d'instructions écrit pour l'IA avec sa taille, et classe chaque affirmation : répète le code, vérifiable par une machine, ou relève du jugement.",
+      "Supprime les affirmations qui répètent le code, transforme celles qui sont vérifiables en types, règles de lint ou tests, les voit échouer, puis supprime le texte. Les règles de sécurité restent tant qu'un vrai code ne les impose pas.",
+      "Teste ce qui reste dans trois groupes (complet, domaine uniquement, presque rien), à raison de 3 exécutions chacun, avec la règle d'élagage fixée d'abord et une notation à l'aveugle.",
+      "Présente le tableau de résultats et les fichiers jamais ouverts, supprime ce qui n'a pas atteint le seuil, et transforme les échecs répétés en tests ou en règles de lint."
+    ]
+  },
+  "lessons": [
+    {
+      "quote": "Verify each new check fails on a real violation, then delete the replaced prose completely.",
+      "quoteTr": "Vérifiez que chaque nouvelle vérification échoue sur une vraie violation, puis supprimez complètement la prose remplacée.",
+      "title": "Voir la vérification échouer, puis supprimer le texte",
+      "does": "Après avoir transformé une règle en règle de lint ou en test, il enfreint la règle une fois exprès, observe la vérification échouer, et ne supprime l'ancien texte qu'à ce moment-là.",
+      "why": "Une vérification que personne n'a vue échouer risque de ne jamais se déclencher. La voir échouer une fois est ce qui rend la suppression du texte sûre.",
+      "try": "Quand vous demandez un test, écrivez : « Montre-moi d'abord ce test qui échoue sur l'ancien code, puis corrige-le. »"
+    },
+    {
+      "quote": "Never leave duplicate prose beside the check.",
+      "quoteTr": "Ne laissez jamais de prose en double à côté de la vérification.",
+      "title": "Garder chaque règle à un seul endroit",
+      "does": "Une fois qu'une règle devient une vérification, le fichier d'instructions ne la répète plus.",
+      "why": "Quand la même chose vit à deux endroits, l'un finit par devenir obsolète et l'IA ne sait plus auquel se fier.",
+      "try": "Après une modification de configuration, dites à l'IA : « Supprime les paragraphes de documentation qui répètent cette configuration et ne laisse qu'une ligne qui pointe vers le fichier. »"
+    },
+    {
+      "quote": "Pre-register the prune rule before running any arm.",
+      "quoteTr": "Enregistrez à l'avance la règle d'élagage avant de lancer le moindre groupe.",
+      "title": "Fixer le seuil avant de regarder",
+      "does": "Avant de lancer la comparaison, il note combien de points suffisent pour considérer que le texte aide, puis élague selon cette limite.",
+      "why": "Fixez le seuil après avoir vu les résultats, et les humains comme les IA trouvent des raisons de garder ce qu'ils aiment.",
+      "try": "Quand l'IA essaie une modification, écrivez : « Écris d'abord quel résultat compte comme une réussite, puis lance l'essai et juge selon ce critère. »"
+    },
+    {
+      "quote": "Distinguish files the agent actually opened from files merely sitting in the system prompt",
+      "quoteTr": "Distinguez les fichiers que l'agent a réellement ouverts de ceux qui restent simplement dans le prompt système",
+      "title": "Vérifier ce que l'IA a vraiment lu",
+      "does": "Il lit les transcriptions d'exécution pour voir quels fichiers l'IA a réellement ouverts. Une doc que personne n'a ouverte n'a servi à rien.",
+      "why": "Un fichier présent ne veut pas dire qu'il a été utilisé. Seule la transcription montre quel texte a réellement atteint l'IA.",
+      "try": "Après une tâche, demandez : « Liste les fichiers que tu as réellement ouverts. Ne prétends pas avoir utilisé ceux que tu n'as pas ouverts. »"
+    },
+    {
+      "quote": "Never delete an operational, runtime, or security rule based on a speculative sketch for code you did not inspect or edit.",
+      "quoteTr": "Ne supprimez jamais une règle d'exploitation, d'exécution ou de sécurité sur la base d'une ébauche hypothétique pour du code que vous n'avez ni inspecté ni modifié.",
+      "title": "Tracer une limite autour des suppressions",
+      "does": "Il ne supprime une règle d'exploitation ou de sécurité qu'une fois qu'un vrai code qui l'impose existe et passe les vérifications.",
+      "why": "Le nettoyage finit par s'emballer. Nommer à l'avance ce qui est hors limites évite que les garde-fous partent avec le reste.",
+      "try": "Quand l'IA nettoie la configuration, écrivez : « Ne supprime rien concernant les permissions ou les clés tant qu'un remplacement n'est pas confirmé. Liste-les et demande-moi. »"
+    }
+  ],
+  "blocks": [
+    "# Pas de prose",
+    "Auditez le texte non structuré destiné à l'agent dans le périmètre, remplacez les règles qu'on peut faire respecter automatiquement par du code exécutable, des types, des règles de lint ou des tests, et ne conservez que la prose qui prouve sa valeur lors d'une ablation à l'aveugle.",
+    "Le périmètre correspond par défaut à la racine du dépôt, ou aux répertoires et fichiers nommés par l'appelant.",
+    "## 1. Inventorier et classer",
+    "Listez chaque fichier non structuré destiné à l'agent dans le périmètre, y compris `AGENTS.md`, `CLAUDE.md`, les dossiers de règles et de skills de votre harness (`.cursor/rules/**` et `.cursor/skills/**` dans Cursor, `.claude/rules/**` et `.claude/skills/**` dans Claude Code, `.agents/skills/**` dans Codex, OpenCode et autres), ainsi que les documents d'architecture ou de spécification. Pour les audits portant sur plusieurs fichiers, relevez la taille en octets de chaque fichier et le total d'octets avant et après les modifications. Classez chaque affirmation prise séparément, et pas seulement les fichiers entiers, selon qu'elle répète le code ou les types, peut être imposée mécaniquement, ou relève irréductiblement du jugement.",
+    "## 2. Imposer d'abord par le code et supprimer la prose morte",
+    "Appliquez le skill **principle-encode-lessons-in-structure** avant toute ablation de prose.",
+    "1. Supprimez les affirmations qui répètent le code, les types, les scripts du package ou des règles qu'un linter existant ou une vérification du compilateur impose déjà.\n2. Convertissez les affirmations restantes dans le périmètre qui peuvent être imposées mécaniquement en types, API typées, règles de lint dont le message d'erreur nomme le remplacement, ou tests. Vérifiez que chaque nouvelle vérification échoue sur une vraie violation, puis supprimez complètement la prose remplacée. Ne laissez jamais de prose en double à côté de la vérification.\n3. Ne supprimez jamais une règle d'exploitation, d'exécution ou de sécurité sur la base d'une ébauche hypothétique pour du code que vous n'avez ni inspecté ni modifié. Conservez les garde-fous d'exploitation, de risque et de politique tant qu'un vrai code qui les impose n'existe pas et n'a pas passé la vérification.\n4. Réduisez les fichiers racine toujours chargés comme `AGENTS.md` et `CLAUDE.md` aux points concis qui subsistent et que les vérifications ne peuvent pas attraper. Conservez les choix de jugement propres à une tâche dans des skills à la demande ou des règles ciblées par chemin plutôt que de les déplacer dans des fichiers racine toujours chargés.",
+    "Si aucune prose ne survit à l'étape 2, ou si vous examinez un seul fichier court dont les seuls éléments restants sont des garde-fous concis d'exploitation ou de politique impossibles à encoder, arrêtez-vous ici et répondez de façon concise sans ajouter de section d'ablation ni de cérémonie de comptage d'octets. Lorsque l'appelant n'a demandé qu'un audit et que vous avez élagué des fichiers dans plusieurs documents, terminez par une brève indication de prochaine étape renvoyant à l'étape 3 pour la prose restante au lieu d'étoffer la réponse avec un plan non exécuté.",
+    "## 3. Lancer une évaluation par ablation à l'aveugle sur la prose restante",
+    "Suivez le [playbook Eval](../poteto-mode/playbooks/eval.md) du skill **poteto-mode** pour les règles de mise en aveugle et de notation dès qu'il reste de la prose à justifier.",
+    "1. Choisissez 1 ou 2 vraies tâches représentatives du dépôt, chacune dotée d'une grille d'évaluation objective et de tests automatisés de charge ou de sondage.\n2. Enregistrez à l'avance la règle d'élagage avant de lancer le moindre groupe. Par exemple, supprimez l'ensemble de texte le plus grand à moins que sa médiane ne dépasse celle du plus petit d'au moins 2 points sans régression sur les tests de sondage.\n3. Exécutez 3 réplicats neufs et isolés par condition sur des commits propres qui ne diffèrent que par le texte testé :\n   - La condition A contient toutes les instructions et tous les skills actuels.\n   - La condition B ne contient que les instructions liées au domaine.\n   - La condition C ne contient que les instructions racine minimales, sans aucun skill ni document supplémentaire.\n4. Auditez la transcription brute de chaque exécution pour vérifier les ouvertures réelles de fichiers et les fuites. Distinguez les fichiers que l'agent a réellement ouverts de ceux qui restent simplement dans le prompt système, et signalez toute lecture inter-conditions de l'historique git, de branches sœurs ou d'autres exécutions.\n5. Notez uniquement des diffs et des artefacts générés mis en aveugle. Retirez les noms de branches, les SHA de commit et les notes de l'agent avant la notation. Évaluez avec des tests de sondage automatisés plus un modèle juge distinct d'un autre fournisseur, en alternant l'ordre pour les comparaisons par paires.",
+    "## 4. Rendre compte, élaguer selon la règle et encoder les échecs",
+    "1. Présentez le tableau de résultats entre les conditions A, B et C avec les médianes, la dispersion entre réplicats, les taux de réussite aux tests de sondage et les tailles en octets avant et après.\n2. Listez chaque document et chaque skill qui n'a jamais été ouvert, chaque fuite ou défaut de mise en aveugle relevé dans les transcriptions ou les artefacts, et chaque cas où le texte supplémentaire a aidé ou nui.\n3. Supprimez chaque document, règle ou skill qui échoue à la règle d'élagage enregistrée à l'avance. Ne cherchez jamais de justification pour garder une prose qui n'a pas atteint le seuil.\n4. Convertissez chaque mode d'échec récurrent observé entre les réplicats en test, en type ou en règle de lint plutôt que d'ajouter de la nouvelle prose."
+  ]
+}

@@ -84,7 +84,7 @@ Si le code actuel a vraiment le bug, vous ne recevez pas de formules. Vous obten
 
 <Fig id="h-formal-cex" />
 
-Chaque étape correspond à un endroit du code : vous pouvez donc dérouler le contre-exemple dans le vrai code et confirmer que le modèle ne se trompe pas. Pour le montrer à un PM ou à un designer, utilisez `/statechart` : quand une vérification échoue, il raconte le chemin d'échec le plus court en mots simples ; quand elle passe, il dessine comment le système passe d'un état à l'autre.
+Chaque étape correspond à un endroit du code : vous pouvez donc dérouler le contre-exemple dans le vrai code et confirmer que le modèle ne se trompe pas. Pour le montrer à un PM ou à un designer, utilisez `/statechart` : quand une vérification échoue, il raconte le chemin d'échec le plus court en mots simples ; quand elle passe, il dessine comment le système passe d'un état à l'autre. Il peut aussi tracer le diagramme d'une preuve Lean 4 : quels lemmes utilisent lesquels, et ce qui n'est pas encore prouvé.
 
 <Copy id="fv-chart" code="/statechart ce que voit l'utilisateur quand il modifie une note hors ligne" />
 

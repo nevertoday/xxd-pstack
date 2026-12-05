@@ -170,7 +170,7 @@
       "ex": "/maintain-formal-verification-skill"
     },
     "statechart": {
-      "one": "Dessine les états par lesquels passe un utilisateur, et indique ceux qui enfreignent une règle ainsi que le chemin pour y arriver.",
+      "one": "Dessine les états par lesquels passe un utilisateur, et indique ceux qui enfreignent une règle ainsi que le chemin pour y arriver. Il peut aussi tracer le diagramme d'une preuve Lean 4 et indiquer ce qui n'est pas encore prouvé.",
       "use": "Des personnes qui ne lisent pas le code, comme les équipes produit et design, ont besoin de « voir » comment cela se comporte.",
       "ex": "/statechart Que voit l'utilisateur quand il modifie des notes hors ligne ?"
     },
@@ -215,6 +215,15 @@
       "one": "Repère les erreurs que l'IA répète sans cesse et les bloque, avec la structure et les types en premier, et la doc en dernier.",
       "use": "Vous corrigez la même erreur pour la deuxième fois.",
       "ex": "/correct L'IA continue de contourner la couche repository et d'appeler directement le client de base de données"
+    },
+    "no-prose": {
+      "one": "Nettoie les fichiers d'instructions écrits pour l'IA : transforme ce qui peut l'être en vérifications dans le code, teste le reste côte à côte et supprime ce qui n'a pas aidé.",
+      "use": "AGENTS.md, CLAUDE.md et vos règles ne cessent de grossir, et vous ne savez plus quelles parties aident encore.",
+      "ex": "/no-prose CLAUDE.md et les règles sous .claude/",
+      "needs": [
+        "poteto-mode",
+        "principle-encode-lessons-in-structure"
+      ]
     },
     "automate-me": {
       "one": "Lit vos chats et crée un skill « <votre-nom>-mode » qui travaille comme vous.",

@@ -11,7 +11,7 @@
   - 改完数据或界面文字，跑 `node scripts/l10n.mjs export`，更新给另外 8 种语言翻译用的英文模板（见下一条）。
   - 强调：每页最多一处 `<mark>`（这页最要紧的一句），`<u>` 只给照做会失败的坑；英文页放在对应的那句上。
 - **另外 8 种语言（日、韩、西、葡、法、德、俄、阿）**：2026-11-21 起都是全站：完整教程、How-to、技能（含技能原文）、Wiki、常见问题都有本语言版。
-  - 怎么翻：由 Gemini 4 Neon XHigh（`agy -p … --model gemini-4-neon-xhigh`）按 `docs/l10n/STYLE.md`（翻译要求）、`docs/l10n/DECISIONS.md`（全站定下的规矩，比如 `new task`、`land the stack`、`Attention`、禁用词表、剧本名保持英文）和 `docs/l10n/glossary/<语言>.md`（术语表）从英文翻。翻完先过 `node scripts/l10n.mjs check`，再请一位审读者对照英文通读，按「当前原文 → 改成」的清单回给翻译改，改完再查一遍。
+  - 怎么翻：由 Gemini 4 Hydrogen XHigh（`agy -p … --model gemini-4-hydrogen-xhigh`；Neon 在 2026-12 已从 agy 下架）按 `docs/l10n/STYLE.md`（翻译要求）、`docs/l10n/DECISIONS.md`（全站定下的规矩，比如 `new task`、`land the stack`、`Attention`、禁用词表、剧本名保持英文）和 `docs/l10n/glossary/<语言>.md`（术语表）从英文翻。翻完先过 `node scripts/l10n.mjs check`，再请一位审读者对照英文通读，按「当前原文 → 改成」的清单回给翻译改，改完再查一遍。
   - 英文改了以后：`node scripts/l10n.mjs export`，按 `git diff src/l10n/en` 和改过的 `src/pages/en/` 重翻对应的那几处，同一次提交里 8 种一起改。
   - 语言清单在 `nav.js` 的 `LANGS`。`full: true` 是全站语言：导航、搜索、上一步 / 下一步、Wiki 和技能链接都指向 `/<语言>/…`。没有 `full` 的，构建后 `scripts/l10n-dist.mjs` 把 `dist/<语言>/` 里首页和新手入门以外的页面删掉，所以翻好的页面可以先提交，线上不变。
   - 想先看看一种语言打开后的样子，不用改 `LANGS`：`L10N_FULL=ja npm run build`（几种用逗号隔开）。
@@ -77,9 +77,7 @@ npm run build      # 输出到 dist/
 - 提示词用中文写，技能名和原则名保留英文（`/how`、`prove it works`），AI 才认得。
 - 只写 pstack 仓库里写明了的行为和命令；会变的东西（默认模型、剧本数量、命令前缀）以 [pstack 仓库](https://github.com/backnotprop/pstack) 为准，变了就改 `data/` 里对应的那一处。
 - 当前内容核对到 pstack **0.15.51**（backnotprop/pstack `dc94ac8`，2026-12-04）。下次同步先看它的 `SYNC-LOG.md` 从这一行往后有没有「Synced」，再 `git diff dc94ac8 HEAD -- skills docs README.md` 看具体改了什么。
-- **0.15.51 这次同步，另外 8 种语言还没翻**（2026-12-04）：Gemini（agy 里 Neon 已经下架，换 `gemini-4-hydrogen-xhigh`）、Grok、Codex 当天额度都用完了，按用户的决定先只发中英文。没翻的地方（`/no-prose` 技能和技能页、`/statechart` 技能页改过的块和写法、`poteto-help` 两块、第 8 步的 `/no-prose` 一节和评测那段、which-skill、pick-skills、recipes、formal-verify 各一处）先显示英文，`l10n check` 会列出来。另有几处本来就有译文、英文改了，现在还是旧说法，check 不报：第 8 步评测那段的「你会得到」、pick-skills 的「17 个」和 `why → how`、`architect → arena, how` 两行（上游 0.15.43 起都不需要 `how` 了）、技能速查里 `statechart` 的一句话简介。Gemini 额度恢复后（约 12-07 晚）每种语言跑两次，先 `DATA` 后 `PAGES`，8 种可以同时跑：
-  `agy -p "Your language: LANG=ja. Your part: DATA. Follow the brief below, replacing LANG with ja everywhere.$(printf '\n\n')$(cat docs/l10n/briefs/2026-12-sync-0.15.51.md)" --model gemini-4-hydrogen-xhigh`
-  brief 里写死了同步之前的提交 `39a89e6`，它对着 `git diff 39a89e6` 看英文改了什么。跑完 `node scripts/l10n.mjs check` 全过，再找一个审读者对照英文通读。
+- 0.15.51 这次同步的 8 种语言（2026-12-04）：Gemini 4 Hydrogen XHigh 按 `docs/l10n/briefs/2026-12-sync-0.15.51.md` 翻（每种语言先 `DATA` 后 `PAGES`，brief 对着同步之前的提交 `39a89e6` 看英文改了什么），再由审读者逐种对照英文通读改定，`l10n check` 8 种全过。
 - 外部参考资料（作者的长文等）记在 `docs/sources/README.md`：出处、要点、本站哪页用到、还没用上的地方。原文副本放 `docs/sources/raw/`，不提交。
 - 作者 poteto 一律称「作者」或「poteto」，不用他 / 她。
 - MDX 正文里不能出现裸的 `<`、`{`、`}`：占位符写在代码里，比如 `` `<你的应用名>` ``。

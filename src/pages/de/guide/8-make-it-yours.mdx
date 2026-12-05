@@ -3,7 +3,7 @@ layout: ../../../layouts/Guide.astro
 step: 8
 need: Ein paar echte Aufgaben mit pstack erledigt
 tldr: "Korrigier die KI in einer Zeile mit dem Namen eines Prinzips. Passiert ein Fehler zweimal, blockier ihn mit /correct im Repo."
-description: "Mit dem Namen eines Prinzips nachsteuern; /reflect hält die Lehren einer Aufgabe fest; /correct blockiert wiederkehrende Fehler; /automate-me baut deinen eigenen Modus; einen Skill testen, bevor du ihn änderst."
+description: "Mit dem Namen eines Prinzips nachsteuern; /reflect hält die Lehren einer Aufgabe fest; /correct blockiert wiederkehrende Fehler; /no-prose entfernt Anweisungen, die nicht helfen; /automate-me baut deinen eigenen Modus; einen Skill testen, bevor du ihn änderst."
 ---
 import Callout from "../../../components/Callout.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
@@ -45,6 +45,14 @@ Tipp nur `/correct` ohne Argument ein, dann durchsucht die KI den Verlauf von se
 
 `/reflect` ändert Skills. `/correct` ändert dein Repo.
 
+## Deine Anweisungen für die KI wachsen immer weiter: /no-prose
+
+<Copy id="no-prose" code="/no-prose CLAUDE.md und die Regeln unter .claude/" />
+
+**Was du bekommst**: Die KI teilt jede Anweisung in drei Arten ein. Was den Code wiederholt, wird gelöscht. Was eine Prüfung durchsetzen kann, wird zu einem Lint oder Test, und der Text verschwindet, sobald sich gezeigt hat, dass die Prüfung fehlschlägt. Der Rest wird im direkten Vergleich getestet, und was nicht geholfen hat, wird ebenfalls gelöscht. Am Ende zeigt die KI, wie lang die Dateien vorher und nachher waren.
+
+`/correct` setzt bei wiederkehrenden Fehlern an. `/no-prose` setzt bei den Anweisungsdateien an, die du schon hast.
+
 ## Deinen eigenen Modus bauen: /automate-me
 
 <Copy id="automate" code="/automate-me" />
@@ -57,7 +65,7 @@ Wenn sich deine Gewohnheiten ändern, führ es noch einmal aus: „/automate-me 
 
 <Copy id="eval" code="/poteto-mode Aktualisiere den Review-Skill, damit er fehlende Datenbank-Migrationen erkennt, und führ ein Eval für die Änderung aus." />
 
-**Was du bekommst**: Mehrere KIs erledigen dieselbe Aufgabe, ohne zu wissen, dass sie getestet werden, und eine Bewertungs-KI vergibt Punkte. Schau dir jedes Ergebnis auch selbst an.
+**Was du bekommst**: Die KI schreibt zuerst auf, was als besser zählt, und lässt dann den geänderten Skill und das unveränderte Original dieselben Aufgaben erledigen, ohne dass eine KI weiß, dass sie getestet wird. Alles, was ein Befehl entscheiden kann, entscheidet ein Befehl; nur der Rest geht an eine verblindete Bewertungs-KI eines anderen Modellanbieters. Danach sagt sie dir, ob du die Änderung übernehmen, kürzen oder verwerfen sollst. Schau dir jedes Ergebnis auch selbst an.
 
 <Callout type="warn" title="Ändere keinen Skill mitten in einer Aufgabe">
 Wenn ein Skill schlecht abschneidet, notier dir das und beheb es später in einem eigenen PR. Reviewer sehen eine Skill-Änderung nicht, wenn sie in einer Feature-Änderung vergraben ist.
