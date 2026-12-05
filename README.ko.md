@@ -8,7 +8,7 @@
 
 [pstack](https://github.com/backnotprop/pstack)은 AI가 "다 됐습니다"라고 말하기 전에 직접 돌려 보게 만듭니다.<br>이 가이드는 pstack을 쉬운 말로 설명합니다. 코드를 한 번도 안 써 봤어도 배울 수 있습니다.
 
-<a href="https://pstack.xiaoxiaodong.ai/ko/start/1-why/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ko-1-dark.svg"><img src="assets/doors/ko-1.svg" height="92" alt="코딩은 처음: 입문 3강 · 20분"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/ko/guide/0-what/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ko-2-dark.svg"><img src="assets/doors/ko-2.svg" height="92" alt="코드를 쓴다면: 9단계 전체 가이드"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/ko/skills/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ko-3-dark.svg"><img src="assets/doors/ko-3.svg" height="92" alt="프롬프트 배우기: 35개 스킬 해부"></picture></a>
+<a href="https://pstack.xiaoxiaodong.ai/ko/start/1-why/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ko-1-dark.svg"><img src="assets/doors/ko-1.svg" height="92" alt="코딩은 처음: 입문 3강 · 20분"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/ko/guide/0-what/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ko-2-dark.svg"><img src="assets/doors/ko-2.svg" height="92" alt="코드를 쓴다면: 9단계 전체 가이드"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/ko/skills/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ko-3-dark.svg"><img src="assets/doors/ko-3.svg" height="92" alt="프롬프트 배우기: 36개 스킬 해부"></picture></a>
 
 <sub>무료 · 오픈 소스 · 10개 언어</sub>
 
@@ -32,7 +32,7 @@
   <a href="#-이-가이드가-도와주는-것">이 가이드의 장점</a> ·
   <a href="#-어떻게-일하나">작동 방식</a> ·
   <a href="#-3분-만에-시작하기">시작하기</a> ·
-  <a href="#️-스킬-35개를-한-장에">스킬 맵</a> ·
+  <a href="#️-스킬-36개를-한-장에">스킬 맵</a> ·
   <a href="#-실제-프로젝트에서">실제 프로젝트</a> ·
   <a href="#-밤새-맡겨-두기">밤새 맡기기</a> ·
   <a href="#-로컬에서-실행하기">로컬 실행</a> ·
@@ -70,7 +70,7 @@ AI로 코드를 써 봤다면 아마 이런 일을 겪어 봤을 겁니다.
 
 poteto는 pstack을 자기가 쓰려고 만들었습니다. 공식 문서는 읽는 사람이 이미 숙련된 엔지니어라고 가정합니다.
 
-- **첫날부터 쏟아지는 이름**: 스킬 35개, 플레이북 22개, 원칙 24개, 전부 전문 용어입니다. 정말 필요한 건 어느 것일까요?
+- **첫날부터 쏟아지는 이름**: 스킬 36개, 플레이북 22개, 원칙 24개, 전부 전문 용어입니다. 정말 필요한 건 어느 것일까요?
 - **첫걸음이 안 보인다**: 어느 버전을 설치하지? 설정이 필요한가? 무슨 명령을 입력하지?
 - **명령만 안다고 되는 게 아니다**: 프롬프트에 '완료'가 무엇인지 적지 않으면 여전히 엇나갑니다. 좀 더 꼼꼼하게 엇나갈 뿐이죠.
 - **답을 읽을 수가 없다**: 길고 기술적입니다. 어느 줄이 중요하고 어디를 건너뛰어도 되는지 알 수 없습니다.
@@ -83,7 +83,7 @@ poteto는 pstack을 자기가 쓰려고 만들었습니다. 공식 문서는 읽
 - **필요한 것만 배운다**: 명령은 `/poteto-mode` 하나, 그리고 세 부분으로 된 메시지 하나: **원하는 것 · 완성된 모습 · 끝나면 보여 줄 것**. 나머지는 모두 "필요할 때 찾아보면 됨"이라고 표시해 두었습니다.
 - **상황마다 복사해서 바로 쓰는 프롬프트**: 버그 수정, 기능 추가, 리팩터링, 낯선 코드베이스 넘겨받기, 자기 전에 일 맡기기. 꺾쇠괄호(< >) 부분만 바꿔서 보내면 됩니다.
 - **답 읽는 법을 배운다**: 다시 정리한 목표, 할 일 목록, 검증 결과가 어디 있는지, 잘했는지 어떻게 판단하는지, 엇나갔을 때 보낼 한 줄까지.
-- **고수에게서 프롬프트 쓰는 법을 배운다**: 스킬 35개의 전문을 읽고, 각각 몇 문장씩 뜯어봅니다. 그 문장이 AI에게 무엇을 시키는지, 왜 그렇게 썼는지, 어떻게 가져다 쓰는지.
+- **고수에게서 프롬프트 쓰는 법을 배운다**: 스킬 36개의 전문을 읽고, 각각 몇 문장씩 뜯어봅니다. 그 문장이 AI에게 무엇을 시키는지, 왜 그렇게 썼는지, 어떻게 가져다 쓰는지.
 - **쉬운 말**: 모든 페이지가 첫 줄에서 그 페이지가 무엇을 도와주는지 말하고, 낯선 용어는 마우스를 올리면 설명이 나옵니다.
 - **어느 나라에서든 읽을 수 있다**: 사이트 전체가 10개 언어로 되어 있어, 입문 강의부터 스킬 원문까지 자기 언어로 읽을 수 있습니다.
 - **늘 최신 상태**: 현재 pstack 릴리스와 대조해 확인했고, 모든 명령은 공식 저장소와 같습니다.
@@ -127,10 +127,10 @@ npx skills add backnotprop/pstack
 > [!TIP]
 > 좋은 프롬프트에는 최대 다섯 가지가 들어갑니다: **목표**, **어떻게 되면 완료인지**, **보고 싶은 증거**, **이미 알고 있는 것**, **건드리면 안 되는 것**. 빼는 편이 나은 것은 두 가지입니다: 구체적으로 어떻게 할지, 그리고 원인에 대한 당신의 추측. 자세한 내용은 [3단계](https://pstack.xiaoxiaodong.ai/ko/guide/3-first-task/)를 보세요.
 
-## 🗺️ 스킬 35개를 한 장에
+## 🗺️ 스킬 36개를 한 장에
 
 <p align="center">
-  <img src="assets/en/skills.svg" width="100%" alt="pstack 스킬 맵: 일곱 그룹의 스킬 35개와 원칙 24개">
+  <img src="assets/en/skills.svg" width="100%" alt="pstack 스킬 맵: 일곱 그룹의 스킬 36개와 원칙 24개">
 </p>
 
 평소에는 `/poteto-mode`만 입력하면 됩니다. 나머지는 필요할 때 알아서 부릅니다. 특정 스킬을 이름으로 부르고 싶거나 AI가 언급한 이름을 찾아보고 싶다면 [스킬 레퍼런스](https://pstack.xiaoxiaodong.ai/ko/skills/)를 보세요. 스킬마다 쉬운 한 줄 설명, 언제 쓰는지, 그대로 복사할 수 있는 예문, 함께 설치할 스킬이 있습니다. 스킬을 열면 SKILL.md 전문과 "문장에서 배울 점"을 읽을 수 있습니다. 원문에서 몇 문장을 골라, 각 문장이 AI에게 무엇을 하게 하는지, 왜 그렇게 썼는지, 내 프롬프트에 어떻게 가져다 쓸지 설명합니다.
@@ -164,7 +164,7 @@ npx skills add backnotprop/pstack
 
 - **[입문 과정](https://pstack.xiaoxiaodong.ai/ko/start/1-why/)**: 3강, 20분, 코딩 몰라도 됨 · 무엇을 해 주나 → 설치하기 → 처음 써 보기
 - **[전체 가이드](https://pstack.xiaoxiaodong.ai/ko/guide/0-what/)**: 코드를 쓰는 사람을 위한 9단계 · 무엇인가 → 설치 → 모델 고르기 → 첫 작업 → 먼저 이해하기 → 설계·구현·정리 → 검증과 전달 → 밤새 맡기기 → 익숙해지면
-- **[스킬 레퍼런스](https://pstack.xiaoxiaodong.ai/ko/skills/)**: 스킬 35개, 각각 전문과 문장 해설 포함
+- **[스킬 레퍼런스](https://pstack.xiaoxiaodong.ai/ko/skills/)**: 스킬 36개, 각각 전문과 문장 해설 포함
 - **[How-to](https://pstack.xiaoxiaodong.ai/ko/howto/)**: 17편, 한 편에 한 가지 일
 - **[Wiki](https://pstack.xiaoxiaodong.ai/ko/wiki/)**: 개념 20개 · 한 문장 → 비유 → pstack에서는 → 흔한 오해. 원칙 24개와 플레이북 22개 대조표 포함
 - **[FAQ](https://pstack.xiaoxiaodong.ai/ko/faq/)**: 돈이 드나요? Cursor를 꼭 써야 하나요? 내 코드를 함부로 고치지 않나요?

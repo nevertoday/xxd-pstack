@@ -170,7 +170,7 @@
       "ex": "/maintain-formal-verification-skill"
     },
     "statechart": {
-      "one": "Draws the states a user goes through, and marks the ones that break a rule and how you get there.",
+      "one": "Draws the states a user goes through, and marks the ones that break a rule and how you get there. It can also chart a Lean 4 proof and mark what isn't proven yet.",
       "use": "People who don't read code, like product and design, need to \"see\" how it behaves.",
       "ex": "/statechart What does the user see when editing notes offline"
     },
@@ -215,6 +215,15 @@
       "one": "Finds mistakes the AI keeps repeating and blocks them, with structure and types first and docs last.",
       "use": "You're correcting the same mistake for the second time.",
       "ex": "/correct The AI keeps skipping the repository layer and calling the database client directly"
+    },
+    "no-prose": {
+      "one": "Cleans up the instruction files written for the AI: turns what it can into code checks, tests the rest side by side, and deletes what didn't help.",
+      "use": "AGENTS.md, CLAUDE.md and your rules keep growing, and you can't tell which parts still help.",
+      "ex": "/no-prose CLAUDE.md and the rules under .claude/",
+      "needs": [
+        "poteto-mode",
+        "principle-encode-lessons-in-structure"
+      ]
     },
     "automate-me": {
       "one": "Reads your chats and builds a \"<your-name>-mode\" skill that works the way you do.",

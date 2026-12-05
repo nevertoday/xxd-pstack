@@ -1,0 +1,84 @@
+{
+  "description": "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use for /no-prose.",
+  "brief": {
+    "compare": [
+      {
+        "without": "Cuts a few paragraphs by feel and shortens long sentences.",
+        "with": "Sorts every claim: deletes what restates code, turns what it can into lints or tests."
+      },
+      {
+        "without": "Keeps the old text next to the new check.",
+        "with": "Confirms the new check fails on a real violation, then deletes the old text entirely."
+      },
+      {
+        "without": "Says \"it's clearer now\" and stops.",
+        "with": "Tests the remaining text in three arms and deletes what misses a bar set in advance."
+      }
+    ],
+    "intro": "It keeps only the text that proves itself in a blind test. Scope is the whole repo unless you name folders or files.",
+    "sections": [
+      "Lists every instruction file written for the AI with its size, and sorts each claim: restates code, checkable by a machine, or a judgment call.",
+      "Deletes claims that restate code, turns checkable ones into types, lints or tests, sees them fail, then deletes the text. Security rules stay until real code enforces them.",
+      "Tests what's left in three arms (full, domain-only, almost nothing), 3 runs each, with the prune rule set first and blind grading.",
+      "Reports the scorecard and files never opened, deletes what missed the bar, and turns repeated failures into tests or lints."
+    ]
+  },
+  "lessons": [
+    {
+      "quote": "Verify each new check fails on a real violation, then delete the replaced prose completely.",
+      "quoteTr": "Verify each new check fails on a real violation, then delete the replaced prose completely.",
+      "title": "See the check fail, then delete the text",
+      "does": "After turning a rule into a lint or test, it breaks the rule once on purpose, watches the check fail, and only then deletes the old text.",
+      "why": "A check nobody has seen fail might never fire. Watching it fail once is what makes deleting the text safe.",
+      "try": "When you ask for a test, write: \"Show me this test failing on the old code first, then fix it.\""
+    },
+    {
+      "quote": "Never leave duplicate prose beside the check.",
+      "quoteTr": "Never leave duplicate prose beside the check.",
+      "title": "Keep each rule in one place",
+      "does": "Once a rule becomes a check, the instruction file no longer repeats it.",
+      "why": "When the same thing lives in two places, one goes stale and the AI can't tell which to trust.",
+      "try": "After a config change, tell the AI: \"Delete the doc paragraphs that repeat this config and leave one line pointing to the file.\""
+    },
+    {
+      "quote": "Pre-register the prune rule before running any arm.",
+      "quoteTr": "Pre-register the prune rule before running any arm.",
+      "title": "Set the bar before you look",
+      "does": "Before running the comparison, it writes down how many points count as helping, then prunes by that line.",
+      "why": "Set the bar after seeing results and both people and AIs find reasons to keep what they like.",
+      "try": "When the AI tries a change, write: \"First write down what result counts as success, then run it and judge by that.\""
+    },
+    {
+      "quote": "Distinguish files the agent actually opened from files merely sitting in the system prompt",
+      "quoteTr": "Distinguish files the agent actually opened from files merely sitting in the system prompt",
+      "title": "Check what it actually read",
+      "does": "It reads the run transcripts to see which files the AI really opened. A doc nobody opened did nothing.",
+      "why": "A file being there doesn't mean it was used. Only the transcript shows which text actually reached the AI.",
+      "try": "After a task, ask: \"List the files you actually opened. Don't claim you used any you didn't open.\""
+    },
+    {
+      "quote": "Never delete an operational, runtime, or security rule based on a speculative sketch for code you did not inspect or edit.",
+      "quoteTr": "Never delete an operational, runtime, or security rule based on a speculative sketch for code you did not inspect or edit.",
+      "title": "Draw a line around deleting",
+      "does": "It deletes an operational or security rule only after real code that enforces it exists and passes.",
+      "why": "Cleanup gets carried away. Naming what's off-limits up front keeps the guardrails from going with it.",
+      "try": "When the AI cleans up config, write: \"Don't delete anything about permissions or keys until a replacement is confirmed. List those and ask me.\""
+    }
+  ],
+  "blocks": [
+    "# No prose",
+    "Audit unstructured agent-facing text in scope, replace enforceable rules with executable code, types, lints, or tests, and keep only prose that proves its value under blinded ablation.",
+    "Scope defaults to the repository root, or to the directories and files the caller names.",
+    "## 1. Inventory and classify",
+    "List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAUDE.md`, your harness's rules and skills folders (`.cursor/rules/**` and `.cursor/skills/**` in Cursor, `.claude/rules/**` and `.claude/skills/**` in Claude Code, `.agents/skills/**` in Codex, OpenCode, and others), and architecture or spec docs. For multi-file audits, record each file's byte size and total bytes before and after edits. Classify each individual claim, not just whole files, into restates code or types, mechanically enforceable, or irreducible judgment call.",
+    "## 2. Enforce first and delete dead prose",
+    "Apply the **principle-encode-lessons-in-structure** skill before ablating any prose.",
+    "1. Delete claims that restate code, types, package scripts, or rules an existing linter or compiler check already enforces.\n2. Convert remaining mechanically enforceable claims in scope into types, typed APIs, lints whose error messages name the replacement, or tests. Verify each new check fails on a real violation, then delete the replaced prose completely. Never leave duplicate prose beside the check.\n3. Never delete an operational, runtime, or security rule based on a speculative sketch for code you did not inspect or edit. Keep operational, risk, and policy guardrails until real enforcing code exists and passes verification.\n4. Shrink always-on root files such as `AGENTS.md` and `CLAUDE.md` to concise survivors that checks cannot catch. Keep task-specific judgment calls in on-demand skills or path-scoped rules instead of moving them into always-on root files.",
+    "If zero prose survives Step 2, or if you are reviewing a single short file whose only survivors are concise unencodable operational or policy guardrails, stop here and reply concisely without adding an ablation section or byte-count ceremony. When the caller only asked for an audit and pruned files across multiple docs, close with a brief next-step pointer to Step 3 for the surviving prose instead of padding the reply with an unrun plan.",
+    "## 3. Run a blinded ablation eval on surviving prose",
+    "Follow the [Eval playbook](../poteto-mode/playbooks/eval.md) of the **poteto-mode** skill for blinding and grading hygiene whenever surviving prose remains to justify.",
+    "1. Pick 1 or 2 representative real tasks from the repository, each with an objective rubric and automated stress or probe tests.\n2. Pre-register the prune rule before running any arm. For example, drop the larger text set unless its median beats the smaller set by at least 2 points with no probe regressions.\n3. Run 3 fresh isolated replicates per condition on clean commits that differ only in the text under test:\n   - Condition A has the full current instructions and skills.\n   - Condition B has domain-only instructions.\n   - Condition C has minimal root instructions only, with zero skills and zero extra docs.\n4. Audit every run's raw transcript for actual file opens and leaks. Distinguish files the agent actually opened from files merely sitting in the system prompt, and flag any cross-condition read of git history, sibling branches, or other runs.\n5. Grade blinded diffs and built artifacts only. Strip branch names, commit SHAs, and agent notes before grading. Score with automated probe tests plus a separate judge model from another vendor, counterbalancing order for pairwise comparisons.",
+    "## 4. Report, prune by the rule, and encode failures",
+    "1. Report the scorecard across Conditions A, B, and C with medians, replicate spreads, probe pass rates, and byte sizes before and after.\n2. List every doc and skill that was never opened, every leak or blinding defect found in transcripts or artifacts, and every case where extra text helped or hurt.\n3. Delete every doc, rule, or skill that fails the pre-registered prune rule. Never rationalize keeping prose that missed the bar.\n4. Convert every recurring failure mode seen across replicates into a test, type, or lint instead of adding new prose."
+  ]
+}

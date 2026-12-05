@@ -1,4 +1,4 @@
-// 技能速查：pstack 的 35 个技能（另有 24 条原则，见 Wiki「24 条原则」）。技能速查页和搜索都读这里。
+// 技能速查：pstack 的 36 个技能（另有 24 条原则，见 Wiki「24 条原则」）。技能速查页和搜索都读这里。
 // name: 斜杠命令名 · zh: 一句话说人话 · use: 什么时候用 · ex: 例句 · needs: 要一起装的技能
 // 除了 setup-pstack，所有技能都设了 disable-model-invocation：AI 不会自己决定启用，要么你点名，要么 /poteto-mode 按步骤去读。
 // auto: true 表示 /poteto-mode 的步骤会用到它；manual: true 表示 README 写明「只在你亲手打时运行」。
@@ -41,7 +41,7 @@ export const SKILLS = [
     { name: "maintain-verification-skill", zh: "应用改了，它逐个功能核对验证技能，过时就修。不碰产品代码。", use: "最好每天跑一次，可以设成定时任务。", ex: "/maintain-verification-skill" },
     { name: "create-formal-verification-skill", zh: "测试碰不到的情况（比如并发、重试），检查某条规则永远成立。", use: "有些地方出错代价很高，测试又很难触发。", ex: "/create-formal-verification-skill 任务租约和重试逻辑。同一个任务绝不能同时跑两次。", needs: ["maintain-formal-verification-skill", "statechart"] },
     { name: "maintain-formal-verification-skill", zh: "验证过的代码改了，它更新并重跑检查，告诉你是检查过时还是真有 bug。", use: "合并或重构碰到了验证过的代码。", ex: "/maintain-formal-verification-skill" },
-    { name: "statechart", zh: "把用户会经历的状态画成图，标出违反规则的状态和怎么走到那里。", use: "产品、设计这些不看代码的人，想「看见」程序怎么表现。", ex: "/statechart 离线编辑笔记时用户会看到什么" },
+    { name: "statechart", zh: "把用户会经历的状态画成图，标出违反规则的状态和怎么走到那里。也能把 Lean 4 证明画成图，标出没证完的地方。", use: "产品、设计这些不看代码的人，想「看见」程序怎么表现。", ex: "/statechart 离线编辑笔记时用户会看到什么" },
     { name: "benchmark-checklist", zh: "用 7 个问题核对性能数字，结论只给快、慢、没差别、说不准。", use: "你测了性能，或者别人的数字好得可疑。", ex: "/benchmark-checklist 这个 40% 的提速写进 PR 之前先核一下", auto: true },
   ]},
   { id: "report", title: "汇报、复盘、越用越顺", items: [
@@ -51,6 +51,7 @@ export const SKILLS = [
     { name: "show-me-your-work", zh: "让 AI 每做一个决定就记一行：做了什么、为什么、证据和结果。", use: "长任务，或者你要离开、让它自己跑的任务。", ex: "/show-me-your-work 把你昨晚做的事给我讲一遍", auto: true },
     { name: "reflect", zh: "做完一件事，它读一遍对话，只留下能改变以后做法的教训，你批准了才改。", use: "某次任务太慢、走了弯路，想下次别再犯。", ex: "/reflect 这次太慢了，把学到的记下来，下次别再重复。" },
     { name: "correct", zh: "找出 AI 反复犯的错，优先用结构和类型堵住，最后才写文档。", use: "同一个错，你要纠正第二次的时候。", ex: "/correct AI 老是绕过 repository 层直接调数据库客户端" },
+    { name: "no-prose", zh: "清理写给 AI 的说明文件：能改成代码检查的就改掉，剩下的做对照试验，没帮上忙的删掉。", use: "AGENTS.md、CLAUDE.md、规则越写越长，不知道哪些还有用。", ex: "/no-prose CLAUDE.md 和 .claude/ 下的规则", needs: ["poteto-mode", "principle-encode-lessons-in-structure"] },
     { name: "automate-me", zh: "读你的聊天记录，按你的习惯做一个「<你的名字>-mode」技能。", use: "/poteto-mode 用熟了，想要一套更像你自己的。", ex: "/automate-me" },
   ]},
   { id: "other", title: "其他", items: [

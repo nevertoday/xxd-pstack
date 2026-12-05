@@ -1,6 +1,6 @@
 {
   "name": "reframe",
-  "commit": "9dd3408",
+  "commit": "dc94ac8",
   "description": {
     "en": "Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them. Use for /reframe.",
     "zh": "教用户学会行家怎么称呼自己在做的东西，从解决过同类问题的相邻领域借词，再用这些词重写用户的描述。用于 /reframe。"

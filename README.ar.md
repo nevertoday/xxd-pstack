@@ -10,13 +10,13 @@
 
 مع [pstack](https://github.com/backnotprop/pstack)، يجرّب الذكاء الاصطناعي عمله بنفسه قبل أن يقول لك إنه انتهى.<br>هذا الدليل يشرح pstack بكلمات بسيطة، ويمكنك أن تتعلّمه حتى لو لم تكتب سطر كود من قبل.
 
-<a href="https://pstack.xiaoxiaodong.ai/ar/start/1-why/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ar-1-dark.svg"><img src="assets/doors/ar-1.svg" height="92" alt="لم تكتب كودًا من قبل: 3 دروس · 20 دقيقة"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/ar/guide/0-what/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ar-2-dark.svg"><img src="assets/doors/ar-2.svg" height="92" alt="تكتب الكود: دليل من 9 خطوات"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/ar/skills/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ar-3-dark.svg"><img src="assets/doors/ar-3.svg" height="92" alt="تعلّم كتابة الطلبات: تفكيك 35 مهارة"></picture></a>
+<a href="https://pstack.xiaoxiaodong.ai/ar/start/1-why/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ar-1-dark.svg"><img src="assets/doors/ar-1.svg" height="92" alt="لم تكتب كودًا من قبل: 3 دروس · 20 دقيقة"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/ar/guide/0-what/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ar-2-dark.svg"><img src="assets/doors/ar-2.svg" height="92" alt="تكتب الكود: دليل من 9 خطوات"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/ar/skills/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ar-3-dark.svg"><img src="assets/doors/ar-3.svg" height="92" alt="تعلّم كتابة الطلبات: تفكيك 36 مهارة"></picture></a>
 
 <sub>مجاني · مفتوح المصدر · 10 لغات</sub>
 
 ![مسار المبتدئين](https://img.shields.io/badge/%D9%85%D8%B3%D8%A7%D8%B1_%D8%A7%D9%84%D9%85%D8%A8%D8%AA%D8%AF%D8%A6%D9%8A%D9%86-3_%D8%AF%D8%B1%D9%88%D8%B3-8A9A8C?style=flat-square)
 ![الدليل](https://img.shields.io/badge/%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84-9_%D8%AE%D8%B7%D9%88%D8%A7%D8%AA-8A9A8C?style=flat-square)
-![المهارات](https://img.shields.io/badge/%D8%A7%D9%84%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA-35-D7B9C8?style=flat-square)
+![المهارات](https://img.shields.io/badge/%D8%A7%D9%84%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA-36-D7B9C8?style=flat-square)
 ![How-to](https://img.shields.io/badge/How--to-17_%D8%AF%D9%84%D9%8A%D9%84%D9%8B%D8%A7-C9A97A?style=flat-square)
 ![Wiki](https://img.shields.io/badge/Wiki-20_%D9%85%D8%AF%D8%AE%D9%84%D9%8B%D8%A7-9AA8C4?style=flat-square)
 ![اللغات](https://img.shields.io/badge/%D8%A7%D9%84%D9%84%D8%BA%D8%A7%D8%AA-10-9AA8C4?style=flat-square)
@@ -34,7 +34,7 @@
   <a href="#-كيف-يساعدك-هذا-الدليل">المزايا</a> ·
   <a href="#-كيف-يعمل">كيف يعمل</a> ·
   <a href="#-ابدأ-في-ثلاث-دقائق">البدء</a> ·
-  <a href="#️-35-مهارة-في-خريطة-واحدة">خريطة المهارات</a> ·
+  <a href="#️-36-مهارة-في-خريطة-واحدة">خريطة المهارات</a> ·
   <a href="#-في-مشاريع-حقيقية">مشاريع حقيقية</a> ·
   <a href="#-دعه-يعمل-طوال-الليل">طوال الليل</a> ·
   <a href="#-التشغيل-محليًا">التشغيل محليًا</a> ·
@@ -72,7 +72,7 @@
 
 كتب poteto أداة pstack لاستخدامه الشخصي، والتوثيق الرسمي يفترض أنك مهندس متمرّس أصلًا:
 
-- **سيل من الأسماء من اليوم الأول**: 35 مهارة، و22 دليل عمل، و24 مبدأً، وكلها مصطلحات تقنية. أيّها تحتاج فعلًا؟
+- **سيل من الأسماء من اليوم الأول**: 36 مهارة، و22 دليل عمل، و24 مبدأً، وكلها مصطلحات تقنية. أيّها تحتاج فعلًا؟
 - **لا خطوة أولى واضحة**: أي نسخة تثبّت؟ هل تحتاج إلى إعداد؟ أي أمر تكتب؟
 - **معرفة الأمر لا تكفي**: إذا لم تقل في طلبك ما معنى "انتهى"، فسينحرف رغم ذلك، لكنه ينحرف بعناية أكبر.
 - **ردود لا تفهمها**: طويلة وتقنية، ولا تعرف أي سطر مهم وأي سطر يمكنك تخطّيه.
@@ -85,7 +85,7 @@
 - **تعلّم ما تحتاجه فقط**: أمر واحد هو `/poteto-mode`، ورسالة واحدة من ثلاثة أجزاء: **ماذا أريد · كيف يبدو حين ينتهي · ماذا تُريني بعده**. وكل ما عدا ذلك عليه علامة "ارجع إليه عند الحاجة".
 - **أمر جاهز للنسخ لكل موقف**: إصلاح خلل، إضافة ميزة، إعادة هيكلة، استلام مشروع لا تعرفه، تسليم العمل قبل النوم. غيّر ما بين القوسين < > وأرسل.
 - **تعلّم قراءة ردوده**: أين تجد إعادة صياغته للهدف وقائمة مهامه وفحوصه، وكيف تعرف هل أحسن العمل، وما الجملة الواحدة التي ترسلها حين ينحرف.
-- **تعلّم كتابة الأوامر من خبير**: اقرأ النص الكامل للمهارات الـ 35، مع تفكيك بضع جمل من كل مهارة: ماذا تجعل الذكاء الاصطناعي يفعل، ولماذا صيغت هكذا، وكيف تستعيرها.
+- **تعلّم كتابة الأوامر من خبير**: اقرأ النص الكامل للمهارات الـ 36، مع تفكيك بضع جمل من كل مهارة: ماذا تجعل الذكاء الاصطناعي يفعل، ولماذا صيغت هكذا، وكيف تستعيرها.
 - **كلمات بسيطة**: كل صفحة تبدأ بسطر واحد عمّا تساعدك على إنجازه، والمصطلحات غير المألوفة تشرح نفسها عند تمرير المؤشر فوقها.
 - **مقروء في كل مكان**: الموقع كله متوفر بـ 10 لغات، من الدرس الأول إلى النص الكامل للمهارات، فتقرؤه بلغتك.
 - **محدَّث دائمًا**: روجع على إصدار pstack الحالي، وكل أمر مطابق للمستودع الرسمي.
@@ -137,10 +137,10 @@ npx skills add backnotprop/pstack
 > [!TIP]
 > الأمر الجيد يحتوي خمسة أشياء على الأكثر: **الهدف**، و**متى يُعدّ منتهيًا**، و**الدليل الذي تريد رؤيته**، و**ما تعرفه مسبقًا**، و**ما يجب ألا يُمسّ**. وهناك شيئان من الأفضل عدم كتابتهما: كيف ينفّذ بالضبط، وتخمينك للسبب. التفاصيل في [الخطوة 3](https://pstack.xiaoxiaodong.ai/ar/guide/3-first-task/).
 
-## 🗺️ 35 مهارة في خريطة واحدة
+## 🗺️ 36 مهارة في خريطة واحدة
 
 <p align="center">
-  <img src="assets/en/skills.svg" width="100%" alt="خريطة مهارات pstack: 35 مهارة في سبع مجموعات، إضافة إلى 24 مبدأ">
+  <img src="assets/en/skills.svg" width="100%" alt="خريطة مهارات pstack: 36 مهارة في سبع مجموعات، إضافة إلى 24 مبدأ">
 </p>
 
 في الاستخدام اليومي تكتب `/poteto-mode` فقط، وهو يستدعي البقية عند الحاجة. إذا أردت استدعاء مهارة باسمها، أو البحث عن اسم ذكره الذكاء الاصطناعي، فراجع [مرجع المهارات](https://pstack.xiaoxiaodong.ai/ar/skills/): لكل مهارة شرح بسيط في سطر واحد، ومتى تُستخدم، ومثال جاهز للنسخ، وما يجب تثبيته معها. افتح أي مهارة لتقرأ ملف SKILL.md كاملًا وقسم "ماذا تعلّمنا صياغتها": جمل قليلة من النص الأصلي، وما تجعل كل جملة الذكاء الاصطناعي يفعله، ولماذا كُتبت بهذه الطريقة، وكيف تستعيرها في أوامرك.
@@ -174,7 +174,7 @@ npx skills add backnotprop/pstack
 
 - **[مسار المبتدئين](https://pstack.xiaoxiaodong.ai/ar/start/1-why/)**: 3 دروس، 20 دقيقة، بلا برمجة · ماذا يفعل لك ← تثبيته ← استخدامه أول مرة
 - **[الدليل الكامل](https://pstack.xiaoxiaodong.ai/ar/guide/0-what/)**: 9 خطوات لمن يكتب الكود · ما هو ← التثبيت ← اختيار النماذج ← المهمة الأولى ← الفهم أولًا ← التصميم والبناء والتنظيف ← التحقق والتسليم ← طوال الليل ← بعد أن تعتاد عليه
-- **[مرجع المهارات](https://pstack.xiaoxiaodong.ai/ar/skills/)**: 35 مهارة، لكل منها نصها الكامل وتحليل لصياغتها
+- **[مرجع المهارات](https://pstack.xiaoxiaodong.ai/ar/skills/)**: 36 مهارة، لكل منها نصها الكامل وتحليل لصياغتها
 - **[How-to](https://pstack.xiaoxiaodong.ai/ar/howto/)**: 17 دليلًا، كل دليل لمهمة واحدة
 - **[Wiki](https://pstack.xiaoxiaodong.ai/ar/wiki/)**: 20 مفهومًا · جملة واحدة ← تشبيه ← في pstack ← أخطاء شائعة؛ مع جداول المبادئ الـ 24 وأدلة العمل الـ 22
 - **[الأسئلة الشائعة](https://pstack.xiaoxiaodong.ai/ar/faq/)**: هل يكلّف مالًا؟ هل يجب أن أستخدم Cursor؟ هل سيعبث بالكود الخاص بي؟

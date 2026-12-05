@@ -3,7 +3,7 @@ layout: ../../layouts/Guide.astro
 step: 8
 need: 用 pstack 做过几个真实任务
 tldr: 用原则名一句话纠正它；同一个错出现两次，就用 /correct 从仓库里堵住。
-description: 用原则名一句话纠偏；/reflect 记下一次的教训；/correct 堵住反复出的错；/automate-me 做出你自己的模式；改技能先评测。
+description: 用原则名一句话纠偏；/reflect 记下一次的教训；/correct 堵住反复出的错；/no-prose 清掉没用的说明；/automate-me 做出你自己的模式；改技能先评测。
 ---
 import Callout from "../../components/Callout.astro";
 import Checkpoint from "../../components/Checkpoint.astro";
@@ -45,6 +45,14 @@ pstack 有 24 条<Term k="原则" />，每条都有英文名。比如「先删�
 
 `/reflect` 改的是技能，`/correct` 改的是你的仓库。
 
+## 写给 AI 的说明越堆越长：/no-prose
+
+<Copy id="no-prose" code="/no-prose CLAUDE.md 和 .claude/ 下的规则" />
+
+**你会得到**：它把每条说明分成三类。重复代码的直接删；能写成检查的改成 lint 或测试，确认会报错后删掉原文；剩下的做对照试验，没帮上忙的也删掉。最后给你看删之前和删之后各有多长。
+
+`/correct` 从反复出的错入手，`/no-prose` 从现有的说明文件入手。
+
 ## 做一套你自己的模式：/automate-me
 
 <Copy id="automate" code="/automate-me" />
@@ -57,7 +65,7 @@ pstack 有 24 条<Term k="原则" />，每条都有英文名。比如「先删�
 
 <Copy id="eval" code="/poteto-mode 更新审查技能，让它能发现漏掉的数据库迁移，并对这个改动做一次评测。" />
 
-**你会得到**：几个 AI 在不知道被测的情况下做同一个任务，再由一个评委打分。每份结果你也自己看一遍。
+**你会得到**：它先写下怎么算改好了。改过的技能和没改的原版做同一批任务，做题的 AI 不知道自己在被测。能用命令判断的就用命令判，判不了的交给另一家公司的模型盲评。最后它给出结论：采用、删减，还是放弃。每份结果你也自己看一遍。
 
 <Callout type="warn" title="别在任务中途改技能">
 技能表现不好，先记下来，之后单独开一个 PR 去修。夹在功能改动里，审的人看不见。

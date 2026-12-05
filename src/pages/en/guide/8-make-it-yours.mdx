@@ -3,7 +3,7 @@ layout: ../../../layouts/Guide.astro
 step: 8
 need: A few real tasks done with pstack
 tldr: "Correct the AI in one line with a principle name. When a mistake happens twice, use /correct to block it in the repo."
-description: "Steer with a principle name; /reflect records one task's lessons; /correct blocks repeated mistakes; /automate-me builds your own mode; test a skill before changing it."
+description: "Steer with a principle name; /reflect records one task's lessons; /correct blocks repeated mistakes; /no-prose clears out instructions that don't help; /automate-me builds your own mode; test a skill before changing it."
 ---
 import Callout from "../../../components/Callout.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
@@ -45,6 +45,14 @@ Type just `/correct` with no argument, and it searches the history on its own.
 
 `/reflect` changes skills. `/correct` changes your repo.
 
+## Your instructions for the AI keep growing: /no-prose
+
+<Copy id="no-prose" code="/no-prose CLAUDE.md and the rules under .claude/" />
+
+**What you get**: it sorts every instruction into three kinds. Ones that repeat the code get deleted. Ones a check can enforce become a lint or test, and the text goes once the check is seen to fail. The rest get a side-by-side test, and what didn't help is deleted too. At the end it shows how long the files were before and after.
+
+`/correct` starts from repeated mistakes. `/no-prose` starts from the instruction files you already have.
+
 ## Build your own mode: /automate-me
 
 <Copy id="automate" code="/automate-me" />
@@ -57,7 +65,7 @@ When your habits change, run it again: "/automate-me Update my mode skill with e
 
 <Copy id="eval" code="/poteto-mode Update the review skill so it catches missing database migrations, and run an eval on the change." />
 
-**What you get**: several AIs do the same task without knowing they're tested, and a judge scores them. Look at each result yourself too.
+**What you get**: it first writes down what counts as better, then has the changed skill and the unchanged original do the same tasks, with no AI knowing it's being tested. Whatever a command can decide is decided by a command; only the rest goes to a blind judge from another model vendor. Then it tells you to adopt, trim or drop the change. Look at each result yourself too.
 
 <Callout type="warn" title="Don't change a skill in the middle of a task">
 If a skill does poorly, note it down and fix it later in its own PR. Reviewers can't see a skill change buried in a feature change.

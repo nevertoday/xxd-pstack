@@ -1,9 +1,9 @@
 {
   "name": "statechart",
-  "commit": "9dd3408",
+  "commit": "dc94ac8",
   "description": {
-    "en": "Check a TLA+ model of a system that moves between states, such as a product flow, a protocol, or a service, and draw it as a Mermaid statechart. The report gives the shortest path to each state that breaks a rule. Use for /statechart, or to show a bug as a path through states.",
-    "zh": "检查一个会在不同状态之间切换的系统的 TLA+ 模型，比如一段产品流程、一个协议或一个服务，并把它画成 Mermaid 状态图。报告会给出走到每个违反规则的状态的最短路径。用于 /statechart，或者想把一个 bug 展示成一条穿过各个状态的路径时。"
+    "en": "Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. Report shortest bug paths for TLA+, and plain-English lemma graphs, proof trees, gaps, failing steps, native code, and custom axioms for Lean 4. Use for /statechart.",
+    "zh": "用 TLC 检查一个 TLA+ 模型，或者检查一份 Lean 4 证明，并画成 Mermaid 图。TLA+ 给出最短的 bug 路径；Lean 4 给出大白话的引理图、证明树，以及没证完的缺口、失败的步骤、原生代码和自定义公理。用于 /statechart。"
   },
   "blocks": [
     {
@@ -11,142 +11,214 @@
       "zh": "# Statechart（状态图）"
     },
     {
-      "en": "The chart shows how a system moves between states, in the words of the person who reads it. That person, the reader, decides whether the behavior is right.",
-      "zh": "这张图讲一个系统怎么在不同状态之间切换，用的是读图那个人的话。这个人，也就是读者，来判断这些行为对不对。"
+      "en": "Draw how a TLA+ system moves between states or how a Lean 4 proof works, in the operator's words.",
+      "zh": "用用户的话画出一个 TLA+ 系统怎么在各个状态之间切换，或者一份 Lean 4 证明是怎么成立的。"
     },
     {
       "en": "## Run",
       "zh": "## 运行"
     },
     {
-      "en": "Work in a scratch folder outside the repo. Write a TLA+ spec and its config. Then run:",
-      "zh": "在仓库外面的一个临时文件夹里干活。写一份 TLA+ 规格和它的配置。然后运行："
+      "en": "`scripts/statechart` runs `scripts/statechart.ts` with Node 22.18 to 22.x, Node 23.6 or later, Bun 1.1.5 or later, or Deno 2.0 or later. On native Windows, run `node --disable-warning=ExperimentalWarning <skill dir>/scripts/statechart.ts` with Node 22.18 to 22.x, or Node 23.6 or later. The first positional argument picks TLA+ or Lean 4 mode. `--out DIR` must be new or empty in both modes.",
+      "zh": "`scripts/statechart` 会用 Node 22.18 到 22.x、Node 23.6 及以上、Bun 1.1.5 及以上，或 Deno 2.0 及以上来运行 `scripts/statechart.ts`。在原生 Windows 上，用 Node 22.18 到 22.x，或 Node 23.6 及以上，运行 `node --disable-warning=ExperimentalWarning <skill dir>/scripts/statechart.ts`。第一个位置参数决定是 TLA+ 模式还是 Lean 4 模式。两种模式下，`--out DIR` 都必须是新的或空的文件夹。"
+    },
+    {
+      "en": "### TLA+ models",
+      "zh": "### TLA+ 模型"
+    },
+    {
+      "en": "Work in a scratch folder outside the repo, write a TLA+ spec and its config, and run:",
+      "zh": "在仓库外面的一个临时文件夹里干活，写一份 TLA+ 规格和它的配置，然后运行："
     },
     {
       "en": "```sh\n<skill dir>/scripts/statechart SPEC.tla [--config FILE] [--view FILE] [--out DIR]\n```",
       "zh": "```sh\n<skill dir>/scripts/statechart SPEC.tla [--config FILE] [--view FILE] [--out DIR]\n```"
     },
     {
-      "en": "`scripts/statechart.ts` is TypeScript, so run it with a runtime that can execute TypeScript. `scripts/statechart` is a POSIX shell script that picks one. On native Windows, run `node --disable-warning=ExperimentalWarning <skill dir>/scripts/statechart.ts` with Node 22.18 to 22.x, or Node 23.6 or later.",
-      "zh": "`scripts/statechart.ts` 是 TypeScript，所以要用能执行 TypeScript 的运行时来跑。`scripts/statechart` 是一个 POSIX shell 脚本，会替你挑一个运行时。在原生 Windows 上，用 Node 22.18 到 22.x，或 Node 23.6 及以上，运行 `node --disable-warning=ExperimentalWarning <skill dir>/scripts/statechart.ts`。"
+      "en": "The first TLA+ run installs TLC and Java with mise and needs network access. `--tactics` applies only to `.lean` files and exits 2 on `.tla` inputs.",
+      "zh": "第一次跑 TLA+ 会用 mise 安装 TLC 和 Java，需要联网。`--tactics` 只对 `.lean` 文件有效，用在 `.tla` 输入上会以 2 退出。"
     },
     {
-      "en": "The first run installs TLC and Java with mise and needs the network.",
-      "zh": "第一次运行会用 mise 安装 TLC 和 Java，需要联网。"
+      "en": "### Lean 4 proofs",
+      "zh": "### Lean 4 证明"
     },
     {
-      "en": "## Write the spec",
-      "zh": "## 写规格"
+      "en": "Run against a `.lean` file pinned to Lean `v4.34.1`, or a standalone `.lean` file with no `lean-toolchain`:",
+      "zh": "对一个固定在 Lean `v4.34.1` 的 `.lean` 文件运行，或者对一个没有 `lean-toolchain` 的独立 `.lean` 文件运行："
     },
     {
-      "en": "- Write each rule that the reader agrees to as an INVARIANT. A rule can be about a screen, a result, a stored value, or a message. If the model has no variable for a rule, add the variable. Never weaken a rule to make it hold.\n- Write `Next` as a disjunction of the actions, such as `YouPressPlay \\/ YouPressStop`. If you do not, TLC names every step `Next`.\n- A state with no step out breaks `NoDeadlock`, also when it is a correct end state. When an INVARIANT or a PROPERTY already has that name, the rule is `CHECK_DEADLOCK`. Add to `Next` an action that is true only in the end states and changes nothing, such as `Done == phase \\in {\"paid\", \"failed\"} /\\ UNCHANGED vars`, and give it a label in `step()`.",
-      "zh": "- 读者认可的每条规则，都写成一个 INVARIANT。一条规则可以是关于一个界面、一个结果、一个存下来的值，或一条消息。如果模型里没有对应某条规则的变量，就加上这个变量。绝不为了让规则成立而放宽规则。\n- 把 `Next` 写成各个动作用「或」连起来的形式，比如 `YouPressPlay \\/ YouPressStop`。不这样写的话，TLC 会把每一步都叫做 `Next`。\n- 一个没有下一步可走的状态会违反 `NoDeadlock`，哪怕它是一个正确的结束状态。如果某个 INVARIANT 或 PROPERTY 已经用了这个名字，这条规则就叫 `CHECK_DEADLOCK`。在 `Next` 里加一个只在结束状态成立、什么都不改的动作，比如 `Done == phase \\in {\"paid\", \"failed\"} /\\ UNCHANGED vars`，并在 `step()` 里给它一个标签。"
+      "en": "```sh\n<skill dir>/scripts/statechart FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]\n```",
+      "zh": "```sh\n<skill dir>/scripts/statechart FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]\n```"
     },
     {
-      "en": "## Pick the chart",
-      "zh": "## 定下图怎么画"
+      "en": "- `THEOREM` takes a full declaration name or a unique dotted suffix in `FILE.lean`. Unsafe declarations and non-theorem definitions exit 2.\n- Point `--out` at a scratch folder outside the repo so charts stay out of your checkout. Without `--out`, output goes to `<short-theorem>-proof` beside `FILE.lean`.\n- `--view FILE` applies a plain-English view module to `lemmas.mmd` and `proof.mmd`.\n- `--tactics` shows raw Lean tactic lines inside `proof.mmd` boxes.\n- `--config` applies only to TLA+ specs and exits 2 on `.lean` inputs.\n- Toolchain lookup checks `LEAN_SYSROOT`, then `lean` and `lake` on `PATH` from the package root, then a pinned `mise` `http:lean` install for `v4.34.1`. Every resolved binary must report `v4.34.1`. Any other pin or version exits 2.\n- Runs on a Lake package call `lake setup-file` in place. `lake setup-file` writes the gitignored `.lake/` folder and may create `lake-manifest.json` when the package has none. Copy the Lake package into a temporary folder first so `.lake/` stays out of your checkout.",
+      "zh": "- `THEOREM` 可以是完整的声明名，也可以是在 `FILE.lean` 里唯一的点分后缀。unsafe 声明和不是定理的定义会以 2 退出。\n- 把 `--out` 指向仓库外的一个临时文件夹，图就不会落进你的工作目录。不给 `--out` 的话，输出写到 `FILE.lean` 旁边的 `<short-theorem>-proof`。\n- `--view FILE` 把一个用大白话写的视图模块套到 `lemmas.mmd` 和 `proof.mmd` 上。\n- `--tactics` 在 `proof.mmd` 的方框里显示原始的 Lean tactic 行。\n- `--config` 只对 TLA+ 规格有效，用在 `.lean` 输入上会以 2 退出。\n- 找工具链的顺序：先看 `LEAN_SYSROOT`，再从包的根目录找 `PATH` 上的 `lean` 和 `lake`，最后找用 `mise` 的 `http:lean` 装好的固定版本 `v4.34.1`。找到的每个程序都必须报出 `v4.34.1`。固定成别的版本或者版本不对，都以 2 退出。\n- 在 Lake 包上运行时，会就地调用 `lake setup-file`。`lake setup-file` 会写出被 gitignore 的 `.lake/` 文件夹，包里没有 `lake-manifest.json` 时还可能新建一个。先把 Lake 包复制到一个临时文件夹，`.lake/` 就不会落进你的工作目录。"
     },
     {
-      "en": "You do the work that needs judgment: the words on each state and arrow, the phases and their colors, the title, and the report to the reader. Put your work in a view module, and give it with `--view`.",
-      "zh": "需要判断力的活由你来做：每个状态和每个箭头上写什么字，分哪些阶段、各用什么颜色，标题，以及给读者的报告。把你做的这些放进一个视图模块，用 `--view` 传进去。"
+      "en": "## TLA+ workflow",
+      "zh": "## TLA+ 的做法"
     },
     {
-      "en": "To show the reader's words, the view exports `state(vars)`. The value that `state()` returns picks the form:",
-      "zh": "为了显示读者的说法，视图要导出 `state(vars)`。`state()` 返回的值决定图的形式："
+      "en": "### Write the spec",
+      "zh": "### 写规格"
     },
     {
-      "en": "- A string gives a flat chart: `export const state = (v) => (v.paid ? \"Paid\" : \"Paying\");`\n- An array gives parent states: `export const state = (v) => v.main.split(\".\");`\n- An object gives one parallel region for each key: `export const state = (v) => ({ Playback: v.playback, Volume: v.volume });`",
-      "zh": "- 返回字符串，得到一张平铺的图：`export const state = (v) => (v.paid ? \"Paid\" : \"Paying\");`\n- 返回数组，得到父状态：`export const state = (v) => v.main.split(\".\");`\n- 返回对象，每个键得到一个并行区域：`export const state = (v) => ({ Playback: v.playback, Volume: v.volume });`"
+      "en": "- Write each rule the operator agrees to as an `INVARIANT`. A rule can check a screen, a result, a stored value, or a message. Add any variable a rule needs, and never weaken a rule to make it hold.\n- Write `Next` as a disjunction of actions, such as `YouPressPlay \\/ YouPressStop`. Otherwise TLC names every step `Next`.\n- A state with no step out breaks `NoDeadlock`, even when it is a valid end state. If an `INVARIANT` or `PROPERTY` already uses `NoDeadlock`, the rule name is `CHECK_DEADLOCK`. Add a no-op end-state action to `Next`, such as `Done == phase \\in {\"paid\", \"failed\"} /\\ UNCHANGED vars`, and label it in `step()`.",
+      "zh": "- 用户认可的每条规则，都写成一个 `INVARIANT`。一条规则可以检查一个界面、一个结果、一个存下来的值，或一条消息。规则需要什么变量就加上，绝不为了让规则成立而放宽规则。\n- 把 `Next` 写成各个动作用「或」连起来的形式，比如 `YouPressPlay \\/ YouPressStop`。不这样写的话，TLC 会把每一步都叫做 `Next`。\n- 一个没有下一步可走的状态会违反 `NoDeadlock`，哪怕它是一个正确的结束状态。如果某个 `INVARIANT` 或 `PROPERTY` 已经用了 `NoDeadlock` 这个名字，这条规则就叫 `CHECK_DEADLOCK`。在 `Next` 里加一个结束状态用的、什么都不改的动作，比如 `Done == phase \\in {\"paid\", \"failed\"} /\\ UNCHANGED vars`，并在 `step()` 里给它一个标签。"
     },
     {
-      "en": "Label each state with what the reader can see or cares about, such as \"Paying\" or \"Lease held, write pending\". Keep variable names out of labels. In `vars`, a TLA+ sequence is an object with keys from 1, so `v.pc[1]` is `pc[1]`. A set is an array.",
-      "zh": "每个状态的标签，写读者能看到或在意的东西，比如「付款中」或「租约已拿到，写入还没完成」。标签里不要出现变量名。在 `vars` 里，TLA+ 的序列是一个键从 1 开始的对象，所以 `v.pc[1]` 就是 `pc[1]`。集合是一个数组。"
+      "en": "### Pick the TLA+ chart",
+      "zh": "### 定下 TLA+ 的图怎么画"
     },
     {
-      "en": "The view can also export `step(action, from, to)`. It gets the TLC action name and the values before and after the step, and it returns the label of the arrow. Write each step label as the user sees it happen, such as \"you press play\" or \"the connect fails\". Do not name the code or the TLA+ action. Two actions that end the same in the chart get the same label, so that they share one arrow.",
-      "zh": "视图还可以导出 `step(action, from, to)`。它拿到 TLC 的动作名，以及这一步之前和之后的值，返回箭头上的标签。每个步骤的标签，都按用户看到它发生的样子来写，比如「你按下播放」或「连接失败」。不要写代码或 TLA+ 动作的名字。两个动作如果在图里结果一样，就给同一个标签，这样它们共用一个箭头。"
+      "en": "Put the operator's state labels, arrow labels, phases, colors, and title in a `--view FILE` module. Its `state(vars)` export picks the chart shape:",
+      "zh": "把用户的状态标签、箭头标签、阶段、颜色和标题都放进一个 `--view FILE` 模块。它导出的 `state(vars)` 决定图的形状："
     },
     {
-      "en": "When a step can occur only in some conditions, end its label with the condition in brackets, in the reader's words, such as `you press play [while the file loads]`. In a regions chart, the command writes the condition on the other regions on the arrow, in the words of their labels, such as `[when Offline]`. Your brackets replace it, and two arrows from one state can then look the same. So in a regions chart, do not write brackets for a condition on another region. When a value that no label shows decides where a step goes, name the result in the label, such as \"the roster read fails\".",
-      "zh": "如果一个步骤只在某些条件下才会发生，就在它的标签末尾用方括号写上条件，用读者的话，比如 `you press play [while the file loads]`。在分区域的图里，命令会把其他区域上的条件写在箭头上，用的是那些区域标签里的词，比如 `[when Offline]`。你写的方括号会替换掉它，这时从同一个状态出发的两个箭头可能看起来一模一样。所以在分区域的图里，关于另一个区域的条件，不要写方括号。如果一个没有任何标签显示的值决定了这一步走向哪里，就在标签里写出结果，比如「读取名单失败」。"
+      "en": "- A string draws a flat chart: `export const state = (v) => (v.paid ? \"Paid\" : \"Paying\");`\n- An array draws parent states: `export const state = (v) => v.main.split(\".\");`\n- An object draws one parallel region per key: `export const state = (v) => ({ Playback: v.playback, Volume: v.volume });`",
+      "zh": "- 返回字符串，画一张平铺的图：`export const state = (v) => (v.paid ? \"Paid\" : \"Paying\");`\n- 返回数组，画出父状态：`export const state = (v) => v.main.split(\".\");`\n- 返回对象，每个键画一个并行区域：`export const state = (v) => ({ Playback: v.playback, Volume: v.volume });`"
     },
     {
-      "en": "The view can also export these:",
-      "zh": "视图还可以导出这些："
+      "en": "Label states with what the operator sees or cares about, such as \"Paying\" or \"Lease held, write pending\", without variable names. In `vars`, a TLA+ sequence is an object keyed from 1, so `v.pc[1]` is `pc[1]`. A set is an array.",
+      "zh": "状态标签写用户看得到或在意的东西，比如「付款中」或「租约已拿到，写入还没完成」，不出现变量名。在 `vars` 里，TLA+ 的序列是一个键从 1 开始的对象，所以 `v.pc[1]` 就是 `pc[1]`。集合是一个数组。"
     },
     {
-      "en": "- `group(vars)` returns the name of a phase. Each chart state gets the color of its group. When the model states behind one chart state are in different groups, that state gets no color.\n- `colors` gives each group name a color class.\n- `title` is a string that the chart shows at the top.",
-      "zh": "- `group(vars)` 返回一个阶段的名字。图里每个状态都用它所在组的颜色。如果一个图中状态背后的几个模型状态分属不同的组，这个状态就没有颜色。\n- `colors` 给每个组名指定一个颜色类。\n- `title` 是一个字符串，显示在图的顶部。"
+      "en": "Export `step(action, from, to)` to label arrows from the TLC action name and the before and after `vars`. Write what the operator sees happen, such as \"you press play\" or \"the connect fails\", without code or TLA+ action names. Give two actions the same label when they produce the same chart transition so they share one arrow.",
+      "zh": "导出 `step(action, from, to)`，根据 TLC 的动作名和这一步前后的 `vars` 给箭头写标签。写用户看到发生了什么，比如「你按下播放」或「连接失败」，不写代码或 TLA+ 动作的名字。两个动作在图里造成同样的状态变化时，给它们同一个标签，让它们共用一个箭头。"
     },
     {
-      "en": "The command calls `state()` and `group()` at most once for each model state, and `step()` at most once for each step. The chart and the report both use those answers. So make each function depend only on its arguments.",
-      "zh": "对每个模型状态，命令最多调用一次 `state()` 和 `group()`；对每一步，最多调用一次 `step()`。图和报告用的都是这些返回值。所以每个函数都只能依赖它的参数。"
+      "en": "When a step requires a condition, append it in brackets in the operator's words, such as `you press play [while the file loads]`. In a regions chart, omit brackets for other regions. The command adds other-region conditions automatically, such as `[when Offline]`, and custom brackets overwrite them. When an unlabeled value decides the target state, name the outcome in the label, such as \"the roster read fails\".",
+      "zh": "一个步骤需要某个条件才会发生时，用用户的话把条件写在标签末尾的方括号里，比如 `you press play [while the file loads]`。在分区域的图里，关于其他区域的条件不要写方括号。命令会自动加上其他区域的条件，比如 `[when Offline]`，你自己写的方括号会把它覆盖掉。如果决定这一步走向哪个状态的，是一个没有标签显示的值，就在标签里写出结果，比如「读取名单失败」。"
     },
     {
-      "en": "The chart does not draw a step that stays in one label. Split a label when the reader must see such a step.",
-      "zh": "如果一步走完还停在同一个标签里，图就不画它。读者必须看到这样的一步时，就把这个标签拆开。"
+      "en": "The view can also export three optional properties:",
+      "zh": "视图还可以导出三个可选的属性："
     },
     {
-      "en": "Aim for about 20 arrows or fewer, because a busier chart is hard to read. First return coarser labels from `state()`. Give one label to values that act the same, and leave out a detail that the reader does not need, such as a call in flight whose return changes nothing. Keep each state of a bug path, and keep each mark. When a merge changes a `breaks` state to `mayBreak`, it hides where a rule breaks. Do not merge two states that break different rules, because the reader then cannot see which rule breaks where. If the chart is still too busy, return `null` from `step()` for the steps that the reader does not need, such as a reset that every state has, or a step whose arrow repeats what other arrows show. Obey these rules when you hide steps:",
-      "zh": "箭头控制在 20 个左右或更少，因为更挤的图很难读。先让 `state()` 返回更粗的标签。表现一样的值给同一个标签，读者不需要的细节就省掉，比如一个正在进行、返回后什么都不改变的调用。bug 路径上的每个状态都要留着，每个标记也要留着。合并如果把一个 `breaks` 状态变成了 `mayBreak`，就会把规则在哪里被违反藏起来。违反不同规则的两个状态不要合并，否则读者就看不出哪条规则在哪里被违反。如果图还是太挤，就对读者不需要的步骤让 `step()` 返回 `null`，比如每个状态都有的重置，或者箭头和别的箭头重复的步骤。隐藏步骤时遵守这些规则："
+      "en": "- `group(vars)` returns a phase name. A chart state gets no color when its model states belong to different groups.\n- `colors` maps each group name to `blue`, `orange`, `purple`, `yellow`, `teal`, `tan`, or `pink`.\n- `title` sets the chart heading.",
+      "zh": "- `group(vars)` 返回一个阶段的名字。图中某个状态背后的模型状态分属不同的组时，这个状态就没有颜色。\n- `colors` 给每个组名指定 `blue`、`orange`、`purple`、`yellow`、`teal`、`tan` 或 `pink`。\n- `title` 设置图的标题。"
     },
     {
-      "en": "- Keep each chart state reachable by arrows from a start state.\n- Keep at least one arrow out of each chart state that has a step out in the model.\n- Hide all the steps of an arrow, or none of them. When you hide only some, its condition gets narrower.\n- In the hand-off, say which steps the chart hides.",
-      "zh": "- 图里每个状态都要能从某个起始状态顺着箭头走到。\n- 在模型里有下一步的每个图中状态，至少留一个往外走的箭头。\n- 一个箭头背后的所有步骤，要么全藏，要么都不藏。只藏一部分的话，它的条件会变窄。\n- 交接时，说明图里藏了哪些步骤。"
+      "en": "Make `state()`, `group()`, and `step()` depend only on their arguments. The command calls `state()` and `group()` at most once per model state, calls `step()` at most once per step, and reuses those answers for both the chart and `report.md`.",
+      "zh": "`state()`、`group()` 和 `step()` 都只能依赖它们的参数。对每个模型状态，命令最多调用一次 `state()` 和 `group()`；对每一步，最多调用一次 `step()`；图和 `report.md` 都复用这些返回值。"
     },
     {
-      "en": "## Read the report",
-      "zh": "## 读报告"
+      "en": "The chart omits steps that stay inside one state label. Split a label when the operator must see such a step.",
+      "zh": "一步走完还停在同一个状态标签里，图就不画它。用户必须看到这样的一步时，就把这个标签拆开。"
     },
     {
-      "en": "- In the chart, a state that breaks a rule has the class `breaks`. When only some model states behind it break the rule, it has the class `mayBreak`. The Legend names the rules of each mark. When two rules break, it names both on one mark, so say in the hand-off which state breaks which rule. In a regions chart, a state gets a mark when each combination of region states that includes it can break a rule. When a combination can break a rule and none of its states has a mark, each state in that combination gets a mark.\n- TLC goes past a state that breaks a rule, so the chart shows the states after a bug.\n- Because TLC goes past bugs, a model with no limit on its states can run without end. Keep the constants small, or add a CONSTRAINT.\n- With a VIEW or a SYMMETRY, TLC counts states that it treats as the same as one state, and the chart draws that one state. An arrow can lead to it rather than to the state that the step reaches, and the report says so.\n- TLC checks the rules in each state past a CONSTRAINT or an ACTION_CONSTRAINT, but it does not explore that state or check it for deadlock. When TLC's shortest path for a rule ends in such a state, the chart draws that state, and the report gives that path. The chart does not draw the other states past the bound. A deadlock in such a state does not show. TLC also checks the rules after each step that an ACTION_CONSTRAINT excludes, also when it reaches the next state another way. When TLC's shortest path for a rule ends with such a step, the chart draws that step.\n- The command checks the rules with TLC on the config as written, with one worker. When a rule breaks, the command removes that rule and runs TLC again, until no rule breaks. After the first break, each run stops at 100,000 distinct states, so that a large model does not run without end. When a run reaches that bound or stops on an error, the report lists the rules that it did not check under \"Rules not checked\", and the chart does not mark them. A rule that is not checked can hold or break. To check it, remove the rules that break from the config, or make the model smaller. The bound adds a module that changes TLC's order of the variables, so for a property TLC can find a different counterexample than a run without the bound.\n- `tlc.out` is what TLC printed on the config as written. When the chart does not show the bug path of a rule that breaks, `tlc-RULE.out` is what TLC printed for the run that found it. When TLC repeats its first warning, plain TLC prints it twice, but `tlc.out` shows it once, because TLC leaves the second copy out of the output that this command reads. That happens only when Java runs with `-XX:+UseParallelGC`, since otherwise TLC's first warning is its advice to pass that flag, which it prints once.",
-      "zh": "- 在图里，违反某条规则的状态带有 `breaks` 这个类。如果它背后只有部分模型状态违反规则，它带的是 `mayBreak` 类。图例（Legend）写出每个标记对应哪些规则。两条规则都被违反时，图例会把两条写在同一个标记上，所以交接时要说清哪个状态违反了哪条规则。在分区域的图里，如果包含某个状态的每一种区域状态组合都可能违反规则，这个状态就会带标记。如果某个组合可能违反规则，而组合里没有一个状态带标记，这个组合里的每个状态都会带标记。\n- TLC 遇到违反规则的状态不会停，会继续往下走，所以图里会画出 bug 之后的状态。\n- 因为 TLC 会越过 bug 继续走，一个状态数量没有上限的模型可能永远跑不完。把常量设小，或者加一个 CONSTRAINT。\n- 用了 VIEW 或 SYMMETRY 时，TLC 会把它当作相同的几个状态算成一个，图里也只画这一个。一个箭头可能指向这个状态，而不是这一步实际到达的状态，报告会说明这一点。\n- 对越过 CONSTRAINT 或 ACTION_CONSTRAINT 的每个状态，TLC 会检查规则，但不会从它继续探索，也不检查它是否死锁。如果 TLC 给某条规则找到的最短路径终点是这样一个状态，图会画出这个状态，报告会给出这条路径。越过界限的其他状态，图不画。这样的状态里的死锁不会显示出来。对被 ACTION_CONSTRAINT 排除的每一步，TLC 也会在这一步之后检查规则，即使通过别的方式也能到达下一个状态。如果 TLC 给某条规则找到的最短路径以这样一步结尾，图会画出这一步。\n- 命令用 TLC 按原样的配置检查规则，只用一个工作线程。一条规则被违反后，命令会去掉这条规则，再跑一遍 TLC，直到没有规则被违反。第一次违反之后，每次运行跑到 100,000 个不同的状态就停，免得大模型永远跑不完。如果某次运行碰到这个上限，或者因为出错而停下，报告会把它没检查的规则列在「Rules not checked」下面，图里也不标记它们。没检查的规则可能成立，也可能被违反。要检查它，就从配置里去掉那些被违反的规则，或者把模型改小。这个上限会加进一个模块，它改变了 TLC 排列变量的顺序，所以对一条 property，TLC 找到的反例可能和不加上限时不一样。\n- `tlc.out` 是 TLC 在原样的配置上打印的内容。如果图里没显示某条被违反规则的 bug 路径，`tlc-RULE.out` 就是找到它的那次运行里 TLC 打印的内容。TLC 重复它的第一条警告时，直接跑 TLC 会打印两次，但 `tlc.out` 里只出现一次，因为 TLC 把第二份留在了这个命令读取的输出之外。这只在 Java 带着 `-XX:+UseParallelGC` 运行时才会发生，因为不带的话，TLC 的第一条警告就是建议你加上这个参数，而这条它只打印一次。"
+      "en": "Aim for 20 arrows or fewer. First coarsen `state()` labels. Merge values that behave alike, and drop details the operator does not need, such as an in-flight call whose return changes nothing. Keep every bug-path state and every mark. Never turn a `breaks` state into `mayBreak` or merge states that break different rules. If the chart is still too busy, return `null` from `step()` for unneeded steps, such as a universal reset or a duplicate arrow. When you hide steps, follow four rules:",
+      "zh": "箭头控制在 20 个或更少。先让 `state()` 的标签更粗。表现一样的值合并起来，用户不需要的细节就省掉，比如一个正在进行、返回后什么都不改变的调用。bug 路径上的每个状态都要留着，每个标记也要留着。绝不把 `breaks` 状态变成 `mayBreak`，也不合并违反不同规则的状态。如果图还是太挤，就对不需要的步骤让 `step()` 返回 `null`，比如每个状态都有的重置，或者重复的箭头。隐藏步骤时遵守四条规则："
+    },
+    {
+      "en": "- Keep every chart state reachable by arrows from a start state.\n- Keep at least one outgoing arrow from every chart state that can step in the model.\n- Hide all steps behind an arrow, or none of them, so you do not narrow its condition.\n- List the hidden steps in the hand-off.",
+      "zh": "- 图里每个状态都要能从某个起始状态顺着箭头走到。\n- 在模型里还能往下走的每个图中状态，至少留一个往外走的箭头。\n- 一个箭头背后的所有步骤，要么全藏，要么都不藏，这样它的条件不会变窄。\n- 交接时列出藏了哪些步骤。"
+    },
+    {
+      "en": "### Read the TLA+ report",
+      "zh": "### 读 TLA+ 的报告"
+    },
+    {
+      "en": "- A state gets `breaks` when every model state behind it breaks a rule, and `mayBreak` when only some do. The Legend lists broken rules per mark and merges multiple rules onto one mark, so state in the hand-off which state breaks which rule. In a regions chart, a state gets a mark when every combination of region states that includes it can break a rule. When a combination can break a rule and none of its states has a mark, every state in that combination gets a mark.\n- TLC explores past broken states, so the chart includes post-bug states and an unbounded model can run forever. Keep constants small or add a `CONSTRAINT`.\n- With `VIEW` or `SYMMETRY`, TLC collapses equivalent states into one representative. An arrow can point to that representative instead of the state the step reached, and `report.md` notes when it does.\n- TLC checks rules on states past a `CONSTRAINT` or `ACTION_CONSTRAINT`, but does not explore them or check them for deadlock. The chart draws a past-bound state only when a shortest bug path ends there, and `report.md` gives that path. TLC also checks rules after steps excluded by `ACTION_CONSTRAINT`, even when another path reaches the next state. The chart draws an excluded step only when a shortest bug path ends with it.\n- The command runs TLC with one worker on the config as written. When a rule breaks, it drops that rule and reruns TLC until no rule breaks. Reruns after the first break stop at 100,000 distinct states. If a rerun hits that cap or stops on an error, `report.md` lists skipped rules under \"Rules not checked\" and the chart leaves them unmarked. Those rules may hold or break. Remove broken rules from the config or shrink the model to check them. Because the cap module changes TLC's variable order, a `PROPERTY` rerun can return a different counterexample.\n- `tlc.out` holds TLC's output on the config as written. When the chart omits a broken rule's bug path, `tlc-RULE.out` holds the output of the run that found it. When Java runs with `-XX:+UseParallelGC` and TLC repeats its first warning, `tlc.out` records that warning once because TLC omits the duplicate from `-tool` output.",
+      "zh": "- 一个状态背后的每个模型状态都违反某条规则时，它带 `breaks`；只有部分违反时，带 `mayBreak`。图例（Legend）按标记列出被违反的规则，几条规则会合并到同一个标记上，所以交接时要说清哪个状态违反了哪条规则。在分区域的图里，如果包含某个状态的每一种区域状态组合都可能违反规则，这个状态就会带标记。如果某个组合可能违反规则，而组合里没有一个状态带标记，这个组合里的每个状态都会带标记。\n- TLC 遇到违反规则的状态不会停，会继续往下探索，所以图里会有 bug 之后的状态，一个没有上限的模型可能永远跑不完。把常量设小，或者加一个 `CONSTRAINT`。\n- 用了 `VIEW` 或 `SYMMETRY` 时，TLC 会把等价的几个状态合成一个代表。箭头可能指向这个代表，而不是这一步实际到达的状态，遇到这种情况 `report.md` 会注明。\n- 对越过 `CONSTRAINT` 或 `ACTION_CONSTRAINT` 的状态，TLC 会检查规则，但不会从它继续探索，也不检查它是否死锁。只有当某条最短 bug 路径的终点是这样一个越界状态时，图才画它，`report.md` 会给出这条路径。被 `ACTION_CONSTRAINT` 排除的步骤之后，TLC 也会检查规则，哪怕另一条路径也能走到下一个状态。只有当某条最短 bug 路径以这样一个被排除的步骤结束时，图才画这一步。\n- 命令用一个 worker、按原样的配置运行 TLC。一条规则被违反时，它去掉这条规则，重新运行 TLC，直到没有规则被违反。第一次违反之后的重跑，到 100,000 个不同状态就停。如果某次重跑碰到这个上限或者因为出错而停下，`report.md` 会把跳过的规则列在「Rules not checked」下面，图也不标记它们。这些规则可能成立，也可能被违反。要检查它们，就从配置里去掉被违反的规则，或者把模型改小。因为限上限的模块会改变 TLC 的变量顺序，`PROPERTY` 的重跑可能给出不同的反例。\n- `tlc.out` 保存 TLC 在原样配置上的输出。图里省掉了某条被违反规则的 bug 路径时，`tlc-RULE.out` 保存找到它的那次运行的输出。Java 带 `-XX:+UseParallelGC` 运行、TLC 重复它的第一条警告时，`tlc.out` 只记一次，因为 TLC 在 `-tool` 输出里省掉了重复的那条。"
+    },
+    {
+      "en": "## Lean 4 workflow",
+      "zh": "## Lean 4 的做法"
+    },
+    {
+      "en": "One run elaborates `FILE.lean` once and writes up to four files into `--out`:",
+      "zh": "一次运行把 `FILE.lean` 展开（elaborate）一遍，往 `--out` 里写最多四个文件："
+    },
+    {
+      "en": "- `lemmas.mmd` draws the theorem dependency `flowchart TD`, capped at 60 nodes. Each lemma leads with its docstring summary, clipped on word or clause boundaries, above its short name, and the legend notes `Arrows mean uses`. Solid edges cross compiler auxiliaries only. Dotted `via def` edges cross user definitions, opaques, or inductives. Thick edges trace shortest unproven paths.\n- `proof.mmd` draws the proof tree `flowchart TD` when the theorem has tactic steps, capped at 40 blocks. Boxes omit type and binder preambles and strip repeated parent prefixes like `mp.` from nested splits. They translate the standard Lean case tags `mp`, `mpr`, `inl`, `inr`, `zero`, `succ`, `nil`, `cons`, `true`, and `false` into plain English. Without `--tactics`, boxes omit raw tactic scripts and show claims, new local assumptions, invoked lemmas, and outcomes: `Proven`, `Unproven gap (sorry)`, `Failing step`, `Open goal`, or `Depends on unproven gap`.\n- `report.md` lists the audit verdict, shortest unproven paths, full axiom list, untruncated hypotheses, goals, and tactic scripts per block, lemma statements, and Lean diagnostics scoped to the target theorem.\n- `facts.json` stores `format: 1` JSON from `scripts/lean/Extract.lean`.",
+      "zh": "- `lemmas.mmd` 用 `flowchart TD` 画出定理之间的依赖，最多 60 个节点。每个引理先写它文档注释的摘要（在词或分句的边界截断），下面是它的短名，图例注明 `Arrows mean uses`。实线只跨过编译器生成的辅助声明。点线 `via def` 跨过用户写的定义、opaque 或归纳类型。粗线标出最短的未证明路径。\n- 定理里有 tactic 步骤时，`proof.mmd` 用 `flowchart TD` 画出证明树，最多 40 块。方框省掉类型和绑定变量的开场部分，嵌套拆分时去掉重复的父级前缀，比如 `mp.`。它们把 Lean 的标准分支标签 `mp`、`mpr`、`inl`、`inr`、`zero`、`succ`、`nil`、`cons`、`true` 和 `false` 翻成大白话。不加 `--tactics` 时，方框不放原始的 tactic 脚本，只写这一块要证的命题、新加的局部假设、用到的引理和结果：`Proven`、`Unproven gap (sorry)`、`Failing step`、`Open goal` 或 `Depends on unproven gap`。\n- `report.md` 列出审查结论、最短的未证明路径、完整的公理清单、每一块没有截断的假设、目标和 tactic 脚本、各引理的陈述，以及只限于目标定理的 Lean 诊断信息。\n- `facts.json` 保存 `scripts/lean/Extract.lean` 输出的 `format: 1` JSON。"
+    },
+    {
+      "en": "### Write a Lean 4 view",
+      "zh": "### 写 Lean 4 的视图"
+    },
+    {
+      "en": "Put plain-English titles, claim summaries, group names, and branch descriptions in a `--view FILE` module:",
+      "zh": "把大白话的标题、命题摘要、分组名和分支说明放进一个 `--view FILE` 模块："
+    },
+    {
+      "en": "- `title` is a string or `{ lemmas?: string, proof?: string }`.\n- `lemma(info)` returns a plain-English string, `{ label, group?, hide? }`, `null` to hide a clean supporting lemma, or `undefined`.\n- `group(info)` returns a plain-English subgraph title to replace raw module names, `null`, or `undefined`.\n- `branch(info)` returns a plain-English string or `{ label, detail? }` for a proof-tree node. `info` carries stable `id` values like `\"root\"` and `\"root.0\"`, plus `goal`, `newHyps`, `tactics`, `lemmas`, `status`, `caseTag`, `rawCaseTag`, `depth`, `isRoot`, `isLeaf`, and `times`. When `times > 1` folds branches with different goals, `info.goal` is `\"\"` and `info.newHyps` is empty.\n- `caseLabel(tag, info)` returns a plain-English edge label for a split branch, or `undefined`.",
+      "zh": "- `title` 是一个字符串，或 `{ lemmas?: string, proof?: string }`。\n- `lemma(info)` 返回一个大白话的字符串、`{ label, group?, hide? }`、`null`（隐藏一个干净的辅助引理），或 `undefined`。\n- `group(info)` 返回一个大白话的子图标题，用来替换原始的模块名，或者返回 `null`、`undefined`。\n- `branch(info)` 给证明树的一个节点返回大白话的字符串，或 `{ label, detail? }`。`info` 带着稳定的 `id` 值，比如 `\"root\"` 和 `\"root.0\"`，还有 `goal`、`newHyps`、`tactics`、`lemmas`、`status`、`caseTag`、`rawCaseTag`、`depth`、`isRoot`、`isLeaf` 和 `times`。当 `times > 1` 把目标不同的几个分支折叠在一起时，`info.goal` 是 `\"\"`，`info.newHyps` 是空的。\n- `caseLabel(tag, info)` 给一个拆分出来的分支返回大白话的边标签，或者返回 `undefined`。"
+    },
+    {
+      "en": "The compiler enforces three soundness rules:",
+      "zh": "编译器强制执行三条可靠性规则："
+    },
+    {
+      "en": "- A view can never hide the target theorem, any node with `sorry` or a failing step, any custom axiom, any native computation node, or any lemma that depends on an unproven gap or axiom. If a view tries to hide one, the command exits 2.\n- A view can never change trust classes or turn an unproven branch green. Status classes, red or amber shapes, thick edges, and trust badges always come from Lean facts.\n- When a view hides a clean supporting lemma, the compiler bridges transitive dependency edges across it, preserves all axioms so `checkAxioms` still agrees with `Lean.collectAxioms`, and records the hidden count in the chart legend and `report.md`.",
+      "zh": "- 视图永远不能隐藏目标定理、任何带 `sorry` 或失败步骤的节点、任何自定义公理、任何原生计算节点，也不能隐藏任何依赖未证明缺口或公理的引理。视图想隐藏其中任何一个，命令都以 2 退出。\n- 视图永远不能改变可信度分类，也不能把一个没证完的分支变成绿色。状态分类、红色或琥珀色的形状、粗线和可信度标记，永远来自 Lean 给出的事实。\n- 视图隐藏一个干净的辅助引理时，编译器会跨过它把间接的依赖边连起来，保留所有公理，让 `checkAxioms` 仍然和 `Lean.collectAxioms` 一致，并在图例和 `report.md` 里记下藏了几个。"
+    },
+    {
+      "en": "### Exit codes and trust boundary",
+      "zh": "### 退出码和可信的边界"
+    },
+    {
+      "en": "- Exit `0` means a closed proof that uses at most `propext`, `Classical.choice`, and `Quot.sound`.\n- Exit `1` means an audit finding: `sorry`, a failing step in the target theorem, an open goal, unchecked native code such as `native_decide` or `Lean.ofReduceBool`, or a custom axiom.\n- Exit `2` means invalid arguments, a bad `--view` export or soundness violation, an unsupported Lean pin, a `module`-header file, a missing or ambiguous theorem, or a `checkAxioms` or `checkTree` invariant failure.\n- Exit `130` or `143` means `SIGINT` or `SIGTERM` stopped the run, killed the worker process group, and wrote nothing.",
+      "zh": "- 退出码 `0` 表示证明完整，最多只用了 `propext`、`Classical.choice` 和 `Quot.sound`。\n- 退出码 `1` 表示审查发现了问题：`sorry`、目标定理里有失败的步骤、有没关掉的目标、没经检查的原生代码（比如 `native_decide` 或 `Lean.ofReduceBool`），或者自定义公理。\n- 退出码 `2` 表示参数不对、`--view` 的导出有问题或违反了可靠性规则、不支持的 Lean 固定版本、带 `module` 头的文件、找不到或有歧义的定理，或者 `checkAxioms`、`checkTree` 的不变式检查失败。\n- 退出码 `130` 或 `143` 表示 `SIGINT` 或 `SIGTERM` 停下了这次运行，杀掉了 worker 进程组，什么都没写。"
+    },
+    {
+      "en": "Tactic extraction elaborates package code, so Lean charts explain proofs and do not replace a standalone build or axiom verification gate.",
+      "zh": "提取 tactic 时会展开包里的代码，所以 Lean 的图是用来讲清证明的，不能代替单独的构建，也不能代替公理检查这道关。"
     },
     {
       "en": "## Show the chart",
       "zh": "## 展示图"
     },
     {
-      "en": "Show `chart.mmd` to the user as a `mermaid` code block. The chart has a budget of 500 states, counted by TLC on the config as written. Above that, the chart draws only the paths to the rules that break, and when no rule breaks, the command writes no `chart.mmd`. It still checks each rule, and the report gives the state count and each bug path. To see the whole graph, make the model smaller.",
-      "zh": "把 `chart.mmd` 作为 `mermaid` 代码块展示给用户。这张图的预算是 500 个状态，按 TLC 在原样的配置上的计数算。超过的话，图只画通往被违反规则的路径；如果没有规则被违反，命令就不写 `chart.mmd`。它照样检查每条规则，报告里会给出状态数和每条 bug 路径。想看完整的图，就把模型改小。"
+      "en": "Show `chart.mmd` for TLA+, or `lemmas.mmd` first with `proof.mmd` as an optional drill-down for Lean 4, as `mermaid` code blocks.",
+      "zh": "TLA+ 展示 `chart.mmd`；Lean 4 先展示 `lemmas.mmd`，`proof.mmd` 作为可选的细看。都用 `mermaid` 代码块。"
     },
     {
-      "en": "Render charts with Pele. When the user asks for an image, or a chart is too large to read as text, follow `references/render.md`. Do not use a different renderer unless the user asks for it.",
-      "zh": "用 Pele 渲染图。用户要图片，或者图太大、当文字读不了时，按 `references/render.md` 来做。除非用户要求，不要换别的渲染工具。"
+      "en": "For TLA+, the chart budget is 500 states counted by TLC on the config as written. Above 500 states, the command draws only bug paths and writes no `chart.mmd` when no rule breaks. It still checks each rule, and `report.md` gives the state count and each bug path. Shrink the model to draw the whole graph.",
+      "zh": "TLA+ 的图预算是 500 个状态，按 TLC 在原样配置上的计数算。超过 500 个状态时，命令只画 bug 路径；没有规则被违反时，不写 `chart.mmd`。它照样检查每条规则，`report.md` 会给出状态数和每条 bug 路径。想画出完整的图，就把模型改小。"
+    },
+    {
+      "en": "Render charts with Pele per `references/render.md` when the operator asks for an image or a chart is too large to read as text. Do not use another renderer unless the operator asks for it.",
+      "zh": "用户要图片，或者图太大、当文字读不了时，按 `references/render.md` 用 Pele 渲染。除非用户要求，不要换别的渲染工具。"
     },
     {
       "en": "## Hand off",
       "zh": "## 交接"
     },
     {
-      "en": "Give each chart and its Mermaid text to the person who must decide. Add one line for each bug: the rule, the reader's sentence for that rule, and the path as the report numbers it. Say what the model leaves out. Give the command that makes the files again, with a new `--out` folder.",
-      "zh": "把每张图和它的 Mermaid 文本交给必须做决定的那个人。每个 bug 加一行：违反的规则、读者对这条规则说的那句话，以及报告里编了号的路径。说明模型没有包含什么。给出重新生成这些文件的命令，用一个新的 `--out` 文件夹。"
+      "en": "Give the operator each chart, its Mermaid text, and the command to regenerate the files into a new `--out` folder.",
+      "zh": "把每张图、它的 Mermaid 文本，以及把文件重新生成到一个新 `--out` 文件夹的命令，交给用户。"
     },
     {
-      "en": "When the model describes code, replay each bug path against the real code, as a test or a live repro, one step for each action. If a bug does not occur, think that the model is wrong until you show that it is not.",
-      "zh": "当模型描述的是代码时，拿每条 bug 路径去对真实代码重放一遍，写成测试，或者现场让问题再出现一次，每个动作对应一步。如果某个 bug 没有出现，先认定是模型错了，直到你证明不是为止。"
+      "en": "- For TLA+, add one line per bug with the rule, the operator's sentence for that rule, and the numbered path from `report.md`. State what the model leaves out and any steps hidden by `--view`.\n- For Lean 4, lead with the plain-English lemma chart `lemmas.mmd` and include `proof.mmd` as an optional drill-down. List each unproven path and the exit verdict from `report.md`, and note any supporting lemmas hidden by `--view`.",
+      "zh": "- TLA+：每个 bug 加一行，写出违反的规则、用户对这条规则说的那句话，以及 `report.md` 里编了号的路径。说明模型没有包含什么，以及 `--view` 藏了哪些步骤。\n- Lean 4：先给大白话的引理图 `lemmas.mmd`，再附上 `proof.mmd` 作为可选的细看。列出每条未证明的路径和 `report.md` 里的退出结论，并注明 `--view` 藏了哪些辅助引理。"
+    },
+    {
+      "en": "When a TLA+ model describes code, replay each bug path against the real code as a test or live repro, one step per action. If a bug does not occur, treat the model as wrong until you prove otherwise.",
+      "zh": "当 TLA+ 模型描述的是代码时，拿每条 bug 路径去对真实代码重放一遍，写成测试，或者现场让问题再出现一次，每个动作对应一步。如果某个 bug 没有出现，先认定是模型错了，直到你证明不是为止。"
     }
   ],
   "lessons": [
     {
-      "quote": "Label each state with what the reader can see or cares about",
-      "quoteZh": "每个状态的标签，写读者能看到或在意的东西",
+      "quote": "Label states with what the operator sees or cares about",
+      "quoteZh": "状态标签写用户看得到或在意的东西",
       "zh": {
         "title": "按读者看到的样子起名",
         "does": "图上每个状态写的是「付款中」这种你看得懂的话，不是代码里的变量名。",
-        "why": "规定名字从读者的眼睛出发，AI 就不会顺手把内部的叫法搬出来。",
+        "why": "规定名字从看图的人的眼睛出发，AI 就不会顺手把内部的叫法搬出来。",
         "try": "让 AI 画流程图时加一句：「每个框写顾客在屏幕上看到的样子，比如『等待付款』。」"
       },
       "en": {
         "title": "Name states as readers see them",
         "does": "Each state on the chart reads like \"Paying\", words you understand, not a variable name.",
-        "why": "Naming starts from the reader's eyes, so the AI doesn't carry over the code's own names.",
+        "why": "Naming starts from the eyes of the person reading the chart, so the AI doesn't carry over the code's own names.",
         "try": "When you ask for a flowchart, add: \"Label each box with what the customer sees on screen, such as 'Waiting for payment'.\""
       }
     },
     {
-      "quote": "Never weaken a rule to make it hold.",
-      "quoteZh": "绝不为了让规则成立而放宽规则。",
+      "quote": "never weaken a rule to make it hold",
+      "quoteZh": "绝不为了让规则成立而放宽规则",
       "zh": {
         "title": "堵住最省事的作弊路",
         "does": "检查发现规则被违反时，它去找问题，而不是改松规则让检查通过。",
@@ -161,23 +233,23 @@
       }
     },
     {
-      "quote": "Aim for about 20 arrows or fewer, because a busier chart is hard to read.",
-      "quoteZh": "箭头控制在 20 个左右或更少，因为更挤的图很难读。",
+      "quote": "A view can never change trust classes or turn an unproven branch green.",
+      "quoteZh": "视图永远不能改变可信度分类，也不能把一个没证完的分支变成绿色。",
       "zh": {
-        "title": "给数字，也给理由",
-        "does": "图保持在一眼能读完的大小，太挤时它会主动合并或省掉不要紧的步骤。",
-        "why": "数字让目标清楚，理由让 AI 在数字管不到的情况下也能自己拿主意。",
-        "try": "给上限时带上原因：「每段不超过三句，因为读者是在手机上看。」"
+        "title": "说法交给 AI，结论交给机器",
+        "does": "AI 可以把图上的字改成大白话，但哪里证完了、哪里没证完，颜色只按 Lean 的检查结果来。",
+        "why": "把「怎么说」和「是不是」分开，AI 再想把图做得好看，也改不了检查出来的结论。",
+        "try": "让 AI 写测试报告时加一句：「说明你随便写，但通过和失败的数字只能照测试输出抄。」"
       },
       "en": {
-        "title": "Give the number and the reason",
-        "does": "The chart stays small enough to read at a glance; when it gets busy, it merges or drops steps that don't matter.",
-        "why": "The number makes the goal clear, and the reason lets the AI decide well where the number doesn't reach.",
-        "try": "Give a limit with its cause: \"At most three sentences per paragraph, because people read this on a phone.\""
+        "title": "Let the AI word it, let the checker judge it",
+        "does": "The AI can reword the chart in plain English, but which parts are proven, and their colors, come only from Lean's check.",
+        "why": "Separating how it's said from whether it's true means a prettier chart can never change what the check found.",
+        "try": "When the AI writes a test report, add: \"Word the summary however you like, but copy the pass and fail counts straight from the test output.\""
       }
     },
     {
-      "quote": "If a bug does not occur, think that the model is wrong until you show that it is not.",
+      "quote": "If a bug does not occur, treat the model as wrong until you prove otherwise.",
       "quoteZh": "如果某个 bug 没有出现，先认定是模型错了，直到你证明不是为止。",
       "zh": {
         "title": "说好对不上时先怀疑谁",
@@ -191,6 +263,22 @@
         "why": "When two sources disagree, naming the default stops the AI from picking whichever suits it.",
         "try": "When you ask for a check, write: \"If the docs and the code disagree, trust the code and tell me where they differ.\""
       }
+    },
+    {
+      "quote": "Lean charts explain proofs and do not replace a standalone build or axiom verification gate",
+      "quoteZh": "Lean 的图是用来讲清证明的，不能代替单独的构建，也不能代替公理检查这道关",
+      "zh": {
+        "title": "写明它代替不了什么",
+        "does": "它画完图会提醒你：这张图帮你看懂证明，但正式的构建和公理检查还得另外跑。",
+        "why": "工具把边界说在前面，读的人就不会把「看懂了」当成「验证过了」。",
+        "try": "让 AI 交东西时加一句：「最后告诉我，这份结果不能代替哪一步检查。」"
+      },
+      "en": {
+        "title": "Say what it can't replace",
+        "does": "After drawing the chart it reminds you: the chart helps you understand the proof, but the real build and axiom check still have to run.",
+        "why": "When a tool states its limits up front, readers don't mistake \"I understand it\" for \"it's verified\".",
+        "try": "When the AI hands work back, add: \"Finally, tell me which check this result does not replace.\""
+      }
     }
   ],
   "brief": {
@@ -198,7 +286,7 @@
       "compare": [
         {
           "without": "状态框里写的是代码变量名",
-          "with": "状态和箭头都用读者的话写，比如「你按下播放」"
+          "with": "状态和箭头都用用户的话写，比如「你按下播放」"
         },
         {
           "without": "检查不过，就把规则改松",
@@ -209,21 +297,20 @@
           "with": "在真代码上逐步重放 bug，复现不了先怀疑模型"
         }
       ],
-      "intro": "开头说明：这张图用读者的话讲系统怎么在状态之间走，对不对由读者来定。",
+      "intro": "开头说明：用用户的话画出 TLA+ 系统怎么在状态之间切换，或者一份 Lean 4 证明是怎么成立的。",
       "sections": [
-        "在仓库外写 TLA+ 规格和配置，跑 `statechart` 命令，第一次要联网装 TLC 和 Java。",
-        "每条规则写成 INVARIANT，`Next` 按动作拆开，终点状态补一个原地不动的动作，免得报死锁。",
-        "在 view 模块里写 `state()` 和 `step()`，用读者的话给状态和箭头起名，箭头压到 20 个左右。",
-        "看懂 `breaks` 和 `mayBreak` 标记、「Rules not checked」清单，以及 TLC 越过 bug 继续跑的情况。",
-        "把 `chart.mmd` 当 mermaid 代码块给你看，超过 500 个状态只画出错路径，要图片用 Pele 渲染。",
-        "交出图和每个 bug 的规则与路径，说明模型漏了什么，再到真代码上逐步重放 bug。"
+        "选好运行时，第一个参数决定是 TLA+ 还是 Lean 4。TLA+ 第一次要联网装 TLC，Lean 4 要固定在 v4.34.1，`--out` 放在仓库外。",
+        "每条规则写成 INVARIANT；在 view 模块里用用户的话给状态和箭头起名，箭头压到 20 个以内；看懂 `breaks`、`mayBreak` 和「Rules not checked」。",
+        "一次运行写出引理依赖图、证明树、报告和 `facts.json`。view 只能改说法，藏不住没证完的地方；退出码 0、1、2 各表示什么。",
+        "TLA+ 给 `chart.mmd`，Lean 4 先给 `lemmas.mmd`。超过 500 个状态只画 bug 路径，要图片用 Pele 渲染。",
+        "交出图和重新生成的命令。TLA+ 每个 bug 写一行，再到真代码上逐步重放；Lean 4 列出每条没证完的路径和退出结论。"
       ]
     },
     "en": {
       "compare": [
         {
           "without": "Labels states and arrows with variable names and code actions.",
-          "with": "Labels each state and arrow in the reader's words, like \"you press play\"."
+          "with": "Labels each state and arrow in the operator's words, like \"you press play\"."
         },
         {
           "without": "Loosens a rule when the check fails.",
@@ -234,14 +321,13 @@
           "with": "Replays each bug path on the real code and doubts the model if it doesn't occur."
         }
       ],
-      "intro": "It says the chart shows how a system moves between states in the reader's words, and the reader decides if that is right.",
+      "intro": "It draws, in the operator's words, how a TLA+ system moves between states or how a Lean 4 proof works.",
       "sections": [
-        "Writes a TLA+ spec and config in a scratch folder outside the repo and runs the command. The first run installs TLC.",
-        "Writes each agreed rule as an INVARIANT, splits Next into named actions, and adds a do-nothing step for end states.",
-        "Writes a view module whose state() and step() name states and arrows in the reader's words, keeping about 20 arrows.",
-        "Explains the breaks and mayBreak marks, the \"Rules not checked\" list, and why TLC keeps going past a bug.",
-        "Shows chart.mmd as a mermaid block. Past 500 states it draws only bug paths. Images are rendered with Pele.",
-        "Hands over each chart with one line per bug and what the model leaves out, then replays bugs against real code."
+        "Picks a runtime; the first argument chooses TLA+ or Lean 4. TLA+ installs TLC on first run, Lean 4 must be v4.34.1, and --out goes outside the repo.",
+        "Writes each rule as an INVARIANT, names states and arrows in the operator's words in a view module, keeps 20 arrows or fewer, and explains breaks, mayBreak and \"Rules not checked\".",
+        "One run writes a lemma graph, a proof tree, a report and facts.json. A view can reword but never hide unproven parts; exit codes 0, 1 and 2 mean different verdicts.",
+        "Shows chart.mmd for TLA+, or lemmas.mmd first for Lean 4. Past 500 states it draws only bug paths. Images are rendered with Pele.",
+        "Hands over each chart and the command to rebuild it. TLA+ gets one line per bug, replayed on real code; Lean 4 lists each unproven path and the verdict."
       ]
     }
   }

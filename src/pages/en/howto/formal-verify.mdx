@@ -84,7 +84,7 @@ If the current code really has the bug, you don't get formulas. You get steps li
 
 <Fig id="h-formal-cex" />
 
-Each step maps to a place in the code, so you can walk the counterexample through the real code and confirm the model isn't wrong. To show a PM or designer, use `/statechart`: when a check fails, it tells the shortest failing path in plain words; when it passes, it draws how the system moves between states.
+Each step maps to a place in the code, so you can walk the counterexample through the real code and confirm the model isn't wrong. To show a PM or designer, use `/statechart`: when a check fails, it tells the shortest failing path in plain words; when it passes, it draws how the system moves between states. It can also chart a Lean 4 proof: which lemmas use which, and what isn't proven yet.
 
 <Copy id="fv-chart" code="/statechart what the user sees when they edit a note offline" />
 

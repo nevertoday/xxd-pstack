@@ -1,0 +1,196 @@
+{
+  "name": "no-prose",
+  "commit": "dc94ac8",
+  "description": {
+    "en": "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use for /no-prose.",
+    "zh": "审查写给 AI 看的非结构化文字，把能强制执行的规则换成代码、类型、lint 和测试，剩下的文字用盲测消融来删减。用于 /no-prose。"
+  },
+  "blocks": [
+    {
+      "en": "# No prose",
+      "zh": "# No prose（不要空话）"
+    },
+    {
+      "en": "Audit unstructured agent-facing text in scope, replace enforceable rules with executable code, types, lints, or tests, and keep only prose that proves its value under blinded ablation.",
+      "zh": "审查范围内写给 AI 看的非结构化文字，把能强制执行的规则换成可以运行的代码、类型、lint 或测试，只留下在盲测消融（blinded ablation）里证明了自己有用的文字。"
+    },
+    {
+      "en": "Scope defaults to the repository root, or to the directories and files the caller names.",
+      "zh": "范围默认是仓库根目录，或者调用的人点名的那些目录和文件。"
+    },
+    {
+      "en": "## 1. Inventory and classify",
+      "zh": "## 1. 清点和分类"
+    },
+    {
+      "en": "List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAUDE.md`, your harness's rules and skills folders (`.cursor/rules/**` and `.cursor/skills/**` in Cursor, `.claude/rules/**` and `.claude/skills/**` in Claude Code, `.agents/skills/**` in Codex, OpenCode, and others), and architecture or spec docs. For multi-file audits, record each file's byte size and total bytes before and after edits. Classify each individual claim, not just whole files, into restates code or types, mechanically enforceable, or irreducible judgment call.",
+      "zh": "列出范围内每一个写给 AI 看的非结构化文件，包括 `AGENTS.md`、`CLAUDE.md`、你用的工具的规则和技能文件夹（Cursor 里是 `.cursor/rules/**` 和 `.cursor/skills/**`，Claude Code 里是 `.claude/rules/**` 和 `.claude/skills/**`，Codex、OpenCode 等是 `.agents/skills/**`），以及架构文档或规格文档。审查多个文件时，记下改之前和改之后每个文件的字节数和总字节数。分类要细到每一条说法，而不只是整个文件：重复了代码或类型的、能机械地强制执行的、只能靠判断的。"
+    },
+    {
+      "en": "## 2. Enforce first and delete dead prose",
+      "zh": "## 2. 先改成强制执行，再删掉没用的文字"
+    },
+    {
+      "en": "Apply the **principle-encode-lessons-in-structure** skill before ablating any prose.",
+      "zh": "在对任何文字做消融之前，先套用 **principle-encode-lessons-in-structure** 技能。"
+    },
+    {
+      "en": "1. Delete claims that restate code, types, package scripts, or rules an existing linter or compiler check already enforces.\n2. Convert remaining mechanically enforceable claims in scope into types, typed APIs, lints whose error messages name the replacement, or tests. Verify each new check fails on a real violation, then delete the replaced prose completely. Never leave duplicate prose beside the check.\n3. Never delete an operational, runtime, or security rule based on a speculative sketch for code you did not inspect or edit. Keep operational, risk, and policy guardrails until real enforcing code exists and passes verification.\n4. Shrink always-on root files such as `AGENTS.md` and `CLAUDE.md` to concise survivors that checks cannot catch. Keep task-specific judgment calls in on-demand skills or path-scoped rules instead of moving them into always-on root files.",
+      "zh": "1. 删掉那些重复了代码、类型、包脚本的说法，以及现有 linter 或编译器检查已经在强制执行的规则。\n2. 把范围内剩下的、能机械地强制执行的说法，改成类型、带类型的 API、错误信息里点名替代写法的 lint，或者测试。确认每个新检查在真实违规时确实会失败，然后把被替代的文字整段删掉。绝不在检查旁边留一份重复的文字。\n3. 绝不因为一个对你没看过、没改过的代码的猜测性草图，就删掉一条运维、运行时或安全规则。运维、风险和政策方面的护栏要留着，直到真正执行它们的代码存在并通过验证。\n4. 把 `AGENTS.md`、`CLAUDE.md` 这种每次都加载的根文件，缩减到只剩检查抓不到的、简短的条目。针对具体任务的判断留在按需加载的技能或限定路径的规则里，不要挪进每次都加载的根文件。"
+    },
+    {
+      "en": "If zero prose survives Step 2, or if you are reviewing a single short file whose only survivors are concise unencodable operational or policy guardrails, stop here and reply concisely without adding an ablation section or byte-count ceremony. When the caller only asked for an audit and pruned files across multiple docs, close with a brief next-step pointer to Step 3 for the surviving prose instead of padding the reply with an unrun plan.",
+      "zh": "如果第 2 步之后一点文字都没剩下，或者你审的是单个短文件、剩下的只是几条简短的、没法写成代码的运维或政策护栏，就到此为止，简短回复，不要加消融那一节，也不要走字节数那套过场。如果调用的人只要求审查，而你在多份文档里删了内容，就用一句简短的下一步提示收尾，指向针对剩余文字的第 3 步，不要拿一份没跑过的计划把回复撑长。"
+    },
+    {
+      "en": "## 3. Run a blinded ablation eval on surviving prose",
+      "zh": "## 3. 对剩下的文字跑一次盲测消融评测"
+    },
+    {
+      "en": "Follow the [Eval playbook](../poteto-mode/playbooks/eval.md) of the **poteto-mode** skill for blinding and grading hygiene whenever surviving prose remains to justify.",
+      "zh": "只要还有剩下的文字需要证明自己有用，就按 **poteto-mode** 技能的 [Eval 剧本](../poteto-mode/playbooks/eval.md) 做盲测和打分的规矩。"
+    },
+    {
+      "en": "1. Pick 1 or 2 representative real tasks from the repository, each with an objective rubric and automated stress or probe tests.\n2. Pre-register the prune rule before running any arm. For example, drop the larger text set unless its median beats the smaller set by at least 2 points with no probe regressions.\n3. Run 3 fresh isolated replicates per condition on clean commits that differ only in the text under test:\n   - Condition A has the full current instructions and skills.\n   - Condition B has domain-only instructions.\n   - Condition C has minimal root instructions only, with zero skills and zero extra docs.\n4. Audit every run's raw transcript for actual file opens and leaks. Distinguish files the agent actually opened from files merely sitting in the system prompt, and flag any cross-condition read of git history, sibling branches, or other runs.\n5. Grade blinded diffs and built artifacts only. Strip branch names, commit SHAs, and agent notes before grading. Score with automated probe tests plus a separate judge model from another vendor, counterbalancing order for pairwise comparisons.",
+      "zh": "1. 从仓库里挑 1 到 2 个有代表性的真实任务，每个都有客观的评分标准，以及自动化的压力测试或探测测试。\n2. 在跑任何一组之前，先登记好删减规则。比如：除非大的那份文字的中位数比小的那份至少高 2 分、而且探测测试没有退步，否则就删掉大的那份。\n3. 每种条件跑 3 次全新的、互相隔离的重复，放在干净的提交上，这些提交之间只差被测的那段文字：\n   - 条件 A 带着现在完整的说明和技能。\n   - 条件 B 只带领域相关的说明。\n   - 条件 C 只带最少的根说明，没有技能，也没有额外的文档。\n4. 审查每次运行的原始记录，看它实际打开了哪些文件、有没有泄露。分清 AI 真正打开过的文件和只是放在系统提示里的文件，并标出任何跨条件读取 git 历史、相邻分支或其他运行的情况。\n5. 只给盲化过的 diff 和构建出来的东西打分。打分前去掉分支名、提交 SHA 和 AI 的备注。用自动化探测测试，再加一个另一家厂商的独立评审模型来打分；两两比较时轮换先后顺序。"
+    },
+    {
+      "en": "## 4. Report, prune by the rule, and encode failures",
+      "zh": "## 4. 汇报，按规则删减，把失败写成检查"
+    },
+    {
+      "en": "1. Report the scorecard across Conditions A, B, and C with medians, replicate spreads, probe pass rates, and byte sizes before and after.\n2. List every doc and skill that was never opened, every leak or blinding defect found in transcripts or artifacts, and every case where extra text helped or hurt.\n3. Delete every doc, rule, or skill that fails the pre-registered prune rule. Never rationalize keeping prose that missed the bar.\n4. Convert every recurring failure mode seen across replicates into a test, type, or lint instead of adding new prose.",
+      "zh": "1. 汇报条件 A、B、C 的成绩表：中位数、各次重复之间的差距、探测测试通过率，以及改之前和改之后的字节数。\n2. 列出每一份从没被打开过的文档和技能，在记录或产出里发现的每一处泄露或盲化缺陷，以及每一个额外文字帮了忙或帮了倒忙的例子。\n3. 删掉每一份没过事先登记的删减规则的文档、规则或技能。绝不为没过线的文字找理由留下它。\n4. 把各次重复里反复出现的每一种失败，改成测试、类型或 lint，而不是再加新的文字。"
+    }
+  ],
+  "lessons": [
+    {
+      "quote": "Verify each new check fails on a real violation, then delete the replaced prose completely.",
+      "quoteZh": "确认每个新检查在真实违规时确实会失败，然后把被替代的文字整段删掉。",
+      "zh": {
+        "title": "先看检查会报错，再删文字",
+        "does": "它把一条规矩改成 lint 或测试后，先故意违反一次，看检查真的报错，再删掉原来那段说明。",
+        "why": "没验证过的检查可能永远不会触发；亲眼看它失败一次，删旧文字才有底气。",
+        "try": "让 AI 加测试时写：「先让这个测试在旧代码上失败一次给我看，再修。」"
+      },
+      "en": {
+        "title": "See the check fail, then delete the text",
+        "does": "After turning a rule into a lint or test, it breaks the rule once on purpose, watches the check fail, and only then deletes the old text.",
+        "why": "A check nobody has seen fail might never fire. Watching it fail once is what makes deleting the text safe.",
+        "try": "When you ask for a test, write: \"Show me this test failing on the old code first, then fix it.\""
+      }
+    },
+    {
+      "quote": "Never leave duplicate prose beside the check.",
+      "quoteZh": "绝不在检查旁边留一份重复的文字。",
+      "zh": {
+        "title": "一条规矩只留一处",
+        "does": "规矩变成检查以后，说明文件里不再留一份同样的话。",
+        "why": "同一件事写在两处，迟早有一处过时，AI 就不知道该信哪个。",
+        "try": "改完配置后跟 AI 说：「把文档里重复描述这个配置的段落删掉，只留一句指向配置文件。」"
+      },
+      "en": {
+        "title": "Keep each rule in one place",
+        "does": "Once a rule becomes a check, the instruction file no longer repeats it.",
+        "why": "When the same thing lives in two places, one goes stale and the AI can't tell which to trust.",
+        "try": "After a config change, tell the AI: \"Delete the doc paragraphs that repeat this config and leave one line pointing to the file.\""
+      }
+    },
+    {
+      "quote": "Pre-register the prune rule before running any arm.",
+      "quoteZh": "在跑任何一组之前，先登记好删减规则。",
+      "zh": {
+        "title": "先定输赢标准，再看结果",
+        "does": "跑对照试验之前，它先写下「高出几分才算有用」，结果出来就照这条线删。",
+        "why": "看完结果再定标准，人和 AI 都会给想留的东西找理由。",
+        "try": "让 AI 试一个改法时写：「先写下什么结果算成功，再去跑，跑完按这条标准下结论。」"
+      },
+      "en": {
+        "title": "Set the bar before you look",
+        "does": "Before running the comparison, it writes down how many points count as helping, then prunes by that line.",
+        "why": "Set the bar after seeing results and both people and AIs find reasons to keep what they like.",
+        "try": "When the AI tries a change, write: \"First write down what result counts as success, then run it and judge by that.\""
+      }
+    },
+    {
+      "quote": "Distinguish files the agent actually opened from files merely sitting in the system prompt",
+      "quoteZh": "分清 AI 真正打开过的文件和只是放在系统提示里的文件",
+      "zh": {
+        "title": "看它真读了什么",
+        "does": "它翻运行记录，确认 AI 实际打开过哪些文件。从没被打开过的文档，就是没起作用。",
+        "why": "文件放在那里不等于被用上，只有记录能说明哪段文字真的影响了 AI。",
+        "try": "让 AI 做完后写：「列出你实际打开过的文件，没打开的不要说参考过。」"
+      },
+      "en": {
+        "title": "Check what it actually read",
+        "does": "It reads the run transcripts to see which files the AI really opened. A doc nobody opened did nothing.",
+        "why": "A file being there doesn't mean it was used. Only the transcript shows which text actually reached the AI.",
+        "try": "After a task, ask: \"List the files you actually opened. Don't claim you used any you didn't open.\""
+      }
+    },
+    {
+      "quote": "Never delete an operational, runtime, or security rule based on a speculative sketch for code you did not inspect or edit.",
+      "quoteZh": "绝不因为一个对你没看过、没改过的代码的猜测性草图，就删掉一条运维、运行时或安全规则。",
+      "zh": {
+        "title": "给「删」划一条红线",
+        "does": "运维、安全这类规矩，只有真正执行它的代码写好并验证过，它才删掉那段说明。",
+        "why": "清理任务容易越删越起劲，提前点名不能碰的东西，护栏就不会被顺手删掉。",
+        "try": "让 AI 清理配置时写：「和权限、密钥有关的，没确认有替代就别删，列出来问我。」"
+      },
+      "en": {
+        "title": "Draw a line around deleting",
+        "does": "It deletes an operational or security rule only after real code that enforces it exists and passes.",
+        "why": "Cleanup gets carried away. Naming what's off-limits up front keeps the guardrails from going with it.",
+        "try": "When the AI cleans up config, write: \"Don't delete anything about permissions or keys until a replacement is confirmed. List those and ask me.\""
+      }
+    }
+  ],
+  "brief": {
+    "zh": {
+      "compare": [
+        {
+          "without": "凭感觉删几段，把长句改短",
+          "with": "每条说法分类：重复代码的删，能检查的改成 lint 或测试"
+        },
+        {
+          "without": "改成检查以后，说明文字也留着",
+          "with": "确认新检查会报错后，把原来的文字整段删掉"
+        },
+        {
+          "without": "说一句「精简后更清楚了」就收工",
+          "with": "剩下的文字跑三组对照试验，没过事先定的线就删"
+        }
+      ],
+      "intro": "开头说明：只留下在盲测里证明有用的文字。范围默认整个仓库，也可以点名目录和文件。",
+      "sections": [
+        "列出写给 AI 的每个说明文件，记下字节数，把每条说法分成重复代码的、能机械检查的、只能靠判断的。",
+        "先删重复代码的说法，能检查的改成类型、lint 或测试，确认会报错后删掉原文。安全类规矩没有真代码就不删。",
+        "对剩下的文字跑对照试验：完整、只留领域说明、几乎不留三组，各跑 3 次，事先定好删减标准，盲评打分。",
+        "交出成绩表和从没被打开过的文件，没过线的直接删，反复出现的失败改成测试或 lint。"
+      ]
+    },
+    "en": {
+      "compare": [
+        {
+          "without": "Cuts a few paragraphs by feel and shortens long sentences.",
+          "with": "Sorts every claim: deletes what restates code, turns what it can into lints or tests."
+        },
+        {
+          "without": "Keeps the old text next to the new check.",
+          "with": "Confirms the new check fails on a real violation, then deletes the old text entirely."
+        },
+        {
+          "without": "Says \"it's clearer now\" and stops.",
+          "with": "Tests the remaining text in three arms and deletes what misses a bar set in advance."
+        }
+      ],
+      "intro": "It keeps only the text that proves itself in a blind test. Scope is the whole repo unless you name folders or files.",
+      "sections": [
+        "Lists every instruction file written for the AI with its size, and sorts each claim: restates code, checkable by a machine, or a judgment call.",
+        "Deletes claims that restate code, turns checkable ones into types, lints or tests, sees them fail, then deletes the text. Security rules stay until real code enforces them.",
+        "Tests what's left in three arms (full, domain-only, almost nothing), 3 runs each, with the prune rule set first and blind grading.",
+        "Reports the scorecard and files never opened, deletes what missed the bar, and turns repeated failures into tests or lints."
+      ]
+    }
+  }
+}

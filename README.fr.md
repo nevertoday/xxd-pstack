@@ -8,13 +8,13 @@
 
 [pstack](https://github.com/backnotprop/pstack) l'oblige à tester son propre travail avant de vous dire que c'est fini.<br>Ce guide explique pstack avec des mots simples. Vous pouvez l'apprendre même si vous n'avez jamais écrit une ligne de code.
 
-<a href="https://pstack.xiaoxiaodong.ai/fr/start/1-why/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/fr-1-dark.svg"><img src="assets/doors/fr-1.svg" height="92" alt="Jamais codé ?: 3 leçons · 20 minutes"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/fr/guide/0-what/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/fr-2-dark.svg"><img src="assets/doors/fr-2.svg" height="92" alt="Vous codez: Guide en 9 étapes"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/fr/skills/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/fr-3-dark.svg"><img src="assets/doors/fr-3.svg" height="92" alt="Écrire de bons prompts: 35 skills décortiqués"></picture></a>
+<a href="https://pstack.xiaoxiaodong.ai/fr/start/1-why/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/fr-1-dark.svg"><img src="assets/doors/fr-1.svg" height="92" alt="Jamais codé ?: 3 leçons · 20 minutes"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/fr/guide/0-what/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/fr-2-dark.svg"><img src="assets/doors/fr-2.svg" height="92" alt="Vous codez: Guide en 9 étapes"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/fr/skills/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/fr-3-dark.svg"><img src="assets/doors/fr-3.svg" height="92" alt="Écrire de bons prompts: 36 skills décortiqués"></picture></a>
 
 <sub>Gratuit · open source · 10 langues</sub>
 
 ![Parcours débutant](https://img.shields.io/badge/Parcours_d%C3%A9butant-3_le%C3%A7ons-8A9A8C?style=flat-square)
 ![Guide](https://img.shields.io/badge/Guide-9_%C3%A9tapes-8A9A8C?style=flat-square)
-![Skills](https://img.shields.io/badge/Skills-35-D7B9C8?style=flat-square)
+![Skills](https://img.shields.io/badge/Skills-36-D7B9C8?style=flat-square)
 ![How-to](https://img.shields.io/badge/How--to-17_fiches-C9A97A?style=flat-square)
 ![Wiki](https://img.shields.io/badge/Wiki-20_entr%C3%A9es-9AA8C4?style=flat-square)
 ![Langues](https://img.shields.io/badge/Langues-10-9AA8C4?style=flat-square)
@@ -32,7 +32,7 @@
   <a href="#-ce-que-ce-guide-vous-apporte">Points forts</a> ·
   <a href="#-comment-il-travaille">Fonctionnement</a> ·
   <a href="#-démarrer-en-trois-minutes">Démarrer</a> ·
-  <a href="#️-35-skills-une-seule-carte">Carte des skills</a> ·
+  <a href="#️-36-skills-une-seule-carte">Carte des skills</a> ·
   <a href="#-dans-de-vrais-projets">Projets réels</a> ·
   <a href="#-le-laisser-travailler-toute-la-nuit">Toute la nuit</a> ·
   <a href="#-lancer-en-local">En local</a> ·
@@ -70,7 +70,7 @@ Le modèle n'est pas trop bête. Il travaille simplement sans méthode : il modi
 
 poteto a écrit pstack pour son propre usage. La doc officielle part du principe que vous êtes déjà ingénieur senior :
 
-- **Un mur de noms dès le premier jour** : 35 skills, 22 playbooks, 24 principes, que du jargon. Lesquels vous servent vraiment ?
+- **Un mur de noms dès le premier jour** : 36 skills, 22 playbooks, 24 principes, que du jargon. Lesquels vous servent vraiment ?
 - **Aucun premier pas évident** : quelle version installer ? Faut-il configurer quelque chose ? Quelle commande taper ?
 - **Connaître la commande ne suffit pas** : si votre prompt ne dit pas ce que « terminé » veut dire, l'IA dérape quand même. Elle dérape juste avec plus de soin.
 - **Des réponses illisibles** : longues et techniques. Impossible de savoir quelle ligne compte et laquelle on peut sauter.
@@ -83,7 +83,7 @@ Beaucoup l'installent, l'essaient une fois, se disent « ça ne change pas grand
 - **N'apprenez que l'essentiel** : une commande, `/poteto-mode`, plus un message en trois parties : **Ce que je veux · Le résultat attendu · Ce que tu me montres à la fin**. Tout le reste est marqué « à consulter quand vous en aurez besoin ».
 - **Un prompt prêt à copier pour chaque situation** : corriger un bug, ajouter une fonctionnalité, refactoriser, reprendre un code inconnu, passer le relais avant d'aller dormir. Remplacez ce qui est entre chevrons, et envoyez.
 - **Apprenez à lire ses réponses** : où trouver sa reformulation, sa liste de tâches et ses vérifications, comment savoir si elle a bien travaillé, et quelle phrase envoyer quand elle dérape.
-- **Apprenez à écrire des prompts auprès d'un expert** : lisez le texte intégral des 35 skills, avec quelques phrases de chacune décortiquées : ce que la ligne fait faire à l'IA, pourquoi elle est formulée ainsi et comment la reprendre.
+- **Apprenez à écrire des prompts auprès d'un expert** : lisez le texte intégral des 36 skills, avec quelques phrases de chacune décortiquées : ce que la ligne fait faire à l'IA, pourquoi elle est formulée ainsi et comment la reprendre.
 - **Des mots simples** : chaque page commence par une ligne qui dit ce qu'elle vous aide à faire, et les termes inconnus s'expliquent au survol.
 - **Lisible partout dans le monde** : tout le site existe en 10 langues, de la première leçon au texte complet des skills, pour le lire dans la vôtre.
 - **Tenu à jour** : vérifié sur la version actuelle de pstack ; chaque commande correspond au dépôt officiel.
@@ -127,10 +127,10 @@ Montre-moi le contenu réel de storage avant et après la correction.
 > [!TIP]
 > Un bon prompt contient au plus cinq choses : **l'objectif**, **ce qui compte comme terminé**, **les preuves que vous voulez voir**, **ce que vous savez déjà** et **ce qu'il ne faut pas toucher**. Deux choses sont à éviter : comment le faire exactement, et votre hypothèse sur la cause. Plus de détails à l'[étape 3](https://pstack.xiaoxiaodong.ai/fr/guide/3-first-task/).
 
-## 🗺️ 35 skills, une seule carte
+## 🗺️ 36 skills, une seule carte
 
 <p align="center">
-  <img src="assets/en/skills.svg" width="100%" alt="Carte des skills de pstack : 35 skills en sept groupes, plus 24 principes">
+  <img src="assets/en/skills.svg" width="100%" alt="Carte des skills de pstack : 36 skills en sept groupes, plus 24 principes">
 </p>
 
 Au quotidien, vous ne tapez que `/poteto-mode` ; il appelle les autres quand il en a besoin. Pour en appeler une par son nom, ou chercher un nom que l'IA a mentionné, voir la [référence des skills](https://pstack.xiaoxiaodong.ai/fr/skills/) : chaque skill a un résumé en langage simple, quand l'utiliser, un exemple à copier et ce qu'il faut installer avec. Ouvrez une skill pour lire son SKILL.md complet et « ce que sa formulation enseigne » : quelques phrases de l'original, ce que chacune fait faire à l'IA, pourquoi elle est écrite ainsi et comment la reprendre dans vos propres prompts.
@@ -164,7 +164,7 @@ C'est ici que toutes les étapes précédentes paient : seule une IA **capable d
 
 - **[Parcours débutant](https://pstack.xiaoxiaodong.ai/fr/start/1-why/)**: 3 leçons, 20 minutes, sans coder · ce qu'il fait pour vous → l'installer → l'utiliser pour la première fois
 - **[Guide complet](https://pstack.xiaoxiaodong.ai/fr/guide/0-what/)**: 9 étapes pour ceux qui codent · ce que c'est → installation → choix des modèles → première tâche → comprendre d'abord → concevoir, construire, nettoyer → vérifier et livrer → toute la nuit → une fois à l'aise
-- **[Référence des skills](https://pstack.xiaoxiaodong.ai/fr/skills/)**: 35 skills, chacune avec son texte intégral et une analyse de sa formulation
+- **[Référence des skills](https://pstack.xiaoxiaodong.ai/fr/skills/)**: 36 skills, chacune avec son texte intégral et une analyse de sa formulation
 - **[How-to](https://pstack.xiaoxiaodong.ai/fr/howto/)**: 17 fiches, une tâche chacune
 - **[Wiki](https://pstack.xiaoxiaodong.ai/fr/wiki/)**: 20 notions · une phrase → une analogie → dans pstack → idées reçues ; avec les tableaux des 24 principes et des 22 playbooks
 - **[FAQ](https://pstack.xiaoxiaodong.ai/fr/faq/)**: C'est payant ? Faut-il utiliser Cursor ? Va-t-il abîmer mon code ?
