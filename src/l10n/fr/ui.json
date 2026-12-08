@@ -233,6 +233,7 @@
     "manual": "À taper vous-même",
     "named": "À appeler au besoin",
     "use": "Quand l'utiliser",
+    "get": "Ce que vous obtenez",
     "search": "Filtrer par nom ou tâche, ex. : revue, lent, why",
     "filterLabel": "Qui l'appelle",
     "empty": "Aucun skill ne correspond. Essayez avec moins de mots, ou choisissez « Tous ».",
@@ -246,6 +247,7 @@
   "skillDoc": {
     "ex": "Dites-le comme ça",
     "needs": "Installer avec",
+    "note": "À savoir",
     "guide": "Mode d'emploi complet",
     "sep": ", ",
     "oneLine": "En une phrase",

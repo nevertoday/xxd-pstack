@@ -233,6 +233,7 @@
     "manual": "Escríbela tú",
     "named": "Llámala si hace falta",
     "use": "Cuándo usarla",
+    "get": "Qué obtienes",
     "search": "Filtra por nombre o tarea, p. ej., revisar, lento, por qué",
     "filterLabel": "Quién la llama",
     "empty": "Ninguna skill coincide. Prueba con menos palabras o elige «Todas».",
@@ -246,6 +247,7 @@
   "skillDoc": {
     "ex": "Dilo así",
     "needs": "Se instala con",
+    "note": "Ten en cuenta",
     "guide": "How-to completo",
     "sep": ", ",
     "oneLine": "En una frase",

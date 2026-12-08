@@ -52,7 +52,7 @@ export const zhTemplates = () => ({
   },
   wiki: { groups: Object.fromEntries(WIKI_GROUPS.map((g) => [g, g])), entries: Object.fromEntries(WIKI.map(({ slug, group, see, step, howto, ...t }) => [slug, t])) },
   faq: Object.fromEntries(FAQ.map((g) => [g.id, { title: g.title, items: g.items }])),
-  skills: { groups: Object.fromEntries(SKILLS.map((g) => [g.id, g.title])), skills: Object.fromEntries(SKILLS.flatMap((g) => g.items.map((s) => [s.name, { one: s.zh, use: s.use, ex: s.ex, ...(s.needs ? { needs: s.needs } : {}) }]))) },
+  skills: { groups: Object.fromEntries(SKILLS.map((g) => [g.id, g.title])), skills: Object.fromEntries(SKILLS.flatMap((g) => g.items.map((s) => [s.name, { one: s.zh, use: s.use, get: s.get, ...(s.note ? { note: s.note } : {}), ex: s.ex, ...(s.needs ? { needs: s.needs } : {}) }]))) },
   figs: { ui: FIG_UI.zh, ...Object.fromEntries(Object.entries(FIGS).map(([id, f]) => [id, f.zh])) },
   ...Object.fromEntries(DOC_NAMES().map((n) => {
     const d = docSource(n);

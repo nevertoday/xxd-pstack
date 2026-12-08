@@ -13,6 +13,8 @@
     "poteto-mode": {
       "one": "Der Haupteinstieg. Du sagst, was du willst und was als fertig zählt – die Schritte plant der Skill selbst.",
       "use": "Alles, was Sorgfalt braucht. Bei einer offensichtlichen Ein-Zeilen-Änderung einfach weglassen.",
+      "get": "Die fertige Arbeit und ein kurzer Bericht. Er beginnt mit deinem Ziel, liefert für jede Aussage einen Beleg oder kennzeichnet sie als gemessen, abgeleitet oder Vermutung und nennt die genutzten Prinzipien.",
+      "note": "Der Skill erledigt umkehrbare Arbeit ohne Rückfrage und stoppt nur vor einem Deploy, dem Löschen von Daten oder einem Force-Push auf einen gemeinsamen Branch.",
       "ex": "/poteto-mode Der Export schreibt manchmal doppelte Zeilen. Lös den Fehler zuerst noch mal aus, beheb ihn dann und beweis, dass der Fix funktioniert.",
       "needs": [
         "alle Prinzipien (principle-*)",
@@ -22,6 +24,7 @@
     "poteto-help": {
       "one": "Frag einfach „Welcher Skill passt dazu?“ – er antwortet mit einem Prompt, den du genau so abschicken kannst.",
       "use": "Du fängst gerade erst an oder bist dir nicht sicher, welchen Skill du nehmen sollst.",
+      "get": "Eine direkte Antwort, höchstens ein Beispiel-Prompt, den du genau so abschicken kannst, und ein Link zur Datei, aus der die Antwort stammt.",
       "ex": "/poteto-help Ich will diesen Branch reviewen. Welchen Skill soll ich nehmen?",
       "needs": [
         "die Skills, nach denen du fragst"
@@ -30,36 +33,44 @@
     "setup-pstack": {
       "one": "Wählt deine Modelle aus: Er prüft, was du nutzen kannst, fragt nach deinem Budget und schreibt eine Konfiguration, die alle Skills gemeinsam nutzen.",
       "use": "Führ ihn direkt nach der Installation aus. Später noch mal, wenn du Modelle wechseln oder Geld sparen willst.",
+      "get": "Eine Modell-Einstellungsdatei mit einer Zeile pro Rolle und ihrem Modell, die alle Skills gemeinsam nutzen. Am Ende bietet der Skill an, Prüf-Skills zu erstellen.",
+      "note": "Jeder Lauf überschreibt die gesamte Datei, und die Änderung gilt nur für neue Chats.",
       "ex": "/setup-pstack"
     },
     "in-your-own-words": {
       "one": "Lässt die KI in eigenen Worten wiederholen, was du willst, damit du Missverständnisse früh merkst.",
       "use": "Deine Anfrage ist unübersichtlich oder eine lange Diskussion, und du hast Sorge, dass die KI es falsch versteht.",
+      "get": "Deine Ziele und das Problem, das du lösen willst – in eigenen Worten der KI wiedergegeben, damit du ein Missverständnis bemerkst.",
       "ex": "/in-your-own-words"
     },
     "sharpen": {
       "one": "Schärft deinen Prompt: ergänzt die Schritte und Prüfungen, an die Profis denken würden. Die Arbeit selbst erledigt der Skill nicht.",
       "use": "Eine wichtige Aufgabe, bei der die Anfrage sitzen soll, bevor du sie abschickst.",
+      "get": "Ein umgeschriebener Prompt, der das ergänzt, was Top-Profis tun würden, dazu das Rohmaterial und die Methoden, die sie nutzen würden, und eine Prüfung von außen, ob das Ergebnis stimmt.",
       "ex": "/sharpen Schreib eine Migrationsanleitung für das v2-Config-Format."
     },
     "reframe": {
       "one": "Bringt dir die Begriffe bei, die Fachleute für das nutzen, was du baust, und schreibt deine Beschreibung dann damit um.",
       "use": "Du kannst nicht benennen, was du baust, und kannst die KI deshalb nicht klar darum bitten.",
+      "get": "8 bis 12 Fachbegriffe, nach Wirkung geordnet, jeder mit einer einzeiligen Erklärung und einem verlinkten echten Beispiel – und danach deine Beschreibung, mit diesen Worten umgeschrieben.",
       "ex": "/reframe Die Einstellungsseite speichert manche Felder sofort und andere erst beim Absenden, und Leute verlieren ihre Änderungen."
     },
     "how": {
       "one": "Erklärt, wie ein Stück Code heute läuft: den Ablauf, die wichtigen Typen, die leicht übersehenen Fallen.",
       "use": "Du willst den Code verstehen, bevor du ihn änderst, oder du vermutest, dass er langsam ist.",
+      "get": "Eine Architekturerklärung für einen Senior Engineer ohne Vorkenntnisse in diesem Bereich – genug, um ein mentales Modell aufzubauen und darin zu arbeiten.",
       "ex": "/how Wie deduplizieren wir Benachrichtigungen? Gibt es beim Abfragen der Abonnenten eine N+1-Query?"
     },
     "why": {
       "one": "Findet anhand von Commits und PR-Diskussionen heraus, „warum das so gemacht wurde“ – mit einer Quelle für jede Aussage.",
       "use": "Du stößt auf seltsamen Code oder eine seltsame Konfiguration und willst die Geschichte dahinter wissen – und ob der Grund noch gilt.",
+      "get": "Eine Antwort aus den Aufzeichnungen: was die Autoren in Commits und PR-Diskussionen geschrieben haben, eigene Schlussfolgerungen als solche markiert und was die Aufzeichnungen nicht beantworten.",
       "ex": "/why Warum liegt das Retry-Limit bei 5? Gilt der Grund dafür noch?"
     },
     "teach": {
       "one": "Verbindet /how und /why zu einer Erklärung, die sich Diagramm für Diagramm aufbaut, bis du es verstanden hast.",
       "use": "Eine Zusammenfassung reicht dir nicht und du willst eine Änderung oder ein Modul wirklich verstehen.",
+      "get": "Eine Erklärung im Gesprächston. Sie beginnt mit der kürzesten vollständigen Antwort in ein oder zwei Sätzen, geht auf deine Nachfragen hin tiefer und baut Diagramme eines nach dem anderen auf.",
       "ex": "/teach Geh mit mir durch, wie dieser PR die Retries ändert. Überzeug mich, dass er die eigentliche Ursache behebt und nicht nur das Symptom.",
       "needs": [
         "how",
@@ -69,6 +80,7 @@
     "recall": {
       "one": "Liest deine letzten Chats und gemeinsame Aufzeichnungen, um dich daran zu erinnern, wie der Stand ist und was als Nächstes ansteht.",
       "use": "Du kehrst nach ein paar Tagen zu einem alten Thema zurück oder willst vor einem neuen Chat wieder auf den letzten Stand kommen.",
+      "get": "Ein kurzes Briefing: bis zu 5 Stichpunkte zum aktuellen Stand, jeder Thread mit einem Status-Tag, bis zu 5 wiederkehrende Probleme und der eine beste nächste Schritt.",
       "ex": "/recall Hilf mir auf die Sprünge, wie weit wir letzte Woche beim Export-Feature gekommen sind",
       "needs": [
         "why",
@@ -78,6 +90,7 @@
     "architect": {
       "one": "Bevor Code für mehrere Module entsteht, skizziert der Skill zwei Entwürfe – wie er aufgerufen wird und welche Typen er hat – und wählt den einfacheren.",
       "use": "Die Änderung geht über eine einzelne Funktion hinaus und berührt mehrere Module.",
+      "get": "Zwei verschiedene Entwurfsskizzen (Typen, Signaturen, Modulgrenzen) und die Wahl des Skills: der Entwurf, bei dem jeder Zustand einen Besitzer hat und Aufrufer am wenigsten wissen müssen.",
       "ex": "/architect Entwirf zuerst den Import-Ablauf, schreib noch keinen Code. Am wichtigsten ist mir, wie anderer Code ihn aufruft.",
       "needs": [
         "arena"
@@ -86,21 +99,27 @@
     "arena": {
       "one": "Mehrere KIs versuchen sich einzeln am Problem, ein Modell eines anderen Anbieters bewertet sie, und die beste Lösung übernimmt die guten Ideen der anderen.",
       "use": "Entscheidungen, die sich später schwer ändern lassen, wie Namen, Formate oder Algorithmen, wenn du mehrere Optionen willst.",
+      "get": "Ein zusammengeführtes Ergebnis mit einer kurzen Notiz: auf welchem Kandidaten es aufbaut und warum, was es von den anderen übernommen hat, was verworfen wurde und wie die Prüfung lief.",
+      "note": "Standardmäßig lösen drei Modelle jeweils die ganze Aufgabe und ein Bewertungsmodell vergibt Punkte – das verbraucht viele Tokens.",
       "ex": "/arena Dieses Cache-Key-Format lässt sich später schwer ändern. Gib mir 5 Optionen."
     },
     "swarm": {
       "one": "Teilt die Arbeit in einzelne Stücke auf, schickt pro Stück eine KI los und fasst am Ende alles in einem Bericht zusammen.",
       "use": "Du musst viel auf einmal durchgehen: jedes Paket, jedes Feature.",
+      "get": "Ein gemeinsamer Bericht: eine Ergebnistabelle, in der jedes Teilstück mit PASS, ISSUES oder BLOCKED markiert ist, eine Zeile pro Problem sowie jedes Teilstück, das nicht fertig wurde.",
       "ex": "/swarm Führ check.sh für jedes Paket unter packages/ aus, einen Agenten pro Paket, und gib mir am Ende einen gemeinsamen Bericht."
     },
     "interrogate": {
       "one": "Schickt mehrere verschiedene Modelle auf Bug-Suche in deiner Änderung und behält nur Bugs, die sich mit einem Befehl nachweisen lassen. Der Skill ändert nichts.",
       "use": "Der Code steht, aber du bist dir nicht ganz sicher und willst ihn vor dem Merge gründlich zerpflücken lassen.",
+      "get": "Ein Bericht, in dem jeder verbleibende Befund mit seinem Befehl, der Ausgabe und der Erklärung steht, wie er der Absicht widerspricht – oder ein schlichtes „keine geprüften Befunde“.",
+      "note": "Standardmäßig versuchen drei Modelle jeweils, die Änderung durch Ausführen von Code kaputtzumachen – das verbraucht viele Tokens.",
       "ex": "/interrogate Prüf den ganzen Branch und sei pingelig. Melde nur echte Bugs oder Dinge, die vorher funktioniert haben und jetzt nicht mehr."
     },
     "blast-radius": {
       "one": "Was könnte eine kleine Änderung sonst noch kaputtmachen? Der Skill findet es heraus und führt Code aus, um zu beweisen, warum sie sicher ist.",
       "use": "Die Änderung ist klein, aber du hast noch kein ganz gutes Gefühl dabei.",
+      "get": "Ein Bericht mit dem einen Fakt, warum die Änderung sicher ist (durch Ausführen von Code bewiesen oder als unbewiesen markiert), jedem Risiko samt Datei und Zeile sowie einem Test zum Ausführen vor dem Merge.",
       "ex": "/blast-radius Worauf wirkt sich diese Änderung sonst noch aus?",
       "needs": [
         "arena",
@@ -112,31 +131,39 @@
     "figure-it-out": {
       "one": "Wenn keiner der 22 fertigen Ansätze passt, entwirft der Skill direkt einen neuen. Du kannst jeden Schritt prüfen.",
       "use": "Große Aufgaben, Aufgaben ohne fertigen Ansatz oder Aufgaben, die du prüfst, wenn du zurück bist.",
+      "get": "Der entworfene Schritt-für-Schritt-Plan, welche Sorgfaltsstufe der Skill gewählt hat und warum, wo das Entscheidungsprotokoll liegt, was gegen den Fertig-Test geprüft ist und was noch offen bleibt.",
+      "note": "Eine große Aufgabe kann Stunden dauern, daher zeigt dir der Skill den Rahmen einmal, bevor der lange Lauf startet.",
       "ex": "/figure-it-out Stell alle Aufrufer vom Sync-Store auf den neuen Async-Store um, bei exakt gleichem Verhalten."
     },
     "tdd": {
       "one": "Schreibt zuerst einen fehlschlagenden Test, korrigiert dann den Code und lässt den Test noch mal laufen, um zu sehen, dass er durchläuft.",
       "use": "Wenn du einen Bug behebst und sich Tests auf deinem Rechner leicht ausführen lassen.",
+      "get": "Ein Test, der vor dem Fix fehlschlägt und danach besteht, wobei beide Läufe gezeigt werden. Wenn ein Test nicht praktikabel ist, nennt der Skill den Grund und welche Prüfung er stattdessen genutzt hat.",
       "ex": "/tdd implementieren"
     },
     "typescript-best-practices": {
       "one": "Übersetzt die Typ-Prinzipien in konkrete TypeScript-Gewohnheiten, etwa jeden möglichen Fall abzudecken.",
       "use": "Die Aufgabe berührt Dateien mit .ts / .tsx. Der Skill lädt sich nicht von selbst – du musst ihn nennen.",
+      "get": "TypeScript nach diesen Regeln geschrieben: Varianten über ein kind-Feld unterschieden, keine as-Casts und ein Compiler-Fehler, wenn ein neuer Fall unbehandelt bleibt.",
       "ex": "/typescript-best-practices"
     },
     "unslop": {
       "one": "Nimmt Texten den „KI-Beigeschmack“: Standardfloskeln, Worthülsen, Dreierlisten, lange Gedankenstriche.",
       "use": "READMEs, PR-Beschreibungen, Commit-Nachrichten oder eine zu ausschweifende KI-Antwort.",
+      "get": "Dein umgeschriebener Text mit derselben Bedeutung und demselben Ton – ohne Füllwörter, KI-Vokabular, Gedankenstriche und nichtssagende Schlusssätze.",
       "ex": "/unslop Räum den neuen README-Text auf, keine langen Gedankenstriche"
     },
     "no-comments": {
       "one": "Räumt Kommentare vor dem Review auf und behält nur Lizenzen, öffentliche API-Doku und Hinweise auf externe Regeln.",
       "use": "Bevor der Code ins Review geht.",
+      "get": "Dein Diff mit aufgeräumten Kommentaren, plus eine Liste: wie viele gelöscht wurden, welche wiederhergestellt wurden, welche Workarounds behoben wurden und was noch offen ist.",
+      "note": "Der Skill löscht nicht nur Kommentare. Er schreibt auch den Workaround-Code um, den die Kommentare erklärt haben.",
       "ex": "/no-comments den Diff"
     },
     "technical-writing": {
       "one": "Schreibt Doku nach einem klaren Standard und überarbeitet Zeile für Zeile, bis selbst müde Devs sie beim ersten Lesen verstehen.",
       "use": "Wenn du Doku, RFCs, READMEs, PR-Beschreibungen oder Commit-Nachrichten schreibst.",
+      "get": "Überarbeitete Doku, PR-Beschreibungen oder Commit-Nachrichten: ein Modus pro Dokument, ein Gedanke pro Satz und die echten Datei- und Befehlsnamen.",
       "ex": "/technical-writing Prüf die README-Änderungen",
       "needs": [
         "unslop"
@@ -145,6 +172,8 @@
     "create-verification-skill": {
       "one": "Erstellt einen „Prüf-Skill“ für dein Projekt: Damit lernt die KI, jedes Feature wirklich so zu bedienen wie echte Nutzer.",
       "use": "Du hast keinen automatischen Weg zu belegen, dass ein Feature wirklich funktioniert. Das Nützlichste, was du zum Einstieg tun kannst.",
+      "get": "Ein verify-<app>-Skill in deinem Projekt, der erklärt, wie die App gestartet, geprüft, bedient und aufgeräumt wird und wo Belege landen – mit Hinweisen zu 3 bis 5 Haupt-Features, bereits einmal ausgeführt.",
+      "note": "Dein Projekt muss lokal laufen. Startet es nicht, behebt der Skill das zuerst oder sagt dir genau, was es blockiert.",
       "ex": "/create-verification-skill",
       "needs": [
         "maintain-verification-skill"
@@ -153,11 +182,14 @@
     "maintain-verification-skill": {
       "one": "Geht nach Änderungen an der App den Prüf-Skill Feature für Feature durch und korrigiert Veraltetes. Fasst nie Produktcode an.",
       "use": "Am besten einmal am Tag laufen lassen. Du kannst daraus eine geplante Aufgabe machen.",
+      "get": "Eines von drei Ergebnissen: clean ohne PR, ein PR mit belegten Korrekturen am Skill oder blocked samt Grund. Gefundene Produkt-Bugs listet der Skill separat für dich auf.",
       "ex": "/maintain-verification-skill"
     },
     "create-formal-verification-skill": {
       "one": "Für Fälle, die Tests nicht erreichen (wie Nebenläufigkeit oder Retries), prüft der Skill, ob eine Regel jedes Mal gilt.",
       "use": "Stellen, an denen ein Fehler teuer ist und Tests ihn kaum auslösen können.",
+      "get": "Ein Prüf-Skill, den du mit einem Befehl erneut ausführst, plus eine einfache Zusammenfassung: die geprüfte Regel, das Werkzeug samt Grund, die Grenzen, was er gefunden hat und was außen vor bleibt.",
+      "note": "Der Skill meldet gefundene Bugs und ändert keinen Produktcode, außer du bittest darum.",
       "ex": "/create-formal-verification-skill Job-Leases und Retry-Logik. Derselbe Job darf niemals zweimal gleichzeitig laufen.",
       "needs": [
         "maintain-formal-verification-skill",
@@ -167,26 +199,32 @@
     "maintain-formal-verification-skill": {
       "one": "Wenn sich geprüfter Code ändert, aktualisiert der Skill die Prüfung und lässt sie erneut laufen. Er sagt dir: veraltete Prüfung oder echter Bug.",
       "use": "Ein Merge oder ein Refactoring hat geprüften Code berührt.",
+      "get": "Ein Ergebnis pro Prüfung: synchron, aktualisiert, Bug oder blockiert. Jeder Bug kommt als schrittweiser Ablauf mit seinem Schaden und dem Commit, der ihn eingeführt hat.",
       "ex": "/maintain-formal-verification-skill"
     },
     "statechart": {
       "one": "Zeichnet die Zustände auf, die Nutzer durchlaufen, und markiert alle, die eine Regel brechen – und wie man dorthin kommt. Auch ein Lean-4-Beweis lässt sich als Diagramm zeichnen, mit Markierung dessen, was noch nicht bewiesen ist.",
       "use": "Leute, die keinen Code lesen, etwa aus Produkt und Design, müssen „sehen“, wie es sich verhält.",
+      "get": "Mermaid-Diagramme, die Zustände markieren, die eine Regel brechen, samt dem kürzesten Pfad dorthin. Bei Lean 4 ein Lemma-Graph und ein Beweisbaum, die unbewiesene Lücken markieren.",
+      "note": "Braucht eine aktuelle Version von Node (22.18 oder neuer), Bun oder Deno. Der erste TLA+-Lauf lädt Java und TLC herunter und braucht dafür eine Netzwerkverbindung.",
       "ex": "/statechart Was sehen Nutzer, wenn sie Notizen offline bearbeiten"
     },
     "benchmark-checklist": {
       "one": "Prüft eine Performance-Zahl anhand von 7 Fragen. Das Urteil lautet nur: schneller, langsamer, kein Unterschied oder nicht sicher.",
       "use": "Du hast Performance gemessen, oder die Zahlen von jemandem sehen verdächtig gut aus.",
+      "get": "Zuerst ein Urteil (schneller, langsamer, kein messbarer Unterschied oder nicht eindeutig), dann die Zahl mit ihrer Einheit, die Anzahl der Läufe, die Spannweite und was sie begrenzt.",
       "ex": "/benchmark-checklist Prüf diese Beschleunigung um 40 %, bevor sie in den PR kommt"
     },
     "bro": {
       "one": "Sagt die letzte Antwort noch mal in einfachen Worten: kürzer, ohne Fachjargon.",
       "use": "Die Antwort der KI war sehr technisch und du weißt immer noch nicht, was sie gesagt hat.",
+      "get": "Die letzte Antwort noch einmal in einfachen Worten, kürzer und ohne Fachjargon.",
       "ex": "/bro"
     },
     "ketchup": {
       "one": "Klingt wie „catch up“: was sich geändert hat und welche Entscheidungen auf dich warten. Der Skill liest nur und ändert nie etwas.",
       "use": "Du warst kurz weg und willst ein schnelles Update.",
+      "get": "Ein erster Satz darüber, was auf dich wartet, dann Screenshots oder Diagramme, eine Zeile für jeden Punkt, um den du gebeten hast, und jede Entscheidung mit Empfehlung, Beleg und Risiko.",
       "ex": "/ketchup",
       "needs": [
         "bro"
@@ -195,6 +233,7 @@
     "ketchup-video": {
       "one": "Wie /ketchup, nur als kurzes Slideshow-Video mit Untertiteln.",
       "use": "Du schaust dir den Fortschritt lieber an, als ihn zu lesen.",
+      "get": "Ein tonloses, untertiteltes Video mit bis zu 10 Folien in der Antwort, darunter als Text die Entscheidungen, die auf dich warten.",
       "ex": "/ketchup-video",
       "needs": [
         "ketchup",
@@ -204,21 +243,28 @@
     "show-me-your-work": {
       "one": "Lässt die KI eine Zeile pro Entscheidung protokollieren: was sie getan hat, warum, den Beleg, das Ergebnis.",
       "use": "Lange Aufgaben oder Aufgaben, die du allein laufen lässt.",
+      "get": "Ein TSV-Protokoll mit einer Zeile pro Entscheidung – Zeit, Phase, Was, Warum, Beleg und Ergebnis – und zum Abschluss eine Liste „Attention“ (was deine Aufmerksamkeit braucht) von einem Modell eines anderen Anbieters.",
       "ex": "/show-me-your-work Geh mit mir durch, was du letzte Nacht gemacht hast"
     },
     "reflect": {
       "one": "Liest nach einer Aufgabe den Chat und behält nur Erkenntnisse, die künftige Arbeit verändern würden. Nichts ändert sich, bis du zustimmst.",
       "use": "Eine Aufgabe dauerte zu lange oder nahm einen Umweg, und du willst das beim nächsten Mal vermeiden.",
+      "get": "Drei Listen: akzeptierte Erkenntnisse mit Problem, vorgeschlagener Änderung und zugehörigem Skill, abgelehnte mit Grund sowie ein Backlog an Dingen, die eine Prüfung durchsetzen könnte.",
+      "note": "Der Skill bearbeitet keinen Skill, bis du zustimmst – und ändert dann eine Kopie in deinem eigenen Skills-Ordner.",
       "ex": "/reflect Das war zu langsam. Schreib auf, was du gelernt hast, damit das nicht noch mal passiert."
     },
     "correct": {
       "one": "Findet wiederkehrende Fehler der KI und blockiert sie – zuerst über Struktur und Typen, zuletzt über Doku.",
       "use": "Du korrigierst denselben Fehler schon zum zweiten Mal.",
+      "get": "Für jeden wiederholten Fehler: die Belege, die zum Blockieren gewählte Ebene (Struktur, Typen, Tests oder Doku) und warum eine höhere nicht funktioniert hat, mit einem Fix-Commit pro Klasse.",
+      "note": "Der Skill ändert Code und committet direkt – und fügt deiner Agent-Anweisungsdatei (etwa AGENTS.md) eine Regeltabelle hinzu.",
       "ex": "/correct Die KI überspringt ständig die Repository-Schicht und ruft den Datenbank-Client direkt auf"
     },
     "no-prose": {
       "one": "Räumt die für die KI geschriebenen Anweisungsdateien auf: macht aus allem, was geht, Code-Prüfungen, testet den Rest im direkten Vergleich und löscht, was nicht geholfen hat.",
       "use": "AGENTS.md, CLAUDE.md und deine Regeln wachsen immer weiter, und du kannst nicht mehr sagen, welche Teile noch helfen.",
+      "get": "Schlankere AGENTS.md, CLAUDE.md und andere Agent-Dokumente, prüfbare Regeln in Code-Prüfungen umgewandelt, die Byte-Größen vorher und nachher sowie eine Auswertungstabelle, falls Fließtext zum Testen übrig bleibt.",
+      "note": "Der Weglasstest führt 3 Setups je 3-mal plus ein Bewertungsmodell aus – das verbraucht viele Tokens, und Dateien, die die Hürde verfehlen, werden gelöscht.",
       "ex": "/no-prose CLAUDE.md und die Regeln unter .claude/",
       "needs": [
         "poteto-mode",
@@ -228,11 +274,14 @@
     "automate-me": {
       "one": "Liest deine Chats und baut einen „<dein-name>-mode“-Skill, der so arbeitet wie du.",
       "use": "Du kennst /poteto-mode gut und willst einen, der besser zu dir passt.",
+      "get": "Ein aus deinen Gewohnheiten geschriebener „<dein-name>-mode“-Skill, als PR auf einem neuen Branch geöffnet und niemals direkt auf main gepusht.",
       "ex": "/automate-me"
     },
     "make-bot-ui": {
       "one": "Baut eine kleine Webseite, deren Buttons den Grok Bot aufwecken. Die Schlüssel bleiben auf deinem Computer.",
       "use": "Du nutzt Grok Bot und willst ein Bedienfeld mit Buttons. Die meisten brauchen das nicht.",
+      "get": "Eine kleine Seite, die von deinem Computer unter zwei Tailscale-Adressen bereitgestellt wird. Ihre Buttons wecken den Grok Bot auf, und der Schlüssel bleibt auf dem lokalen Server.",
+      "note": "Wenn Tailscale fehlt, installiert der Skill es mit sudo, und du gibst diesen Computer in einem Browser frei.",
       "ex": "/make-bot-ui"
     }
   }

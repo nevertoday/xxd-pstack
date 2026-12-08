@@ -44,7 +44,7 @@ const briefText = (n) => { const b = briefOf(n); return b ? b.compare.map((r) =>
         <h2 id={g.id}>{g.title}</h2>
         <ul class="skcards">
           {g.items.map((s) => (
-            <li class="skcard" id={s.name} data-kind={kind(s)} data-name={s.name} data-text={`${s.name} ${s.zh} ${s.use} ${s.ex} ${briefText(s.name)}`.toLowerCase()}>
+            <li class="skcard" id={s.name} data-kind={kind(s)} data-name={s.name} data-text={`${s.name} ${s.zh} ${s.use} ${s.get} ${s.ex} ${briefText(s.name)}`.toLowerCase()}>
               <a class="skcard__link" href={link(`/skills/${s.name}/`, lang)}>
                 <span class="skcard__head">
                   <code class="skcard__name">/{s.name}</code>
@@ -52,6 +52,7 @@ const briefText = (n) => { const b = briefOf(n); return b ? b.compare.map((r) =>
                 </span>
                 <span class="skcard__zh">{s.zh}</span>
                 <span class="skcard__use"><span>{T.use}</span>{s.use}</span>
+                <span class="skcard__get"><span>{T.get}</span>{s.get}</span>
               </a>
             </li>
           ))}

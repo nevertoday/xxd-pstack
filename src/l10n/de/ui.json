@@ -233,6 +233,7 @@
     "manual": "Selbst eintippen",
     "named": "Bei Bedarf aufrufen",
     "use": "Wann nutzen",
+    "get": "Was du bekommst",
     "search": "Nach Name oder Aufgabe filtern, z. B. review, langsam, why",
     "filterLabel": "Wer ihn aufruft",
     "empty": "Kein Skill passt. Probier weniger Wörter oder wähl „Alle“.",
@@ -246,6 +247,7 @@
   "skillDoc": {
     "ex": "So sagst du es",
     "needs": "Installieren mit",
+    "note": "Darauf achten",
     "guide": "Ausführliche Anleitung",
     "sep": ", ",
     "oneLine": "In einem Satz",

@@ -233,6 +233,7 @@
     "manual": "Você digita",
     "named": "Chame quando precisar",
     "use": "Quando usar",
+    "get": "O que você recebe",
     "search": "Filtre por nome ou tarefa, ex.: review, lento, por que",
     "filterLabel": "Quem chama",
     "empty": "Nenhuma skill encontrada. Tente usar menos palavras ou escolha “Todas”.",
@@ -246,6 +247,7 @@
   "skillDoc": {
     "ex": "Diga assim",
     "needs": "Instale com",
+    "note": "Fique atento",
     "guide": "Passo a passo completo",
     "sep": ", ",
     "oneLine": "Em uma frase",

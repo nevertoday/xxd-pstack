@@ -64,13 +64,13 @@ const zh = {
   skills: {
     h: "技能速查", desc: "pstack 的 {n} 个技能，每个一句人话：干什么、什么时候用。",
     intro: ["{n} 个技能，外加 ", "24 条原则", "。", "新手不用全记住", "：平时只打 ", "，标着「自动调用」的它会自己叫上。想点名用某一个，或者 AI 提到一个名字想查查，就来这里。点开一张卡，能看到它和直接跟 AI 说有什么不同、文档每一节写了什么，还有全文。"],
-    all: "全部", auto: "自动调用", manual: "要你亲手打", named: "按需点名", use: "什么时候用",
+    all: "全部", auto: "自动调用", manual: "要你亲手打", named: "按需点名", use: "什么时候用", get: "你会得到",
     search: "按名字或想做的事筛选，比如：审、性能、为什么", filterLabel: "谁来调用", empty: "没有对得上的技能。少打几个字，或者选「全部」。",
     legend: { auto: "/poteto-mode 需要时自己用，不用你点名", manual: "只有你亲手打出来才会运行", named: "想用的时候自己打" },
     shown: "显示 {n} 个",
   },
   skillDoc: {
-    ex: "这样说", needs: "要一起装", guide: "详细教程", sep: "、", oneLine: "一句话",
+    ex: "这样说", needs: "要一起装", note: "要点", guide: "详细教程", sep: "、", oneLine: "一句话",
     tabs: ["概览", "写法亮点", "全文"], tabsLabel: "这一页的几部分",
     vsH: "用它和不用它", vsP: "同一件事，直接跟 AI 说，和点名用 /{name}，AI 的做法不一样：", without: "直接说", with: "用 /{name}",
     outH: "文档写了什么",
@@ -186,14 +186,14 @@ const en = {
     h: "Skills at a glance", desc: "All {n} pstack skills, each in one plain sentence: what it does and when to use it.",
     // intro：数字和链接前、链接「24 principles」、链接后、加粗的一句、`/poteto-mode` 前、`/poteto-mode` 后
     intro: ["{n} skills, plus ", "24 principles", ". ", "You don't need to memorize them.", " Day to day, type ", " and it calls the “Auto” ones itself. Come here to call one by name, or to look up a name the AI mentioned. Click a card to see how it differs from just asking, what its document says, and the full text."],
-    all: "All", auto: "Auto", manual: "Type it yourself", named: "Call when needed", use: "When to use",
+    all: "All", auto: "Auto", manual: "Type it yourself", named: "Call when needed", use: "When to use", get: "What you get",
     search: "Filter by name or task, e.g. review, slow, why", filterLabel: "Who calls it", empty: "No skill matches. Try fewer words, or pick “All”.",
     legend: { auto: "/poteto-mode uses it when a step needs it", manual: "Runs only when you type it yourself", named: "Type it when you want it" },
     shown: "{n} shown",
   },
   // 技能详情页
   skillDoc: {
-    ex: "Say it like this", needs: "Install with", guide: "Full how-to", sep: ", ", oneLine: "In one line",
+    ex: "Say it like this", needs: "Install with", note: "Watch out", guide: "Full how-to", sep: ", ", oneLine: "In one line",
     tabs: ["Overview", "Wording worth borrowing", "Full text"], tabsLabel: "Parts of this page",
     vsH: "Just asking vs. using it", vsP: "The same request, typed plainly or with /{name}. Here's what changes.", without: "Just asking", with: "With /{name}",
     outH: "What the document says",

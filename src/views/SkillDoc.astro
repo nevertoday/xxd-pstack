@@ -88,6 +88,8 @@ const panels = [["overview", T.tabs[0], null], ...(lessons.length ? [["learn", T
     <div class="skilldoc__card">
       <dl class="skilldoc__facts">
         <div><dt>{S.skills.use}</dt><dd>{s.use}</dd></div>
+        <div><dt>{S.skills.get}</dt><dd>{s.get}</dd></div>
+        {s.note && <div><dt>{T.note}</dt><dd>{s.note}</dd></div>}
         {s.needs && <div><dt>{T.needs}</dt><dd>{s.needs.join(T.sep)}</dd></div>}
         {guide && <div><dt>{T.guide}</dt><dd><a class="xxd-link" href={howtoHref(guide.slug, lang)}>{t(guide, "title", lang)}</a></dd></div>}
       </dl>
