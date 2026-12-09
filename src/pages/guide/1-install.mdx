@@ -1,9 +1,9 @@
 ---
 layout: ../../layouts/Guide.astro
 step: 1
-need: Claude Code、Cursor 或 Codex 之一；用 npx 安装的话要 Node.js 22.20+
+need: Claude Code、Cursor、Codex 或 Antigravity 之一；用 npx 安装的话要 Node.js 22.20+
 tldr: 用一两条命令装好 pstack，再发一句话确认它能用。
-description: 一条命令把 pstack 装进 Claude Code、Cursor 或 Codex，再用一句话确认装好了。
+description: 一条命令把 pstack 装进 Claude Code、Cursor、Codex 或 Antigravity，再用一句话确认装好了。
 ---
 import Callout from "../../components/Callout.astro";
 import Checkpoint from "../../components/Checkpoint.astro";
@@ -15,7 +15,7 @@ import ToolPick from "../../components/ToolPick.astro";
 ## 按你的工具装
 
 <div data-sk-keep>
-<Tabs id="install" label="选择你的工具" items={[["cc", "Claude Code"], ["cursor", "Cursor"], ["other", "Codex 和其他"]]}>
+<Tabs id="install" label="选择你的工具" items={[["cc", "Claude Code"], ["cursor", "Cursor"], ["agy", "Antigravity"], ["other", "Codex 和其他"]]}>
 <div slot="cc">
 
 在 Claude Code 的对话框里，依次发这两条：
@@ -39,6 +39,17 @@ import ToolPick from "../../components/ToolPick.astro";
 命令就是原样的 `/poteto-mode`、`/how`，不用加前缀。
 
 可选：再装 `cursor-team-kit` 插件，pstack 有几处会用到。不装也行。
+
+</div>
+<div slot="agy">
+
+在终端里运行：
+
+<Copy id="agy-1" lang="bash" title="安装 pstack 插件" code="agy plugin install https://github.com/backnotprop/pstack" />
+
+和 Claude Code 插件版一样，<strong>命令都挂在 `pstack:` 下面</strong>：要打 `/pstack:poteto-mode`。
+
+模型怎么选、和 Cursor 有哪些不一样，看[在 Antigravity 里用](/howto/antigravity/)。
 
 </div>
 <div slot="other">
@@ -72,13 +83,13 @@ import ToolPick from "../../components/ToolPick.astro";
 回答里提到 poteto-mode，就是装好了。`/poteto-help` 只回答问题，不会开始干活。
 
 <Callout type="ok">
-在对话框里输入 `/`，弹出的菜单里能找到 `poteto-mode`（Claude Code 插件版是 `pstack:poteto-mode`）。
+在对话框里输入 `/`，弹出的菜单里能找到 `poteto-mode`（Claude Code、Antigravity 的插件版是 `pstack:poteto-mode`）。
 </Callout>
 
 ## 卡住了？
 
 <Q q="输入 / 之后找不到 poteto-mode。">
-<p>先开一个新对话。还找不到：Claude Code 插件版搜 <code>pstack:</code>；用 <code>npx skills</code> 装的，确认工具是在<strong>装的那个项目目录</strong>里打开的，或者加 <code>-g</code> 重装到全局。</p>
+<p>先开一个新对话。还找不到：Claude Code、Antigravity 的插件版搜 <code>pstack:</code>；用 <code>npx skills</code> 装的，确认工具是在<strong>装的那个项目目录</strong>里打开的，或者加 <code>-g</code> 重装到全局。</p>
 </Q>
 <Q q="npx skills 报错说 Node 版本太低。">
 <p>它要 Node.js 22.20 以上。到 <a href="https://nodejs.org">nodejs.org</a> 装一个新的 LTS 版本，再运行一次。</p>

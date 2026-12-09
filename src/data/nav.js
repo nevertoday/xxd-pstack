@@ -81,7 +81,7 @@ export const lessonHref = (s, lang = "zh") => link(`/start/${s.slug}/`, lang);
 
 export const STEPS = [
   { n: 0, slug: "0-what", title: "pstack 是什么", minutes: "读 5 分钟", ready: true, sum: "它管什么用、代价是什么、要准备什么", en: { title: "What pstack is", minutes: "5-minute read", sum: "What it's for, what it costs, what you need" } },
-  { n: 1, slug: "1-install", title: "安装 pstack", minutes: "5 分钟", ready: true, sum: "Claude Code、Cursor、Codex 各一种装法", en: { title: "Install pstack", minutes: "5 minutes", sum: "One way each for Claude Code, Cursor and Codex" } },
+  { n: 1, slug: "1-install", title: "安装 pstack", minutes: "5 分钟", ready: true, sum: "Claude Code、Cursor、Codex、Antigravity 各一种装法", en: { title: "Install pstack", minutes: "5 minutes", sum: "One way each for Claude Code, Cursor, Codex and Antigravity" } },
   { n: 2, slug: "2-setup", title: "选模型和预算（可跳过）", minutes: "10 分钟", ready: true, sum: "不设置也能用；想省钱或换模型再看", en: { title: "Pick models and budget (optional)", minutes: "10 minutes", sum: "Works without it; read this to save money or switch models" } },
   { n: 3, slug: "3-first-task", title: "第一个任务", minutes: "15 分钟", ready: true, sum: "一句话交代清楚，再看它的复述和结果", en: { title: "Your first task", minutes: "15 minutes", sum: "Say it in one message, then check its restatement and results" } },
   { n: 4, slug: "4-understand", title: "改之前先看懂", minutes: "15 分钟", ready: true, sum: "让 AI 先讲清楚代码怎么工作，再决定改不改", en: { title: "Understand before you change", minutes: "15 minutes", sum: "Have the AI explain how the code works before deciding to change it" } },
@@ -112,6 +112,7 @@ export const HOWTO = [
     { slug: "claude-code", title: "在 Claude Code 里用", en: { title: "Using it in Claude Code" } },
     { slug: "cursor", title: "在 Cursor 里用", en: { title: "Using it in Cursor" } },
     { slug: "codex", title: "在 Codex 和其他工具里用", en: { title: "Using it in Codex and other tools" } },
+    { slug: "antigravity", title: "在 Antigravity 里用", en: { title: "Using it in Antigravity" } },
     { slug: "pick-skills", title: "只装几个技能", en: { title: "Install only a few skills" } },
     { slug: "cost", title: "控制花费", en: { title: "Keep costs down" } },
     { slug: "update-remove", title: "更新、查看、卸载", en: { title: "Update, inspect, uninstall" } },
@@ -133,7 +134,7 @@ export const GLOSSARY = {
   "Agent Skill": { tip: "一个文件夹里放一份 SKILL.md：教 AI 在某类任务上「按这个做法来」的说明书。", wiki: "agent-skill", en: { label: "Agent Skill", tip: "A folder holding a SKILL.md: instructions that teach the AI how to handle one kind of task." } },
   技能: { tip: "Agent Skill 的中文叫法。pstack 就是一包技能。", wiki: "agent-skill", en: { label: "skill", tip: "Short for Agent Skill. pstack is a pack of skills." } },
   "SKILL.md": { tip: "技能的正文：开头几行写名字和什么时候用，后面写具体步骤和规矩。", wiki: "skill-md", en: { label: "SKILL.md", tip: "The body of a skill: a few header lines with its name and when to use it, then the steps and rules." } },
-  宿主: { tip: "真正跑 AI 的那个工具：Claude Code、Cursor、Codex 等。pstack 装在它里面。", wiki: "harness", en: { label: "harness", tip: "The tool that actually runs the AI: Claude Code, Cursor, Codex and so on. pstack is installed inside it." } },
+  宿主: { tip: "真正跑 AI 的那个工具：Claude Code、Cursor、Codex、Antigravity 等。pstack 装在它里面。", wiki: "harness", en: { label: "harness", tip: "The tool that actually runs the AI: Claude Code, Cursor, Codex, Antigravity and so on. pstack is installed inside it." } },
   剧本: { tip: "一类事情的固定做法。比如修 bug：先让问题再出现一次，找到真正的原因，修，再检查一遍。", wiki: "playbook", en: { label: "playbook", tip: "The standard way to handle one kind of task. “Fix a bug” means reproduce, find the root cause, fix, verify." } },
   "poteto-mode": { tip: "pstack 的总开关。你说要什么，它自己安排步骤。", wiki: "poteto-mode", en: { label: "poteto-mode", tip: "pstack's main switch. You say what you want; it plans the steps itself." } },
   子代理: { tip: "主对话派出去干一小块活的帮手 AI，干完只把结果交回来。", wiki: "subagent", en: { label: "subagent", tip: "An AI helper the main conversation sends off to do one piece of work; it reports back only the conclusion." } },

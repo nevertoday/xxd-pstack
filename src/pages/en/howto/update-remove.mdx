@@ -20,10 +20,11 @@ Pick the tab for the command you typed back then:
 - `npx skills add` → skills command line
 - `/plugin install` → Claude Code plugin
 - `/add-plugin` → Cursor plugin
+- `agy plugin install` → Antigravity plugin
 
 Can't remember? If commands need the `pstack:` prefix, it's the Claude Code plugin.
 
-<Tabs id="ur" items={[["skills","skills command line"],["cc","Claude Code plugin"],["cursor","Cursor plugin"]]}>
+<Tabs id="ur" items={[["skills","skills command line"],["cc","Claude Code plugin"],["cursor","Cursor plugin"],["agy","Antigravity plugin"]]}>
 <div slot="skills">
 <p>Run these in your terminal (not in the AI chat box):</p>
 <p><Cmd c="npx skills list" /> See which skills are installed.</p>
@@ -45,6 +46,13 @@ Can't remember? If commands need the `pstack:` prefix, it's the Claude Code plug
 <div slot="cursor">
 <p>Manage it from Customize in the sidebar. pstack doesn't document update steps for the Cursor plugin, so follow Cursor's own interface.</p>
 </div>
+<div slot="agy">
+<p>In your terminal, run:</p>
+<p><Cmd c="agy plugin install https://github.com/backnotprop/pstack" /> Update: install again and it replaces the old copy.</p>
+<p><Cmd c="agy plugin list" /> See which plugins are installed and whether they're on.</p>
+<p><Cmd c="agy plugin uninstall pstack" /> Uninstall.</p>
+<p><Cmd c="agy plugin disable pstack" /> Just pause it; turn it back on later with <code>agy plugin enable pstack</code>.</p>
+</div>
 </Tabs>
 
 ## After updating: rerun setup
@@ -61,7 +69,7 @@ For an old value it doesn't recognize, open the settings file and delete that li
 | --- | --- |
 | Cursor | `~/.cursor/rules/pstack-models.mdc` |
 | Claude Code | `~/.claude/rules/pstack-models.md` |
-| Codex and others | `~/.agents/pstack-models.md` |
+| Codex, Antigravity and others | `~/.agents/pstack-models.md` |
 
 <Callout type="ok" title="Rerunning is safe">
 When you rerun `/setup-pstack`, roles you changed on purpose are kept. Start a new conversation afterward, or it won't apply.

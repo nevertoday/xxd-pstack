@@ -15,10 +15,10 @@
 ![Курс для новичков](https://img.shields.io/badge/%D0%9A%D1%83%D1%80%D1%81_%D0%B4%D0%BB%D1%8F_%D0%BD%D0%BE%D0%B2%D0%B8%D1%87%D0%BA%D0%BE%D0%B2-3_%D1%83%D1%80%D0%BE%D0%BA%D0%B0-8A9A8C?style=flat-square)
 ![Руководство](https://img.shields.io/badge/%D0%A0%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE-9_%D1%88%D0%B0%D0%B3%D0%BE%D0%B2-8A9A8C?style=flat-square)
 ![Навыки](https://img.shields.io/badge/%D0%9D%D0%B0%D0%B2%D1%8B%D0%BA%D0%B8-36-D7B9C8?style=flat-square)
-![How-to](https://img.shields.io/badge/How--to-17_%D1%81%D1%82%D0%B0%D1%82%D0%B5%D0%B9-C9A97A?style=flat-square)
+![How-to](https://img.shields.io/badge/How--to-21_%D1%81%D1%82%D0%B0%D1%82%D1%8C%D1%8F-C9A97A?style=flat-square)
 ![Wiki](https://img.shields.io/badge/Wiki-20_%D1%81%D1%82%D0%B0%D1%82%D0%B5%D0%B9-9AA8C4?style=flat-square)
 ![Языки](https://img.shields.io/badge/%D0%AF%D0%B7%D1%8B%D0%BA%D0%B8-10-9AA8C4?style=flat-square)
-![Инструменты](https://img.shields.io/badge/Claude_Code_·_Cursor_·_Codex-✓-8A9A8C?style=flat-square)
+![Инструменты](https://img.shields.io/badge/Claude_Code_·_Cursor_·_Codex_·_Antigravity-✓-8A9A8C?style=flat-square)
 
 </div>
 
@@ -108,6 +108,9 @@ poteto написал pstack для себя. Официальная докум�
 # Cursor
 /add-plugin pstack
 
+# Antigravity (команды получают префикс pstack:, например /pstack:poteto-mode)
+agy plugin install https://github.com/backnotprop/pstack
+
 # Codex, OpenCode и другие (Node.js 22.20+; добавьте -g для глобальной установки)
 npx skills add backnotprop/pstack
 ```
@@ -165,7 +168,7 @@ npx skills add backnotprop/pstack
 - **[Курс для новичков](https://pstack.xiaoxiaodong.ai/ru/start/1-why/)**: 3 урока, 20 минут, программировать не нужно · что он вам даёт → установка → первое использование
 - **[Полное руководство](https://pstack.xiaoxiaodong.ai/ru/guide/0-what/)**: 9 шагов для тех, кто пишет код · что это → установка → выбор моделей → первая задача → сначала понять → проектирование, работа, уборка → проверка и сдача → на всю ночь → когда освоитесь
 - **[Справочник навыков](https://pstack.xiaoxiaodong.ai/ru/skills/)**: 36 навыков, у каждого полный текст и разбор формулировок
-- **[How-to](https://pstack.xiaoxiaodong.ai/ru/howto/)**: 17 статей, в каждой одна задача
+- **[How-to](https://pstack.xiaoxiaodong.ai/ru/howto/)**: 21 статья, в каждой одна задача
 - **[Wiki](https://pstack.xiaoxiaodong.ai/ru/wiki/)**: 20 понятий · одной фразой → аналогия → в pstack → частые заблуждения; включает таблицы 24 принципов и 22 плейбуков
 - **[Частые вопросы](https://pstack.xiaoxiaodong.ai/ru/faq/)**: Это платно? Обязательно ли нужен Cursor? Не испортит ли он мой код?
 - **Языки**: Весь сайт · 10 языков: уроки для новичков, полное руководство, навыки, how-to, wiki и частые вопросы

@@ -15,10 +15,10 @@
 ![입문](https://img.shields.io/badge/%EC%9E%85%EB%AC%B8-3%EA%B0%95-8A9A8C?style=flat-square)
 ![가이드](https://img.shields.io/badge/%EA%B0%80%EC%9D%B4%EB%93%9C-9%EB%8B%A8%EA%B3%84-8A9A8C?style=flat-square)
 ![스킬](https://img.shields.io/badge/%EC%8A%A4%ED%82%AC-35%EA%B0%9C-D7B9C8?style=flat-square)
-![How-to](https://img.shields.io/badge/How--to-17%ED%8E%B8-C9A97A?style=flat-square)
+![How-to](https://img.shields.io/badge/How--to-21%ED%8E%B8-C9A97A?style=flat-square)
 ![Wiki](https://img.shields.io/badge/Wiki-20%EA%B0%9C_%ED%95%AD%EB%AA%A9-9AA8C4?style=flat-square)
 ![언어](https://img.shields.io/badge/%EC%96%B8%EC%96%B4-10%EA%B0%9C-9AA8C4?style=flat-square)
-![도구](https://img.shields.io/badge/Claude_Code_·_Cursor_·_Codex-✓-8A9A8C?style=flat-square)
+![도구](https://img.shields.io/badge/Claude_Code_·_Cursor_·_Codex_·_Antigravity-✓-8A9A8C?style=flat-square)
 
 </div>
 
@@ -108,6 +108,9 @@ poteto는 pstack을 자기가 쓰려고 만들었습니다. 공식 문서는 읽
 # Cursor
 /add-plugin pstack
 
+# Antigravity (명령에 pstack: 접두사가 붙습니다. 예: /pstack:poteto-mode)
+agy plugin install https://github.com/backnotprop/pstack
+
 # Codex, OpenCode 등 (Node.js 22.20+; 전역 설치는 -g 추가)
 npx skills add backnotprop/pstack
 ```
@@ -165,7 +168,7 @@ npx skills add backnotprop/pstack
 - **[입문 과정](https://pstack.xiaoxiaodong.ai/ko/start/1-why/)**: 3강, 20분, 코딩 몰라도 됨 · 무엇을 해 주나 → 설치하기 → 처음 써 보기
 - **[전체 가이드](https://pstack.xiaoxiaodong.ai/ko/guide/0-what/)**: 코드를 쓰는 사람을 위한 9단계 · 무엇인가 → 설치 → 모델 고르기 → 첫 작업 → 먼저 이해하기 → 설계·구현·정리 → 검증과 전달 → 밤새 맡기기 → 익숙해지면
 - **[스킬 레퍼런스](https://pstack.xiaoxiaodong.ai/ko/skills/)**: 스킬 36개, 각각 전문과 문장 해설 포함
-- **[How-to](https://pstack.xiaoxiaodong.ai/ko/howto/)**: 17편, 한 편에 한 가지 일
+- **[How-to](https://pstack.xiaoxiaodong.ai/ko/howto/)**: 21편, 한 편에 한 가지 일
 - **[Wiki](https://pstack.xiaoxiaodong.ai/ko/wiki/)**: 개념 20개 · 한 문장 → 비유 → pstack에서는 → 흔한 오해. 원칙 24개와 플레이북 22개 대조표 포함
 - **[FAQ](https://pstack.xiaoxiaodong.ai/ko/faq/)**: 돈이 드나요? Cursor를 꼭 써야 하나요? 내 코드를 함부로 고치지 않나요?
 - **언어**: 사이트 전체 · 10개 언어. 입문 강의, 전체 가이드, 스킬, How-to, Wiki, FAQ

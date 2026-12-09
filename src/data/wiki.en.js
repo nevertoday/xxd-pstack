@@ -20,7 +20,7 @@ export const WIKI_EN = {
     myths: [
       "\"It's a new model, or an app\": neither. It's a set of instruction files you add to the AI coding tool you already use.",
       "\"Installing it makes the AI smarter\": the model stays the same. What changes is the order and the standard of the work.",
-      "\"It only works in Cursor\": the mirror works in Claude Code, Codex, OpenCode and Pi. A few Cursor-only features get skipped.",
+      "\"It only works in Cursor\": the mirror works in Claude Code, Codex, Antigravity, OpenCode and Pi. A few Cursor-only features get skipped.",
     ],
   },
   "agent-skill": {
@@ -59,6 +59,7 @@ export const WIKI_EN = {
     list: [
       ["Cursor", "Native. Install with `/add-plugin pstack`"],
       ["Claude Code", "Add `pstack:`, like `!/pstack:poteto-mode`"],
+      ["Antigravity", "Install with `agy plugin install https://github.com/backnotprop/pstack`; add `pstack:` to commands"],
       ["Codex, OpenCode, Pi, etc.", "Install with `npx skills add backnotprop/pstack`"],
     ],
     listTitle: "Common hosts", listHead: ["Host", "What to watch for"],
@@ -72,7 +73,7 @@ export const WIKI_EN = {
     like: "Like ordering a dish by name. It's faster and more precise than describing what you feel like.",
     here: [
       "Day to day, you type `/poteto-mode` followed by your task and send them together. The AI never picks up the other skills by itself (except `/setup-pstack`). Either you name one, or `/poteto-mode` reads it when it's needed.",
-      "How you write it depends on the tool. With the Claude Code plugin, add `pstack:`, like `!/pstack:how`; in Cursor or after an npx install it's just `!/how`; in Codex, use `$`, like `!$how`. Commands on this site follow the tool you pick under Appearance at the top right.",
+      "How you write it depends on the tool. With the Claude Code or Antigravity plugin, add `pstack:`, like `!/pstack:how`; in Cursor or after an npx install it's just `!/how`; in Codex, use `$`, like `!$how`. Commands on this site follow the tool you pick under Appearance at the top right.",
     ],
     myths: [
       "\"Naming more skills in one message is better\": the pstack docs warn about this. Writing \"first /architect, then /arena, then /interrogate\" often breaks the order it already planned. ==Just say what you want and what it must not touch.== Only name a skill to replace a default choice.",
@@ -197,7 +198,7 @@ export const WIKI_EN = {
     like: "Normal use is like swiping your badge at every door. Custom Mode props the door open until you close it.",
     here: [
       "In Cursor, pick `/poteto-mode` from the `/` menu and press **Option+Enter** (Mac) or **Alt+Enter** (Windows). A plain Enter only covers that one message, and its effect fades as the chat goes on.",
-      "Claude Code and Codex don't have this. The workaround: ==one chat, one job.== To switch tasks, start a new chat or say \"/poteto-mode new task\".",
+      "Claude Code, Codex and Antigravity don't have this. The workaround: ==one chat, one job.== To switch tasks, start a new chat or say \"/poteto-mode new task\".",
     ],
     myths: [
       "\"Every tool has Custom Mode\": only Cursor does (the Agents window and the CLI).",

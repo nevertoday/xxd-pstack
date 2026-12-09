@@ -242,7 +242,7 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
       (() => {
         const o = JSON.parse(document.getElementById("site-tool").textContent);
         const re = new RegExp(`(^|[^\\w./:$!-])([/$])(?:pstack:)?(${o.names.join("|")})(?![\\w-])`, "g");
-        const fmt = (n, t) => (t === "codex" ? "$" : t === "cc" ? "/pstack:" : "/") + n;
+        const fmt = (n, t) => (t === "codex" ? "$" : t === "cc" || t === "agy" ? "/pstack:" : "/") + n;
         const apply = (t) => {
           document.documentElement.dataset.tool = t;
           for (const el of document.querySelectorAll(".sk")) el.textContent = fmt(el.dataset.sk, t);

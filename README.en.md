@@ -15,10 +15,10 @@
 ![Beginner track](https://img.shields.io/badge/Beginner_track-3_lessons-8A9A8C?style=flat-square)
 ![Guide](https://img.shields.io/badge/Guide-9_steps-8A9A8C?style=flat-square)
 ![Skills](https://img.shields.io/badge/Skills-36-D7B9C8?style=flat-square)
-![How-to](https://img.shields.io/badge/How--to-17_guides-C9A97A?style=flat-square)
+![How-to](https://img.shields.io/badge/How--to-21_guides-C9A97A?style=flat-square)
 ![Wiki](https://img.shields.io/badge/Wiki-20_entries-9AA8C4?style=flat-square)
 ![Languages](https://img.shields.io/badge/Languages-10-9AA8C4?style=flat-square)
-![Tools](https://img.shields.io/badge/Claude_Code_·_Cursor_·_Codex-✓-8A9A8C?style=flat-square)
+![Tools](https://img.shields.io/badge/Claude_Code_·_Cursor_·_Codex_·_Antigravity-✓-8A9A8C?style=flat-square)
 
 </div>
 
@@ -108,6 +108,9 @@ You only need to remember one command, `/poteto-mode`, and say clearly **what yo
 # Cursor
 /add-plugin pstack
 
+# Antigravity (commands get a pstack: prefix, e.g. /pstack:poteto-mode)
+agy plugin install https://github.com/backnotprop/pstack
+
 # Codex, OpenCode and others (Node.js 22.20+; add -g to install globally)
 npx skills add backnotprop/pstack
 ```
@@ -165,7 +168,7 @@ This is where all the earlier steps pay off: only an AI that **can verify its ow
 - **[Beginner track](https://pstack.xiaoxiaodong.ai/en/start/1-why/)**: 3 lessons, 20 minutes, no coding needed · what it does for you → install it → use it for the first time
 - **[Full guide](https://pstack.xiaoxiaodong.ai/en/guide/0-what/)**: 9 steps for people who code · what it is → install → pick models → first task → understand first → design, build, clean up → verify and ship → run overnight → once you're comfortable
 - **[Skill reference](https://pstack.xiaoxiaodong.ai/en/skills/)**: 36 skills, each with its full text and a breakdown of its wording
-- **[How-to](https://pstack.xiaoxiaodong.ai/en/howto/)**: 17 guides, one task each
+- **[How-to](https://pstack.xiaoxiaodong.ai/en/howto/)**: 21 guides, one task each
 - **[Wiki](https://pstack.xiaoxiaodong.ai/en/wiki/)**: 20 concepts · one sentence → an analogy → in pstack → common mistakes; includes tables of the 24 principles and 22 playbooks
 - **[FAQ](https://pstack.xiaoxiaodong.ai/en/faq/)**: Does it cost money? Do I have to use Cursor? Will it mess up my code?
 - **Languages**: The whole site · 10 languages: beginner lessons, full guide, skills, how-tos, wiki and FAQ

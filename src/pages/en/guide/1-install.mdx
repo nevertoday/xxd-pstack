@@ -1,9 +1,9 @@
 ---
 layout: ../../../layouts/Guide.astro
 step: 1
-need: One of Claude Code, Cursor, or Codex; Node.js 22.20+ if you install with npx
+need: One of Claude Code, Cursor, Codex, or Antigravity; Node.js 22.20+ if you install with npx
 tldr: Install pstack with one or two commands, then send one message to check it works.
-description: Install pstack into Claude Code, Cursor, or Codex with one command, then check it worked with one message.
+description: Install pstack into Claude Code, Cursor, Codex, or Antigravity with one command, then check it worked with one message.
 ---
 import Callout from "../../../components/Callout.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
@@ -15,7 +15,7 @@ import ToolPick from "../../../components/ToolPick.astro";
 ## Install for your tool
 
 <div data-sk-keep>
-<Tabs id="install" label="Choose your tool" items={[["cc", "Claude Code"], ["cursor", "Cursor"], ["other", "Codex and others"]]}>
+<Tabs id="install" label="Choose your tool" items={[["cc", "Claude Code"], ["cursor", "Cursor"], ["agy", "Antigravity"], ["other", "Codex and others"]]}>
 <div slot="cc">
 
 In Claude Code's chat box, send these two in order:
@@ -39,6 +39,17 @@ In Cursor's chat box, send:
 Commands keep their plain names, like `/poteto-mode` and `/how`. No prefix needed.
 
 Optional: also install the `cursor-team-kit` plugin. pstack uses it in a few places. It works fine without it.
+
+</div>
+<div slot="agy">
+
+In your terminal, run:
+
+<Copy id="agy-1" lang="bash" title="Install the pstack plugin" code="agy plugin install https://github.com/backnotprop/pstack" />
+
+Just like the Claude Code plugin, <strong>every command sits under `pstack:`</strong>: you type `/pstack:poteto-mode`.
+
+For picking models and how it differs from Cursor, see [Using it in Antigravity](/en/howto/antigravity/).
 
 </div>
 <div slot="other">
@@ -72,13 +83,13 @@ Start a **new** conversation and send:
 If the answer mentions poteto-mode, you're installed. `/poteto-help` only answers questions. It won't start working on anything.
 
 <Callout type="ok">
-Type `/` in the chat box, and you can find `poteto-mode` in the menu that pops up (`pstack:poteto-mode` with the Claude Code plugin).
+Type `/` in the chat box, and you can find `poteto-mode` in the menu that pops up (`pstack:poteto-mode` with the Claude Code or Antigravity plugin).
 </Callout>
 
 ## Stuck?
 
 <Q q="I type / and can't find poteto-mode.">
-<p>Start a new conversation first. Still missing? With the Claude Code plugin, search for <code>pstack:</code>. If you used <code>npx skills</code>, make sure the tool is open in <strong>the project folder you installed into</strong>, or reinstall globally with <code>-g</code>.</p>
+<p>Start a new conversation first. Still missing? With the Claude Code or Antigravity plugin, search for <code>pstack:</code>. If you used <code>npx skills</code>, make sure the tool is open in <strong>the project folder you installed into</strong>, or reinstall globally with <code>-g</code>.</p>
 </Q>
 <Q q="npx skills says my Node version is too old.">
 <p>It needs Node.js 22.20 or later. Install a new LTS version from <a href="https://nodejs.org">nodejs.org</a>, then run it again.</p>

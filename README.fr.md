@@ -15,10 +15,10 @@
 ![Parcours débutant](https://img.shields.io/badge/Parcours_d%C3%A9butant-3_le%C3%A7ons-8A9A8C?style=flat-square)
 ![Guide](https://img.shields.io/badge/Guide-9_%C3%A9tapes-8A9A8C?style=flat-square)
 ![Skills](https://img.shields.io/badge/Skills-36-D7B9C8?style=flat-square)
-![How-to](https://img.shields.io/badge/How--to-17_fiches-C9A97A?style=flat-square)
+![How-to](https://img.shields.io/badge/How--to-21_fiches-C9A97A?style=flat-square)
 ![Wiki](https://img.shields.io/badge/Wiki-20_entr%C3%A9es-9AA8C4?style=flat-square)
 ![Langues](https://img.shields.io/badge/Langues-10-9AA8C4?style=flat-square)
-![Outils](https://img.shields.io/badge/Claude_Code_·_Cursor_·_Codex-✓-8A9A8C?style=flat-square)
+![Outils](https://img.shields.io/badge/Claude_Code_·_Cursor_·_Codex_·_Antigravity-✓-8A9A8C?style=flat-square)
 
 </div>
 
@@ -108,6 +108,9 @@ Une seule commande à retenir, `/poteto-mode`, et dites clairement **ce que vous
 # Cursor
 /add-plugin pstack
 
+# Antigravity (les commandes prennent le préfixe pstack:, par ex. /pstack:poteto-mode)
+agy plugin install https://github.com/backnotprop/pstack
+
 # Codex, OpenCode et autres (Node.js 22.20+ ; ajoutez -g pour une installation globale)
 npx skills add backnotprop/pstack
 ```
@@ -165,7 +168,7 @@ C'est ici que toutes les étapes précédentes paient : seule une IA **capable d
 - **[Parcours débutant](https://pstack.xiaoxiaodong.ai/fr/start/1-why/)**: 3 leçons, 20 minutes, sans coder · ce qu'il fait pour vous → l'installer → l'utiliser pour la première fois
 - **[Guide complet](https://pstack.xiaoxiaodong.ai/fr/guide/0-what/)**: 9 étapes pour ceux qui codent · ce que c'est → installation → choix des modèles → première tâche → comprendre d'abord → concevoir, construire, nettoyer → vérifier et livrer → toute la nuit → une fois à l'aise
 - **[Référence des skills](https://pstack.xiaoxiaodong.ai/fr/skills/)**: 36 skills, chacune avec son texte intégral et une analyse de sa formulation
-- **[How-to](https://pstack.xiaoxiaodong.ai/fr/howto/)**: 17 fiches, une tâche chacune
+- **[How-to](https://pstack.xiaoxiaodong.ai/fr/howto/)**: 21 fiches, une tâche chacune
 - **[Wiki](https://pstack.xiaoxiaodong.ai/fr/wiki/)**: 20 notions · une phrase → une analogie → dans pstack → idées reçues ; avec les tableaux des 24 principes et des 22 playbooks
 - **[FAQ](https://pstack.xiaoxiaodong.ai/fr/faq/)**: C'est payant ? Faut-il utiliser Cursor ? Va-t-il abîmer mon code ?
 - **Langues** : Tout le site · 10 langues : leçons pour débutants, guide complet, skills, how-to, wiki et FAQ

@@ -20,10 +20,11 @@ import Tabs from "../../components/Tabs.astro";
 - `npx skills add` → skills 命令行
 - `/plugin install` → Claude Code 插件
 - `/add-plugin` → Cursor 插件
+- `agy plugin install` → Antigravity 插件
 
 记不清的话：命令要带 `pstack:` 前缀的，是 Claude Code 插件。
 
-<Tabs id="ur" items={[["skills","skills 命令行"],["cc","Claude Code 插件"],["cursor","Cursor 插件"]]}>
+<Tabs id="ur" items={[["skills","skills 命令行"],["cc","Claude Code 插件"],["cursor","Cursor 插件"],["agy","Antigravity 插件"]]}>
 <div slot="skills">
 <p>在终端里运行（不是在 AI 对话框里）：</p>
 <p><Cmd c="npx skills list" /> 看装了哪些技能。</p>
@@ -45,6 +46,13 @@ import Tabs from "../../components/Tabs.astro";
 <div slot="cursor">
 <p>在侧边栏的 Customize 里管理。pstack 没写 Cursor 插件的更新步骤，以 Cursor 的界面为准。</p>
 </div>
+<div slot="agy">
+<p>在终端里运行：</p>
+<p><Cmd c="agy plugin install https://github.com/backnotprop/pstack" /> 更新：再装一次，会替换旧的。</p>
+<p><Cmd c="agy plugin list" /> 看装了哪些插件、开着没有。</p>
+<p><Cmd c="agy plugin uninstall pstack" /> 卸载。</p>
+<p><Cmd c="agy plugin disable pstack" /> 只是暂停，以后用 <code>agy plugin enable pstack</code> 再打开。</p>
+</div>
 </Tabs>
 
 ## 更新以后：重跑一次 setup
@@ -61,7 +69,7 @@ import Tabs from "../../components/Tabs.astro";
 | --- | --- |
 | Cursor | `~/.cursor/rules/pstack-models.mdc` |
 | Claude Code | `~/.claude/rules/pstack-models.md` |
-| Codex 等 | `~/.agents/pstack-models.md` |
+| Codex、Antigravity 等 | `~/.agents/pstack-models.md` |
 
 <Callout type="ok" title="放心重跑">
 重跑 `/setup-pstack`，你特意改过的角色会保留。改完开一个新对话，才会生效。
