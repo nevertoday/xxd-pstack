@@ -1,6 +1,6 @@
 {
   "name": "no-prose",
-  "commit": "dc94ac8",
+  "commit": "e50509e",
   "description": {
     "en": "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use for /no-prose.",
     "zh": "审查写给 AI 看的非结构化文字，把能强制执行的规则换成代码、类型、lint 和测试，剩下的文字用盲测消融来删减。用于 /no-prose。"

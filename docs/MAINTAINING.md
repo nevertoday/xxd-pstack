@@ -76,7 +76,7 @@ npm run build      # 输出到 dist/
 - 说人话：短句、具体、不堆术语；第一次出现的术语用 `Term` 包起来。
 - 提示词用中文写，技能名和原则名保留英文（`/how`、`prove it works`），AI 才认得。
 - 只写 pstack 仓库里写明了的行为和命令；会变的东西（默认模型、剧本数量、命令前缀）以 [pstack 仓库](https://github.com/backnotprop/pstack) 为准，变了就改 `data/` 里对应的那一处。
-- 当前内容核对到 pstack **0.15.51**（backnotprop/pstack `16c0dd4`，2026-12-08）。下次同步先看它的 `SYNC-LOG.md` 从这一行往后有没有「Synced」，再 `git diff 16c0dd4 HEAD -- skills docs README.md` 看具体改了什么。
+- 当前内容核对到 pstack **0.15.51**（backnotprop/pstack `e50509e`，2026-12-09）。下次同步先看它的 `SYNC-LOG.md` 从这一行往后有没有「Synced」，再 `git diff e50509e HEAD -- skills docs README.md` 看具体改了什么。
 - 2026-12-09 补上 Antigravity（镜像 12-05 合并的 #29，版本号没变）：新 How-to `antigravity`、安装页和「更新、查看、卸载」各加一个 Antigravity 标签页、「我用的工具」加了 Antigravity（命令和 Claude Code 一样带 `pstack:`）。命令在本机 agy 1.5.27 上实测过：`agy plugin install`（再装一次就是更新）、`list`、`disable`、`uninstall`，`/pstack:poteto-help` 能调起技能；`npx skills add … -a antigravity` 装进 `.agents/skills/`，加 `-g` 装进 `~/.gemini/config/skills/`。`/swarm` 和 Antigravity 自带命令撞名、模型只能选四档，这两条来自镜像的 `docs/harness/antigravity.md`，没有实测。另外 8 种语言按 `docs/l10n/briefs/2026-12-antigravity.md` 翻。
 - 0.15.51 这次同步的 8 种语言（2026-12-04）：Gemini 4 Hydrogen XHigh 按 `docs/l10n/briefs/2026-12-sync-0.15.51.md` 翻（每种语言先 `DATA` 后 `PAGES`，brief 对着同步之前的提交 `39a89e6` 看英文改了什么），再由审读者逐种对照英文通读改定，`l10n check` 8 种全过。
 - 外部参考资料（作者的长文等）记在 `docs/sources/README.md`：出处、要点、本站哪页用到、还没用上的地方。原文副本放 `docs/sources/raw/`，不提交。

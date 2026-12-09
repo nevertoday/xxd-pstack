@@ -1,6 +1,6 @@
 {
   "name": "statechart",
-  "commit": "dc94ac8",
+  "commit": "e50509e",
   "description": {
     "en": "Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. Report shortest bug paths for TLA+, and plain-English lemma graphs, proof trees, gaps, failing steps, native code, and custom axioms for Lean 4. Use for /statechart.",
     "zh": "用 TLC 检查一个 TLA+ 模型，或者检查一份 Lean 4 证明，并画成 Mermaid 图。TLA+ 给出最短的 bug 路径；Lean 4 给出大白话的引理图、证明树，以及没证完的缺口、失败的步骤、原生代码和自定义公理。用于 /statechart。"
