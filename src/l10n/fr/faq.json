@@ -8,7 +8,7 @@
       ],
       [
         "Dois-je utiliser Cursor ?",
-        "Non. La version officielle est écrite pour Cursor. [backnotprop/pstack](https://github.com/backnotprop/pstack) est une copie adaptée (un miroir) qui fonctionne dans Claude Code, Codex, OpenCode, Pi et d'autres outils. Les autres outils ignorent les quelques fonctionnalités propres à Cursor (Automations, Bugbot, agents cloud) et laissent une note d'une ligne."
+        "Non. La version officielle est écrite pour Cursor. [backnotprop/pstack](https://github.com/backnotprop/pstack) est une copie adaptée (un miroir) qui fonctionne dans Claude Code, Codex, Antigravity, OpenCode, Pi et d'autres outils. Les autres outils ignorent les quelques fonctionnalités propres à Cursor (Automations, Bugbot, agents cloud) et laissent une note d'une ligne."
       ],
       [
         "Je ne sais pas vraiment coder. Puis-je quand même l'utiliser ?",

@@ -1,9 +1,9 @@
 ---
 layout: ../../../layouts/Guide.astro
 step: 1
-need: Claude Code, Cursor, Codex 중 하나; npx로 설치할 때는 Node.js 22.20 이상
+need: Claude Code, Cursor, Codex, Antigravity 중 하나; npx로 설치할 때는 Node.js 22.20 이상
 tldr: 명령어 한두 개로 pstack을 설치하고, 메시지 하나로 잘 작동하는지 확인해요.
-description: Claude Code, Cursor, Codex에 명령어 하나로 pstack을 설치하고, 메시지 하나로 제대로 작동하는지 확인해요.
+description: Claude Code, Cursor, Codex, Antigravity에 명령어 하나로 pstack을 설치하고, 메시지 하나로 제대로 작동하는지 확인해요.
 ---
 import Callout from "../../../components/Callout.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
@@ -15,7 +15,7 @@ import ToolPick from "../../../components/ToolPick.astro";
 ## 사용하는 도구에 설치해요
 
 <div data-sk-keep>
-<Tabs id="install" label="도구 선택" items={[["cc", "Claude Code"], ["cursor", "Cursor"], ["other", "Codex 및 기타"]]}>
+<Tabs id="install" label="도구 선택" items={[["cc", "Claude Code"], ["cursor", "Cursor"], ["agy", "Antigravity"], ["other", "Codex 및 기타"]]}>
 <div slot="cc">
 
 Claude Code 대화창에 아래 두 명령어를 순서대로 보내세요.
@@ -39,6 +39,17 @@ Cursor 대화창에 아래 명령어를 보내세요.
 명령어는 `/poteto-mode`, `/how`처럼 원래 이름을 그대로 써요. 접두사는 필요 없어요.
 
 선택 사항: `cursor-team-kit` 플러그인도 함께 설치할 수 있어요. pstack이 몇 군데에서 사용해요. 없어도 잘 작동해요.
+
+</div>
+<div slot="agy">
+
+터미널에서 아래 명령어를 실행하세요.
+
+<Copy id="agy-1" lang="bash" title="pstack 플러그인 설치" code="agy plugin install https://github.com/backnotprop/pstack" />
+
+Claude Code 플러그인과 마찬가지로 <strong>모든 명령어 앞에 `pstack:`이 붙어요</strong>. `/pstack:poteto-mode`라고 입력하면 돼요.
+
+모델을 고르는 방법과 Cursor와의 차이점은 [Antigravity에서 쓰기](/ko/howto/antigravity/)를 참고하세요.
 
 </div>
 <div slot="other">
@@ -72,13 +83,13 @@ Node.js 22.20 이상이 필요해요. 잘 모르겠다면 `node -v`를 실행해
 답변에 poteto-mode가 나오면 잘 설치된 거예요. `/poteto-help`는 질문에만 답해요. 다른 작업을 시작하지는 않아요.
 
 <Callout type="ok">
-대화창에 `/`를 입력하면 뜨는 메뉴에서 `poteto-mode`를 찾을 수 있어요(Claude Code 플러그인이라면 `pstack:poteto-mode`).
+대화창에 `/`를 입력하면 뜨는 메뉴에서 `poteto-mode`를 찾을 수 있어요(Claude Code나 Antigravity 플러그인이라면 `pstack:poteto-mode`).
 </Callout>
 
 ## 막혔나요?
 
 <Q q="/를 입력했는데 poteto-mode가 보이지 않아요.">
-<p>먼저 새 대화를 시작해 보세요. 그래도 보이지 않나요? Claude Code 플러그인을 쓴다면 <code>pstack:</code>으로 검색해 보세요. <code>npx skills</code>로 설치했다면 도구가 <strong>설치했던 프로젝트 폴더</strong>에서 열려 있는지 확인하거나, <code>-g</code>를 붙여 전역으로 다시 설치하세요.</p>
+<p>먼저 새 대화를 시작해 보세요. 그래도 보이지 않나요? Claude Code나 Antigravity 플러그인을 쓴다면 <code>pstack:</code>으로 검색해 보세요. <code>npx skills</code>로 설치했다면 도구가 <strong>설치했던 프로젝트 폴더</strong>에서 열려 있는지 확인하거나, <code>-g</code>를 붙여 전역으로 다시 설치하세요.</p>
 </Q>
 <Q q="npx skills가 Node 버전이 너무 오래되었다고 해요.">
 <p>Node.js 22.20 이상이 필요해요. <a href="https://nodejs.org">nodejs.org</a>에서 최신 LTS 버전을 설치한 뒤 다시 실행하세요.</p>

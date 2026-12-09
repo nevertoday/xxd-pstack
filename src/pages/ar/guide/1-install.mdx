@@ -1,9 +1,9 @@
 ---
 layout: ../../../layouts/Guide.astro
 step: 1
-need: أداة واحدة من Claude Code أو Cursor أو Codex؛ مع Node.js 22.20+ إذا استخدمت npx للتثبيت
+need: أداة واحدة من Claude Code أو Cursor أو Codex أو Antigravity؛ مع Node.js 22.20+ إذا استخدمت npx للتثبيت
 tldr: ثبّت pstack بأمر واحد أو أمرين، ثم أرسل رسالة واحدة للتأكد من أنه يعمل.
-description: ثبّت pstack في Claude Code أو Cursor أو Codex بأمر واحد، ثم تأكد من نجاح التثبيت برسالة واحدة.
+description: ثبّت pstack في Claude Code أو Cursor أو Codex أو Antigravity بأمر واحد، ثم تأكد من نجاح التثبيت برسالة واحدة.
 ---
 import Callout from "../../../components/Callout.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
@@ -15,7 +15,7 @@ import ToolPick from "../../../components/ToolPick.astro";
 ## التثبيت حسب أداتك
 
 <div data-sk-keep>
-<Tabs id="install" label="اختر أداتك" items={[["cc", "Claude Code"], ["cursor", "Cursor"], ["other", "Codex وغيرها"]]}>
+<Tabs id="install" label="اختر أداتك" items={[["cc", "Claude Code"], ["cursor", "Cursor"], ["agy", "Antigravity"], ["other", "Codex وغيرها"]]}>
 <div slot="cc">
 
 في مربع المحادثة داخل Claude Code، أرسل هذين الأمرين بالترتيب:
@@ -39,6 +39,17 @@ import ToolPick from "../../../components/ToolPick.astro";
 تحتفظ الأوامر بأسمائها العادية، مثل `/poteto-mode` و`/how`. لا حاجة إلى أي بادئة.
 
 اختياري: ثبّت أيضًا إضافة `cursor-team-kit`. يستخدمها pstack في بضعة مواضع. لكنه يعمل بشكل طبيعي من دونها.
+
+</div>
+<div slot="agy">
+
+في الطرفية، شغّل:
+
+<Copy id="agy-1" lang="bash" title="تثبيت إضافة pstack" code="agy plugin install https://github.com/backnotprop/pstack" />
+
+تمامًا مثل إضافة Claude Code، <strong>يندرج كل أمر تحت `pstack:`</strong>: تكتب `/pstack:poteto-mode`.
+
+لاختيار النماذج ومعرفة كيف يختلف عن Cursor، راجع [استخدامه في Antigravity](/ar/howto/antigravity/).
 
 </div>
 <div slot="other">
@@ -72,13 +83,13 @@ import ToolPick from "../../../components/ToolPick.astro";
 إذا ذكرت الإجابة poteto-mode، فقد تم التثبيت بنجاح. أمر `/poteto-help` يجيب عن الأسئلة فقط. لن يبدأ العمل على أي شيء.
 
 <Callout type="ok">
-اكتب `/` في مربع المحادثة، وستجد `poteto-mode` في القائمة التي تظهر (`pstack:poteto-mode` مع إضافة Claude Code).
+اكتب `/` في مربع المحادثة، وستجد `poteto-mode` في القائمة التي تظهر (`pstack:poteto-mode` مع إضافة Claude Code أو Antigravity).
 </Callout>
 
 ## توقفت عند خطوة؟
 
 <Q q="أكتب / ولا أجد poteto-mode.">
-<p>ابدأ محادثة جديدة أولًا. ما زال غير ظاهر؟ مع إضافة Claude Code، ابحث عن <code>pstack:</code>. وإذا استخدمت <code>npx skills</code>، فتأكّد من أن الأداة مفتوحة في <strong>مجلد المشروع الذي تم التثبيت فيه</strong>، أو أعد التثبيت على مستوى الجهاز باستخدام <code>-g</code>.</p>
+<p>ابدأ محادثة جديدة أولًا. ما زال غير ظاهر؟ مع إضافة Claude Code أو Antigravity، ابحث عن <code>pstack:</code>. وإذا استخدمت <code>npx skills</code>، فتأكّد من أن الأداة مفتوحة في <strong>مجلد المشروع الذي تم التثبيت فيه</strong>، أو أعد التثبيت على مستوى الجهاز باستخدام <code>-g</code>.</p>
 </Q>
 <Q q="يخبرني npx skills أن إصدار Node لديّ قديم جدًا.">
 <p>يحتاج إلى Node.js 22.20 أو أحدث. ثبّت نسخة LTS جديدة من <a href="https://nodejs.org">nodejs.org</a>، ثم أعد تشغيل الأمر.</p>

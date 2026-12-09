@@ -20,10 +20,11 @@ Escolha a aba do comando que você digitou quando instalou:
 - `npx skills add` → Linha de comando de skills
 - `/plugin install` → Plugin do Claude Code
 - `/add-plugin` → Plugin do Cursor
+- `agy plugin install` → Plugin do Antigravity
 
 Não lembra? Se os comandos precisam do prefixo `pstack:`, é o plugin do Claude Code.
 
-<Tabs id="ur" items={[["skills","Linha de comando de skills"],["cc","Plugin do Claude Code"],["cursor","Plugin do Cursor"]]}>
+<Tabs id="ur" items={[["skills","Linha de comando de skills"],["cc","Plugin do Claude Code"],["cursor","Plugin do Cursor"],["agy","Plugin do Antigravity"]]}>
 <div slot="skills">
 <p>Rode estes comandos no terminal (não no chat da IA):</p>
 <p><Cmd c="npx skills list" /> Ver quais skills estão instaladas.</p>
@@ -45,6 +46,13 @@ Não lembra? Se os comandos precisam do prefixo `pstack:`, é o plugin do Claude
 <div slot="cursor">
 <p>Gerencie em Customize, na barra lateral. O pstack não documenta os passos para atualizar o plugin do Cursor, então siga a própria interface do Cursor.</p>
 </div>
+<div slot="agy">
+<p>No terminal, rode:</p>
+<p><Cmd c="agy plugin install https://github.com/backnotprop/pstack" /> Atualizar: instale de novo e ele substitui a cópia antiga.</p>
+<p><Cmd c="agy plugin list" /> Ver quais plugins estão instalados e se estão ativos.</p>
+<p><Cmd c="agy plugin uninstall pstack" /> Desinstalar.</p>
+<p><Cmd c="agy plugin disable pstack" /> Apenas pausar; reative depois com <code>agy plugin enable pstack</code>.</p>
+</div>
 </Tabs>
 
 ## Depois de atualizar: rode a configuração de novo
@@ -61,7 +69,7 @@ Se houver um valor antigo que ele não reconheça, abra o arquivo de configuraç
 | --- | --- |
 | Cursor | `~/.cursor/rules/pstack-models.mdc` |
 | Claude Code | `~/.claude/rules/pstack-models.md` |
-| Codex e outros | `~/.agents/pstack-models.md` |
+| Codex, Antigravity e outros | `~/.agents/pstack-models.md` |
 
 <Callout type="ok" title="Rodar de novo é seguro">
 Quando você roda o `/setup-pstack` de novo, os papéis que você mudou de propósito são mantidos. Inicie uma nova conversa depois, senão não faz efeito.

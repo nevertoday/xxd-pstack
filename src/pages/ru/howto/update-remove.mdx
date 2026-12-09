@@ -20,10 +20,11 @@ import Tabs from "../../../components/Tabs.astro";
 - `npx skills add` → командная строка skills
 - `/plugin install` → плагин Claude Code
 - `/add-plugin` → плагин Cursor
+- `agy plugin install` → плагин Antigravity
 
 Не помните? Если для команд нужен префикс `pstack:`, значит, у вас плагин Claude Code.
 
-<Tabs id="ur" items={[["skills","Командная строка skills"],["cc","Плагин Claude Code"],["cursor","Плагин Cursor"]]}>
+<Tabs id="ur" items={[["skills","Командная строка skills"],["cc","Плагин Claude Code"],["cursor","Плагин Cursor"],["agy","Плагин Antigravity"]]}>
 <div slot="skills">
 <p>Выполняйте эти команды в терминале (не в чате с ИИ):</p>
 <p><Cmd c="npx skills list" /> Посмотреть, какие навыки установлены.</p>
@@ -45,6 +46,13 @@ import Tabs from "../../../components/Tabs.astro";
 <div slot="cursor">
 <p>Управляйте им через раздел Customize на боковой панели. В pstack не описаны шаги обновления для плагина Cursor, поэтому ориентируйтесь на интерфейс самого Cursor.</p>
 </div>
+<div slot="agy">
+<p>Выполните в терминале:</p>
+<p><Cmd c="agy plugin install https://github.com/backnotprop/pstack" /> Обновить: установите заново — старая копия заменится новой.</p>
+<p><Cmd c="agy plugin list" /> Посмотреть, какие плагины установлены и включены ли они.</p>
+<p><Cmd c="agy plugin uninstall pstack" /> Удалить.</p>
+<p><Cmd c="agy plugin disable pstack" /> Временно отключить; включить обратно позже можно командой <code>agy plugin enable pstack</code>.</p>
+</div>
 </Tabs>
 
 ## После обновления: запустите настройку заново
@@ -61,7 +69,7 @@ import Tabs from "../../../components/Tabs.astro";
 | --- | --- |
 | Cursor | `~/.cursor/rules/pstack-models.mdc` |
 | Claude Code | `~/.claude/rules/pstack-models.md` |
-| Codex и другие | `~/.agents/pstack-models.md` |
+| Codex, Antigravity и другие | `~/.agents/pstack-models.md` |
 
 <Callout type="ok" title="Повторный запуск безопасен">
 При повторном запуске `/setup-pstack` роли, которые вы изменили сами, сохраняются. После этого начните новый чат, иначе изменения не применятся.

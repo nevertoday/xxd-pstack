@@ -25,7 +25,7 @@
     "1-install": {
       "title": "Instala pstack",
       "minutes": "5 minutos",
-      "sum": "Una forma para cada herramienta: Claude Code, Cursor y Codex"
+      "sum": "Una forma para cada herramienta: Claude Code, Cursor, Codex y Antigravity"
     },
     "2-setup": {
       "title": "Elige modelos y presupuesto (opcional)",
@@ -84,6 +84,7 @@
     "claude-code": "Usarlo en Claude Code",
     "cursor": "Usarlo en Cursor",
     "codex": "Usarlo en Codex y otras herramientas",
+    "antigravity": "Usarlo en Antigravity",
     "pick-skills": "Instalar solo algunas skills",
     "cost": "Controlar el gasto",
     "update-remove": "Actualizar, inspeccionar y desinstalar",
@@ -107,7 +108,7 @@
     },
     "宿主": {
       "label": "harness",
-      "tip": "La herramienta que realmente ejecuta la IA: Claude Code, Cursor, Codex, entre otras. pstack se instala dentro de ella."
+      "tip": "La herramienta que realmente ejecuta la IA: Claude Code, Cursor, Codex, Antigravity, entre otras. pstack se instala dentro de ella."
     },
     "剧本": {
       "label": "playbook",

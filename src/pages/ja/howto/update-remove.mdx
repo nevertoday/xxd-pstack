@@ -20,10 +20,11 @@ import Tabs from "../../../components/Tabs.astro";
 - `npx skills add` → skills コマンドライン
 - `/plugin install` → Claude Code プラグイン
 - `/add-plugin` → Cursor プラグイン
+- `agy plugin install` → Antigravity プラグイン
 
 思い出せないときは？コマンドの先頭に `pstack:` が必要なら、Claude Code プラグインです。
 
-<Tabs id="ur" items={[["skills","skills コマンドライン"],["cc","Claude Code プラグイン"],["cursor","Cursor プラグイン"]]}>
+<Tabs id="ur" items={[["skills","skills コマンドライン"],["cc","Claude Code プラグイン"],["cursor","Cursor プラグイン"],["agy","Antigravity プラグイン"]]}>
 <div slot="skills">
 <p>以下はターミナルで実行します（AI のチャット欄ではありません）：</p>
 <p><Cmd c="npx skills list" /> どのスキルがインストールされているか確認します。</p>
@@ -45,6 +46,13 @@ import Tabs from "../../../components/Tabs.astro";
 <div slot="cursor">
 <p>サイドバーの「Customize」から管理します。pstack には Cursor プラグインの更新手順が書かれていないため、Cursor 本体の画面に従って操作してください。</p>
 </div>
+<div slot="agy">
+<p>ターミナルで以下を実行します：</p>
+<p><Cmd c="agy plugin install https://github.com/backnotprop/pstack" /> 更新：もう一度インストールすると、古いものが置き換わります。</p>
+<p><Cmd c="agy plugin list" /> インストール済みのプラグインと、有効・無効の状態を確認します。</p>
+<p><Cmd c="agy plugin uninstall pstack" /> アンインストールします。</p>
+<p><Cmd c="agy plugin disable pstack" /> 一時停止します。あとで再開するには <code>agy plugin enable pstack</code> を使います。</p>
+</div>
 </Tabs>
 
 ## 更新後：セットアップを再実行する
@@ -61,7 +69,7 @@ import Tabs from "../../../components/Tabs.astro";
 | --- | --- |
 | Cursor | `~/.cursor/rules/pstack-models.mdc` |
 | Claude Code | `~/.claude/rules/pstack-models.md` |
-| Codex など | `~/.agents/pstack-models.md` |
+| Codex、Antigravity など | `~/.agents/pstack-models.md` |
 
 <Callout type="ok" title="再実行しても安全です">
 `/setup-pstack` を再実行しても、意図して変更した役割はそのまま残ります。実行後は新しい会話を始めてください。そうしないと反映されません。

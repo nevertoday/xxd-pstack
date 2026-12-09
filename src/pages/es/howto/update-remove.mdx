@@ -20,10 +20,11 @@ Elige la pestaña del comando que escribiste en su momento:
 - `npx skills add` → línea de comandos de skills
 - `/plugin install` → plugin de Claude Code
 - `/add-plugin` → plugin de Cursor
+- `agy plugin install` → plugin de Antigravity
 
 ¿No lo recuerdas? Si los comandos necesitan el prefijo `pstack:`, es el plugin de Claude Code.
 
-<Tabs id="ur" items={[["skills","Línea de comandos de skills"],["cc","Plugin de Claude Code"],["cursor","Plugin de Cursor"]]}>
+<Tabs id="ur" items={[["skills","Línea de comandos de skills"],["cc","Plugin de Claude Code"],["cursor","Plugin de Cursor"],["agy","Plugin de Antigravity"]]}>
 <div slot="skills">
 <p>Ejecuta estos comandos en tu terminal (no en el cuadro de chat de la IA):</p>
 <p><Cmd c="npx skills list" /> Ver qué skills están instaladas.</p>
@@ -45,6 +46,13 @@ Elige la pestaña del comando que escribiste en su momento:
 <div slot="cursor">
 <p>Gestiónalo desde Customize en la barra lateral. pstack no documenta los pasos de actualización para el plugin de Cursor, así que sigue la propia interfaz de Cursor.</p>
 </div>
+<div slot="agy">
+<p>En tu terminal, ejecuta:</p>
+<p><Cmd c="agy plugin install https://github.com/backnotprop/pstack" /> Actualizar: vuelve a instalarlo y la copia anterior se reemplaza.</p>
+<p><Cmd c="agy plugin list" /> Ver qué plugins están instalados y si están activados.</p>
+<p><Cmd c="agy plugin uninstall pstack" /> Desinstalar.</p>
+<p><Cmd c="agy plugin disable pstack" /> Solo pausarlo; vuelve a activarlo después con <code>agy plugin enable pstack</code>.</p>
+</div>
 </Tabs>
 
 ## Después de actualizar: vuelve a ejecutar la configuración
@@ -61,7 +69,7 @@ Si hay un valor anterior que no reconoce, abre primero el archivo de configuraci
 | --- | --- |
 | Cursor | `~/.cursor/rules/pstack-models.mdc` |
 | Claude Code | `~/.claude/rules/pstack-models.md` |
-| Codex y otros | `~/.agents/pstack-models.md` |
+| Codex, Antigravity y otros | `~/.agents/pstack-models.md` |
 
 <Callout type="ok" title="Volver a ejecutarlo es seguro">
 Cuando vuelves a ejecutar `/setup-pstack`, los roles que cambiaste a propósito se conservan. Empieza una conversación nueva después, o no se aplicará.

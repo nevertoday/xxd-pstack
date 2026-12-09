@@ -1,9 +1,9 @@
 ---
 layout: ../../../layouts/Guide.astro
 step: 1
-need: Claude Code, Cursor или Codex; Node.js 22.20+, если устанавливаете через npx
+need: Claude Code, Cursor, Codex или Antigravity; Node.js 22.20+, если устанавливаете через npx
 tldr: Установите pstack одной-двумя командами, а затем отправьте одно сообщение, чтобы проверить, что всё работает.
-description: Установите pstack в Claude Code, Cursor или Codex одной командой и проверьте одним сообщением, что всё заработало.
+description: Установите pstack в Claude Code, Cursor, Codex или Antigravity одной командой и проверьте одним сообщением, что всё заработало.
 ---
 import Callout from "../../../components/Callout.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
@@ -15,7 +15,7 @@ import ToolPick from "../../../components/ToolPick.astro";
 ## Установка для вашего инструмента
 
 <div data-sk-keep>
-<Tabs id="install" label="Выберите инструмент" items={[["cc", "Claude Code"], ["cursor", "Cursor"], ["other", "Codex и другие"]]}>
+<Tabs id="install" label="Выберите инструмент" items={[["cc", "Claude Code"], ["cursor", "Cursor"], ["agy", "Antigravity"], ["other", "Codex и другие"]]}>
 <div slot="cc">
 
 В поле чата Claude Code отправьте эти две команды по порядку:
@@ -39,6 +39,17 @@ import ToolPick from "../../../components/ToolPick.astro";
 У команд остаются обычные имена, например `/poteto-mode` и `/how`. Префикс не нужен.
 
 По желанию: установите также плагин `cursor-team-kit`. pstack использует его в нескольких местах. Без него всё тоже отлично работает.
+
+</div>
+<div slot="agy">
+
+Выполните в терминале:
+
+<Copy id="agy-1" lang="bash" title="Установить плагин pstack" code="agy plugin install https://github.com/backnotprop/pstack" />
+
+Как и в плагине для Claude Code, <strong>все команды начинаются с `pstack:`</strong>: вводите `/pstack:poteto-mode`.
+
+О том, как выбирать модели и чем работа отличается от Cursor, смотрите [Работа в Antigravity](/ru/howto/antigravity/).
 
 </div>
 <div slot="other">
@@ -72,13 +83,13 @@ import ToolPick from "../../../components/ToolPick.astro";
 Если в ответе упоминается poteto-mode, всё установлено. Команда `/poteto-help` только отвечает на вопросы. К выполнению задач она не перейдёт.
 
 <Callout type="ok">
-Введите `/` в поле чата, и в появившемся меню вы найдёте `poteto-mode` (`pstack:poteto-mode` в плагине для Claude Code).
+Введите `/` в поле чата, и в появившемся меню вы найдёте `poteto-mode` (`pstack:poteto-mode` в плагине для Claude Code или Antigravity).
 </Callout>
 
 ## Застряли?
 
 <Q q="Ввожу / и не могу найти poteto-mode.">
-<p>Сначала начните новый чат. Всё ещё нет? В плагине для Claude Code ищите <code>pstack:</code>. Если вы использовали <code>npx skills</code>, убедитесь, что инструмент открыт в <strong>папке проекта, куда вы устанавливали pstack</strong>, или переустановите глобально с флагом <code>-g</code>.</p>
+<p>Сначала начните новый чат. Всё ещё нет? В плагине для Claude Code или Antigravity ищите <code>pstack:</code>. Если вы использовали <code>npx skills</code>, убедитесь, что инструмент открыт в <strong>папке проекта, куда вы устанавливали pstack</strong>, или переустановите глобально с флагом <code>-g</code>.</p>
 </Q>
 <Q q="npx skills пишет, что версия Node слишком старая.">
 <p>Нужен Node.js 22.20 или новее. Установите свежую версию LTS с <a href="https://nodejs.org">nodejs.org</a> и запустите команду снова.</p>

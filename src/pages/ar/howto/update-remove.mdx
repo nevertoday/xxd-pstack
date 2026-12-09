@@ -20,10 +20,11 @@ import Tabs from "../../../components/Tabs.astro";
 - `npx skills add` ← سطر أوامر skills
 - `/plugin install` ← إضافة Claude Code
 - `/add-plugin` ← إضافة Cursor
+- `agy plugin install` ← إضافة Antigravity
 
 لا تتذكّر؟ إذا كانت الأوامر تحتاج إلى البادئة `pstack:`، فأنت تستخدم إضافة Claude Code.
 
-<Tabs id="ur" items={[["skills","سطر أوامر skills"],["cc","إضافة Claude Code"],["cursor","إضافة Cursor"]]}>
+<Tabs id="ur" items={[["skills","سطر أوامر skills"],["cc","إضافة Claude Code"],["cursor","إضافة Cursor"],["agy","إضافة Antigravity"]]}>
 <div slot="skills">
 <p>شغّل هذه الأوامر في الطرفية (وليس في مربع المحادثة مع الذكاء الاصطناعي):</p>
 <p><Cmd c="npx skills list" /> اعرض المهارات المثبّتة.</p>
@@ -45,6 +46,13 @@ import Tabs from "../../../components/Tabs.astro";
 <div slot="cursor">
 <p>يمكنك إدارتها من خيار Customize في الشريط الجانبي. لا يوثّق pstack خطوات التحديث لإضافة Cursor، لذا اتّبع واجهة Cursor نفسها.</p>
 </div>
+<div slot="agy">
+<p>في الطرفية، شغّل:</p>
+<p><Cmd c="agy plugin install https://github.com/backnotprop/pstack" /> التحديث: ثبّتها مجددًا لتحلّ محلّ النسخة القديمة.</p>
+<p><Cmd c="agy plugin list" /> اعرض الإضافات المثبّتة وتحقّق مما إذا كانت مفعّلة.</p>
+<p><Cmd c="agy plugin uninstall pstack" /> ألغِ التثبيت.</p>
+<p><Cmd c="agy plugin disable pstack" /> أوقفها مؤقتًا فقط؛ ويمكنك إعادة تفعيلها لاحقًا بالأمر <code>agy plugin enable pstack</code>.</p>
+</div>
 </Tabs>
 
 ## بعد التحديث: أعد تشغيل الإعداد
@@ -61,7 +69,7 @@ import Tabs from "../../../components/Tabs.astro";
 | --- | --- |
 | Cursor | `~/.cursor/rules/pstack-models.mdc` |
 | Claude Code | `~/.claude/rules/pstack-models.md` |
-| Codex وغيرها | `~/.agents/pstack-models.md` |
+| Codex وAntigravity وغيرها | `~/.agents/pstack-models.md` |
 
 <Callout type="ok" title="إعادة التشغيل آمنة">
 عندما تعيد تشغيل `/setup-pstack`، تبقى الأدوار التي غيّرتها بنفسك كما هي. ابدأ محادثة جديدة بعد ذلك، وإلا فلن تُطبَّق التغييرات.

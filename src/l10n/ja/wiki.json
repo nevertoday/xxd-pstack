@@ -17,7 +17,7 @@
       "myths": [
         "「新しいモデルか、新しいアプリだ」：どちらも違います。今使っている AI コーディングツールに追加する指示ファイル一式です。",
         "「入れると AI の頭がよくなる」：モデル自体は変わりません。変わるのは、仕事の順番と基準です。",
-        "「Cursor でしか使えない」：ミラーを使えば Claude Code、Codex、OpenCode、Pi でも動きます。Cursor 専用の一部機能だけはスキップされます。"
+        "「Cursor でしか使えない」：ミラーを使えば Claude Code、Codex、Antigravity、OpenCode、Pi でも動きます。Cursor 専用の一部機能だけはスキップされます。"
       ]
     },
     "agent-skill": {
@@ -63,6 +63,10 @@
           "`!/pstack:poteto-mode` のように `pstack:` を付ける"
         ],
         [
+          "Antigravity",
+          "`agy plugin install https://github.com/backnotprop/pstack` でインストール。コマンドに `pstack:` を付ける"
+        ],
+        [
           "Codex、OpenCode、Pi など",
           "`npx skills add backnotprop/pstack` でインストール"
         ]
@@ -82,7 +86,7 @@
       "like": "料理名で注文するようなものです。今の気分を説明するより速くて正確です。",
       "here": [
         "普段は `/poteto-mode` のあとに依頼内容を続けて一緒に送ります。AI がほかのスキルを勝手に選ぶことはありません（`/setup-pstack` を除く）。自分で名前を指定するか、必要なときに `/poteto-mode` が読み込みます。",
-        "書き方はツールによって異なります。Claude Code プラグインでは `!/pstack:how` のように `pstack:` を付けます。Cursor や npx でインストールした場合は `!/how` だけです。Codex では `!$how` のように `$` を使います。このサイトのコマンド表記は、右上の「表示とコマンドの書き方」で選んだツールに合わせて切り替わります。"
+        "書き方はツールによって異なります。Claude Code または Antigravity プラグインでは `!/pstack:how` のように `pstack:` を付けます。Cursor や npx でインストールした場合は `!/how` だけです。Codex では `!$how` のように `$` を使います。このサイトのコマンド表記は、右上の「表示とコマンドの書き方」で選んだツールに合わせて切り替わります。"
       ],
       "myths": [
         "「1 回のメッセージでスキルを多く指定するほどいい」：pstack のドキュメントでも注意喚起されています。「まず /architect、次に /arena、それから /interrogate」のように書くと、あらかじめ組まれた手順が崩れがちです。==やってほしいことと、触ってはいけない範囲だけ伝えましょう。==スキル名を指定するのは、デフォルトの選択を差し替えたいときだけです。"
@@ -263,7 +267,7 @@
       "like": "通常の使い方はドアごとに社員証をかざすようなものです。Custom Mode は、自分で閉めるまでドアを開けっぱなしにしておけます。",
       "here": [
         "Cursor で `/` メニューから `/poteto-mode` を選び、**Option+Enter**（Mac）または **Alt+Enter**（Windows）を押します。普通に Enter を押すとその 1 回分しか効かず、会話が長くなるにつれて効果が薄れていきます。",
-        "Claude Code と Codex にはこの機能がありません。対処法は、==1 チャット 1 タスクです。==作業を切り替えるときは、新しいチャットを開くか「/poteto-mode new task」と伝えてください。"
+        "Claude Code、Codex、Antigravity にはこの機能がありません。対処法は、==1 チャット 1 タスクです。==作業を切り替えるときは、新しいチャットを開くか「/poteto-mode new task」と伝えてください。"
       ],
       "myths": [
         "「どのツールにも Custom Mode がある」：あるのは Cursor だけです（Agents ウィンドウと CLI）。"

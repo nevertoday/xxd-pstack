@@ -1,0 +1,95 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: antigravity
+time: インストール 3 分、読むのに 5 分
+for: Google Antigravity（agy CLI、App、IDE）を使っている方
+step: 1
+# このページのコマンドはすべて Antigravity プラグイン向けに書かれているため、そのまま表示されます
+cmds: literal
+tldr: agy コマンド 1 つでインストールし、/pstack:poteto-mode で始めます。
+description: "Google Antigravity に pstack をインストールする方法：プラグイン版と npx 版のコマンドの違い、更新とアンインストール、モデルの選び方、Cursor 専用ステップの扱い。"
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Cmd from "../../../components/Cmd.astro";
+import ToolPick from "../../../components/ToolPick.astro";
+
+## コマンド 1 つでインストール
+
+ターミナルで次を実行します。
+
+<Cmd c="agy plugin install https://github.com/backnotprop/pstack" />
+
+インストールされた内容が一覧表示されます。60 個のスキル（スキル 36 個と原則 24 個）と、エージェント 1 つ（`comment-sicko`）です。保存先は `~/.gemini/config/plugins/pstack/` なので、どのプロジェクトでも使えます。
+
+インストールすると、<mark>すべてのコマンドに `pstack:` が付きます</mark>。入力するのは `/pstack:poteto-mode` です。Claude Code プラグインと同じ仕組みです。ここで Antigravity を選ぶと、このサイト上のすべてのコマンドがこの形式に切り替わります。
+
+<ToolPick />
+
+## 動作を確かめる
+
+**新しい**会話を開いて、次を送信します。
+
+<Copy id="agy-test" title="動作テスト" code="/pstack:poteto-help 初心者が最初に覚えるべき pstack のスキルはどれですか？1〜2 文で答えてください。" />
+
+返答に poteto-mode が出てくれば、準備完了です。
+
+## npx でインストールすることもできます
+
+プレフィックスを付けたくない場合は、プロジェクトフォルダ内で次を実行します。
+
+<Cmd c="npx skills add backnotprop/pstack" />
+
+インストール先のツールを聞かれたら、Antigravity にチェックを入れます。スキルはプロジェクト内の `.agents/skills/` に保存されます。`-g` を付けると `~/.gemini/config/skills/` に保存されます。この方法で入れた場合、コマンドにプレフィックスは付かず、そのまま `/poteto-mode` で使えます。
+
+<u>Antigravity には組み込みの `/swarm` があり、npx で入れた pstack の `/swarm` より優先されます</u>。プラグイン版の `/pstack:swarm` ならぶつかりません。インストール方法はどちらか 1 つだけにして、両方入れないでください。
+
+## モデルを選ぶ
+
+インストール後、次を 1 回実行します。
+
+<Cmd c="/pstack:setup-pstack" />
+
+Antigravity が<Term k="子代理" />を送り出すときは、`inherit`（現在の会話と同じモデル）、`pro`、`flash`、`flash_lite` の 4 段階しか選べません。具体的なモデル名は指定できないため、セットアップはこれらの段階を `~/.agents/pstack-models.md` に書き込みます。デフォルトではすべての役割が `inherit` になっています。
+
+つまり、**ヘルパーの AI は会話で使っているモデルをそのまま使います**。変えたいときは、Antigravity 側で会話のモデルを切り替えてください。お使いのアカウントで使えるモデルを確認するには、`agy models` を実行します。
+
+<Callout type="tip" title="複数の AI に穴を探してもらう">
+`/arena` と `/interrogate` は、複数の AI に作業を見てもらいます。Antigravity ではそれぞれ独立した AI として動きますが、同じベンダーのモデルになる場合があります。その場合は AI が結果の中で知らせてくれます。
+</Callout>
+
+## Cursor との違い
+
+スキルの中身は Cursor の名称で書かれていますが、pstack に Antigravity 用の対応表が含まれており、AI が自動で読み替えます。気づく点は次のとおりです。
+
+- **ヘルパーの AI**：バックグラウンドで動き、終わると結果を報告してきます。
+- **質問**：通常は質問用の画面が表示されます。単発実行の `agy -p` では表示されないため、返答の中で質問するか、人を待って止めないルールに従ってそのまま進めます。
+- **`/loop`**：Antigravity の定期実行タスク（`schedule`）を使って、あとでもう一度確認します。
+- **`poteto-agent` はインストールされません**：そこに書かれたモデル名を Antigravity が受け付けないためです。見えるエージェントは `comment-sicko` だけになりますが、これで正常です。代わりに AI が通常のヘルパーの AI を送り出し、先に poteto-mode の指示を読ませます。
+- **Cursor 専用機能**（Automations、Bugbot、クラウドエージェント）：それらが必要なステップはスキップされます。返答に `Skipped in Antigravity: …` という 1 行が入り、そのまま先へ進みます。
+- **Custom Mode（Cursor のカスタムモード）がない**：新しいタスクを始めるたびに、先頭に `poteto-mode` と書いてください。
+
+## 更新、確認、アンインストール
+
+ターミナルで以下を実行します：
+
+<p><Cmd c="agy plugin install https://github.com/backnotprop/pstack" /> 更新：もう一度インストールすると、古いものが置き換わります。</p>
+<p><Cmd c="agy plugin list" /> インストール済みのプラグインと、有効・無効の状態を確認します。</p>
+<p><Cmd c="agy plugin disable pstack" /> 一時停止します。再開するには <code>agy plugin enable pstack</code> を使います。</p>
+<p><Cmd c="agy plugin uninstall pstack" /> アンインストールします。</p>
+
+更新したあとは、もう一度 `/pstack:setup-pstack` を実行してください。アンインストールしても `~/.agents/pstack-models.md` は残るため、もう使わない場合は手動で削除してください。詳しくは[更新・確認・アンインストール](/ja/howto/update-remove/)をご覧ください。
+
+## つまずいたときは？
+
+<Q q="/pstack: と入力しても poteto-mode が見つかりません。">
+まず新しい会話を始めてください。それでも見つからない場合は、`agy plugin list` を実行して pstack が `enabled` になっているか確認してください。
+</Q>
+<Q q="/swarm と入力したのに、pstack のスキルが動きません。">
+Antigravity 組み込みの `/swarm` が、npx で入れたものを隠してしまっています。プラグイン版に切り替えて `/pstack:swarm` と入力してください。あるいは、「pstack の swarm スキルファイルを読んで、その通りに進めて」と伝えるだけでもかまいません。
+</Q>
+<Q q="セットアップで具体的なモデル名を指定したのに、反映されていないようです。">
+Antigravity のヘルパーの AI が受け付けるのは `inherit`、`pro`、`flash`、`flash_lite` の 4 段階だけです。もう一度 `/pstack:setup-pstack` を実行して、この 4 つのどれかを書き込ませてください。
+</Q>

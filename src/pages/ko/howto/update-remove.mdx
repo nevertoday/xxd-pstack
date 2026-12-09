@@ -20,10 +20,11 @@ import Tabs from "../../../components/Tabs.astro";
 - `npx skills add` → skills 명령줄
 - `/plugin install` → Claude Code 플러그인
 - `/add-plugin` → Cursor 플러그인
+- `agy plugin install` → Antigravity 플러그인
 
 기억이 안 나나요? 명령어 앞에 `pstack:`을 붙여야 한다면 Claude Code 플러그인이에요.
 
-<Tabs id="ur" items={[["skills","skills 명령줄"],["cc","Claude Code 플러그인"],["cursor","Cursor 플러그인"]]}>
+<Tabs id="ur" items={[["skills","skills 명령줄"],["cc","Claude Code 플러그인"],["cursor","Cursor 플러그인"],["agy","Antigravity 플러그인"]]}>
 <div slot="skills">
 <p>터미널에서 실행하세요(AI 대화창이 아니에요):</p>
 <p><Cmd c="npx skills list" /> 어떤 스킬이 설치되어 있는지 확인해요.</p>
@@ -45,6 +46,13 @@ import Tabs from "../../../components/Tabs.astro";
 <div slot="cursor">
 <p>사이드바의 Customize에서 관리하세요. pstack은 Cursor 플러그인의 업데이트 방법을 따로 안내하지 않으니, Cursor 자체 화면의 안내를 따르세요.</p>
 </div>
+<div slot="agy">
+<p>터미널에서 실행하세요:</p>
+<p><Cmd c="agy plugin install https://github.com/backnotprop/pstack" /> 업데이트: 다시 설치하면 예전 버전을 덮어써요.</p>
+<p><Cmd c="agy plugin list" /> 어떤 플러그인이 설치되어 있고 켜져 있는지 확인해요.</p>
+<p><Cmd c="agy plugin uninstall pstack" /> 삭제해요.</p>
+<p><Cmd c="agy plugin disable pstack" /> 잠시 꺼 둬요. 나중에 다시 켜려면 <code>agy plugin enable pstack</code>을 입력하세요.</p>
+</div>
 </Tabs>
 
 ## 업데이트한 뒤: 설정 다시 실행하기
@@ -61,7 +69,7 @@ import Tabs from "../../../components/Tabs.astro";
 | --- | --- |
 | Cursor | `~/.cursor/rules/pstack-models.mdc` |
 | Claude Code | `~/.claude/rules/pstack-models.md` |
-| Codex 및 기타 | `~/.agents/pstack-models.md` |
+| Codex, Antigravity 및 기타 | `~/.agents/pstack-models.md` |
 
 <Callout type="ok" title="다시 실행해도 안전해요">
 `/setup-pstack`을 다시 실행해도 직접 바꾼 역할은 그대로 유지돼요. 실행한 뒤에는 새 대화를 시작해야 적용돼요.

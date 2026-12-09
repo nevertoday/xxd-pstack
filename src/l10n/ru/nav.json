@@ -25,7 +25,7 @@
     "1-install": {
       "title": "Установите pstack",
       "minutes": "5 минут",
-      "sum": "По одному способу для Claude Code, Cursor и Codex"
+      "sum": "По одному способу для Claude Code, Cursor, Codex и Antigravity"
     },
     "2-setup": {
       "title": "Выберите модели и бюджет (необязательно)",
@@ -84,6 +84,7 @@
     "claude-code": "Работа в Claude Code",
     "cursor": "Работа в Cursor",
     "codex": "Работа в Codex и других инструментах",
+    "antigravity": "Работа в Antigravity",
     "pick-skills": "Установить только несколько навыков",
     "cost": "Держать расходы под контролем",
     "update-remove": "Обновить, проверить, удалить",
@@ -107,7 +108,7 @@
     },
     "宿主": {
       "label": "harness",
-      "tip": "Инструмент, который на самом деле запускает ИИ: Claude Code, Cursor, Codex и другие. pstack устанавливается внутрь него."
+      "tip": "Инструмент, который на самом деле запускает ИИ: Claude Code, Cursor, Codex, Antigravity и другие. pstack устанавливается внутрь него."
     },
     "剧本": {
       "label": "сценарий",

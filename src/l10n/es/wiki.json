@@ -17,7 +17,7 @@
       "myths": [
         "«Es un modelo nuevo o una app»: ni lo uno ni lo otro. Es un conjunto de archivos de instrucciones que añades a la herramienta de programación con IA que ya usas.",
         "«Instalarlo hace a la IA más inteligente»: el modelo sigue siendo el mismo. Lo que cambia es el orden y el nivel de exigencia del trabajo.",
-        "«Solo funciona en Cursor»: la copia funciona en Claude Code, Codex, OpenCode y Pi. Algunas funciones exclusivas de Cursor se omiten."
+        "«Solo funciona en Cursor»: la copia funciona en Claude Code, Codex, Antigravity, OpenCode y Pi. Algunas funciones exclusivas de Cursor se omiten."
       ]
     },
     "agent-skill": {
@@ -63,6 +63,10 @@
           "Añade `pstack:`, como `!/pstack:poteto-mode`"
         ],
         [
+          "Antigravity",
+          "Instala con `agy plugin install https://github.com/backnotprop/pstack`; añade `pstack:` a los comandos"
+        ],
+        [
           "Codex, OpenCode, Pi, etc.",
           "Instala con `npx skills add backnotprop/pstack`"
         ]
@@ -82,7 +86,7 @@
       "like": "Como pedir un plato por su nombre. Es más rápido y preciso que describir lo que quieres comer.",
       "here": [
         "En el día a día, escribes `/poteto-mode` seguido de tu tarea y los envías juntos. La IA nunca usa las demás skills por su cuenta (salvo `/setup-pstack`). O nombras una tú, o `/poteto-mode` la lee cuando hace falta.",
-        "Cómo lo escribes depende de la herramienta. Con el plugin de Claude Code, añade `pstack:`, como `!/pstack:how`; en Cursor o tras instalar con npx es solo `!/how`; en Codex, usa `$`, como `!$how`. Los comandos de este sitio siguen la herramienta que elijas en Apariencia, arriba a la derecha."
+        "Cómo lo escribes depende de la herramienta. Con el plugin de Claude Code o Antigravity, añade `pstack:`, como `!/pstack:how`; en Cursor o tras instalar con npx es solo `!/how`; en Codex, usa `$`, como `!$how`. Los comandos de este sitio siguen la herramienta que elijas en Apariencia, arriba a la derecha."
       ],
       "myths": [
         "«Cuantas más skills nombres en un mensaje, mejor»: la documentación de pstack advierte contra esto. Escribir «primero /architect, luego /arena, luego /interrogate» suele romper el orden que ya había planeado. ==Solo di qué quieres y qué no debe tocar.== Nombra una skill únicamente para reemplazar una elección predeterminada."
@@ -263,7 +267,7 @@
       "like": "El uso normal es como pasar la tarjeta de acceso en cada puerta. Custom Mode deja la puerta abierta hasta que tú la cierres.",
       "here": [
         "En Cursor, elige `/poteto-mode` en el menú `/` y pulsa **Option+Enter** (Mac) o **Alt+Enter** (Windows). Un Enter normal solo cubre ese mensaje, y su efecto se diluye a medida que avanza el chat.",
-        "Claude Code y Codex no tienen esto. La solución alternativa: ==un chat, una tarea.== Para cambiar de tarea, abre un chat nuevo o escribe «/poteto-mode new task»."
+        "Claude Code, Codex y Antigravity no tienen esto. La solución alternativa: ==un chat, una tarea.== Para cambiar de tarea, abre un chat nuevo o escribe «/poteto-mode new task»."
       ],
       "myths": [
         "«Todas las herramientas tienen Custom Mode»: solo Cursor lo tiene (en la ventana Agents y en la CLI)."

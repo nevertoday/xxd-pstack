@@ -8,7 +8,7 @@
       ],
       [
         "Cursor を使わないといけませんか？",
-        "いいえ。公式版は Cursor 向けに作られています。[backnotprop/pstack](https://github.com/backnotprop/pstack) は、Claude Code、Codex、OpenCode、Pi などで動くように作り直されたコピー（ミラー）です。ほかのツールでは、数少ない Cursor 専用機能（Automations、Bugbot、クラウドエージェント）をスキップして、1 行のメモを残します。"
+        "いいえ。公式版は Cursor 向けに作られています。[backnotprop/pstack](https://github.com/backnotprop/pstack) は、Claude Code、Codex、Antigravity、OpenCode、Pi などで動くように作り直されたコピー（ミラー）です。ほかのツールでは、数少ない Cursor 専用機能（Automations、Bugbot、クラウドエージェント）をスキップして、1 行のメモを残します。"
       ],
       [
         "あまりコードが書けません。それでも使えますか？",

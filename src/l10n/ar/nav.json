@@ -25,7 +25,7 @@
     "1-install": {
       "title": "ثبّت pstack",
       "minutes": "5 دقائق",
-      "sum": "طريقة واحدة لكلٍّ من Claude Code وCursor وCodex"
+      "sum": "طريقة واحدة لكلٍّ من Claude Code وCursor وCodex وAntigravity"
     },
     "2-setup": {
       "title": "اختر النماذج والميزانية (اختياري)",
@@ -84,6 +84,7 @@
     "claude-code": "استخدامه في Claude Code",
     "cursor": "استخدامه في Cursor",
     "codex": "استخدامه في Codex وأدوات أخرى",
+    "antigravity": "استخدامه في Antigravity",
     "pick-skills": "تثبيت بضع مهارات فقط",
     "cost": "خفض التكلفة",
     "update-remove": "التحديث والفحص وإزالة التثبيت",
@@ -107,7 +108,7 @@
     },
     "宿主": {
       "label": "harness",
-      "tip": "الأداة التي تشغّل الذكاء الاصطناعي فعليًا: Claude Code وCursor وCodex وغيرها. وتُثبَّت أداة pstack بداخلها."
+      "tip": "الأداة التي تشغّل الذكاء الاصطناعي فعليًا: Claude Code وCursor وCodex وAntigravity وغيرها. وتُثبَّت أداة pstack بداخلها."
     },
     "剧本": {
       "label": "خطة عمل",

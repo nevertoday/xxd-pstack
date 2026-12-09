@@ -25,7 +25,7 @@
     "1-install": {
       "title": "pstack をインストールする",
       "minutes": "5 分",
-      "sum": "Claude Code、Cursor、Codex それぞれ 1 つずつの導入方法"
+      "sum": "Claude Code、Cursor、Codex、Antigravity それぞれ 1 つずつの導入方法"
     },
     "2-setup": {
       "title": "モデルと予算を選ぶ（任意）",
@@ -84,6 +84,7 @@
     "claude-code": "Claude Code で使う",
     "cursor": "Cursor で使う",
     "codex": "Codex やその他のツールで使う",
+    "antigravity": "Antigravity で使う",
     "pick-skills": "一部のスキルだけをインストールする",
     "cost": "コストを抑える",
     "update-remove": "更新、確認、アンインストール",
@@ -107,7 +108,7 @@
     },
     "宿主": {
       "label": "ハーネス",
-      "tip": "実際に AI を動かすツール本体です（Claude Code、Cursor、Codex など）。pstack はこの中にインストールします。"
+      "tip": "実際に AI を動かすツール本体です（Claude Code、Cursor、Codex、Antigravity など）。pstack はこの中にインストールします。"
     },
     "剧本": {
       "label": "プレイブック",

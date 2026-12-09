@@ -1,0 +1,95 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: antigravity
+time: 3 minutos para instalar, 5 para ler
+for: Você usa o Google Antigravity (a CLI agy, o App ou a IDE)
+step: 1
+# Todos os comandos desta página estão escritos para o plugin do Antigravity, então ficam como estão
+cmds: literal
+tldr: Instale com um comando agy e depois comece com /pstack:poteto-mode.
+description: "Como instalar o pstack no Google Antigravity: as diferenças nos comandos entre a instalação como plugin e com npx, como atualizar e desinstalar, como os modelos são escolhidos e o que acontece com os passos exclusivos do Cursor."
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Cmd from "../../../components/Cmd.astro";
+import ToolPick from "../../../components/ToolPick.astro";
+
+## Um comando para instalar
+
+No terminal, rode:
+
+<Cmd c="agy plugin install https://github.com/backnotprop/pstack" />
+
+Ele lista o que instalou: 60 skills (36 skills e 24 princípios) e 1 agente, `comment-sicko`. Os arquivos vão para `~/.gemini/config/plugins/pstack/`, então qualquer projeto pode usar.
+
+Depois de instalado, <mark>todo comando começa com `pstack:`</mark>: você digita `/pstack:poteto-mode`. Funciona igual ao plugin do Claude Code. Escolha Antigravity aqui e todo comando neste site muda para esse formato:
+
+<ToolPick />
+
+## Faça um teste
+
+Abra uma conversa **nova** e envie:
+
+<Copy id="agy-test" title="Faça um teste" code="/pstack:poteto-help Qual skill do pstack quem está começando deve aprender primeiro? Responda em uma ou duas frases." />
+
+Se a resposta mencionar o poteto-mode, está tudo pronto.
+
+## Ou instale com npx
+
+Se você preferir evitar o prefixo, rode isto na pasta do seu projeto:
+
+<Cmd c="npx skills add backnotprop/pstack" />
+
+Marque Antigravity quando perguntar em quais ferramentas instalar. As skills vão para `.agents/skills/` do projeto; com `-g`, vão para `~/.gemini/config/skills/`. Instalado desse jeito, os comandos não têm prefixo: é só `/poteto-mode`.
+
+<u>O Antigravity tem um `/swarm` nativo, e ele prevalece sobre o `/swarm` do pstack instalado com npx</u>. O `/pstack:swarm` do plugin não entra em conflito. Escolha um método de instalação, não os dois.
+
+## Escolha os modelos
+
+Depois de instalar, rode uma vez:
+
+<Cmd c="/pstack:setup-pstack" />
+
+Quando o Antigravity envia um <Term k="子代理" />, ele só pode escolher um de quatro níveis: `inherit` (o mesmo modelo da sua conversa), `pro`, `flash` ou `flash_lite`. Ele não aceita o nome específico de um modelo. Por isso, o setup grava esses níveis em `~/.agents/pstack-models.md` e, por padrão, todo papel fica como `inherit`.
+
+Isso significa que **as IAs ajudantes usam o modelo que a sua conversa estiver usando**. Para trocar, mude o modelo da conversa no Antigravity. Para ver quais modelos a sua conta tem, rode `agy models`.
+
+<Callout type="tip" title="Várias IAs apontando falhas">
+O `/arena` e o `/interrogate` enviam várias IAs para olhar o trabalho. No Antigravity, elas são IAs separadas, mas todas podem vir do mesmo fornecedor. A IA avisa isso nos resultados.
+</Callout>
+
+## Diferenças em relação ao Cursor
+
+As skills usam os nomes do Cursor. O pstack traz um mapeamento para o Antigravity, e a IA traduz esses nomes sozinha. O que você vai notar:
+
+- **IAs ajudantes**: elas rodam em segundo plano e avisam quando terminam.
+- **Perguntas**: normalmente aparece uma caixa de perguntas. Em uma execução única com `agy -p` não há caixa, então a IA pergunta na própria resposta, ou segue as regras de não travar esperando você e continua.
+- **`/loop`**: a IA usa as tarefas agendadas do Antigravity (`schedule`) para conferir de novo depois.
+- **`poteto-agent` não é instalado**: o nome de modelo dele não é aceito pelo Antigravity. O único agente que você vai ver é o `comment-sicko`, e isso é o esperado. Em vez disso, a IA envia uma IA ajudante comum e faz ela ler primeiro as instruções do poteto-mode.
+- **Recursos exclusivos do Cursor** (Automations, Bugbot, agentes na nuvem): os passos que precisam deles são pulados. A resposta traz uma linha, `Skipped in Antigravity: …`, e a IA segue em frente.
+- **Sem Custom Mode** (modo persistente): comece toda nova tarefa com `poteto-mode`.
+
+## Atualizar, inspecionar, desinstalar
+
+No terminal:
+
+<p><Cmd c="agy plugin install https://github.com/backnotprop/pstack" /> Atualizar: instale de novo e ele substitui a cópia antiga.</p>
+<p><Cmd c="agy plugin list" /> Ver quais plugins estão instalados e se estão ativos.</p>
+<p><Cmd c="agy plugin disable pstack" /> Pausar; reative com <code>agy plugin enable pstack</code>.</p>
+<p><Cmd c="agy plugin uninstall pstack" /> Desinstalar.</p>
+
+Depois de atualizar, rode `/pstack:setup-pstack` de novo. Desinstalar deixa `~/.agents/pstack-models.md` para trás; apague esse arquivo por conta própria se não for usar mais. Veja [Atualizar, inspecionar, desinstalar](/pt/howto/update-remove/).
+
+## Travou?
+
+<Q q="Digito /pstack: e o poteto-mode não está lá.">
+Comece uma conversa nova primeiro. Ainda não apareceu? Rode `agy plugin list` e confira se o pstack está como `enabled`.
+</Q>
+<Q q="Digitei /swarm e não é o do pstack.">
+O `/swarm` nativo do Antigravity está escondendo o que foi instalado com npx. Mude para a instalação como plugin e digite `/pstack:swarm`. Ou apenas diga: “Leia o arquivo da skill swarm do pstack e siga as instruções dele.”
+</Q>
+<Q q="Coloquei um nome de modelo específico no setup e parece que não foi aplicado.">
+As IAs ajudantes do Antigravity só aceitam quatro níveis: `inherit`, `pro`, `flash`, `flash_lite`. Rode `/pstack:setup-pstack` de novo e deixe o setup gravar um desses.
+</Q>

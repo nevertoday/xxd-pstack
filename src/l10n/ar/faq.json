@@ -8,7 +8,7 @@
       ],
       [
         "هل يجب أن أستخدم Cursor؟",
-        "لا. النسخة الرسمية مكتوبة لـ Cursor. أما [backnotprop/pstack](https://github.com/backnotprop/pstack) فهي نسخة مُعاد تجهيزها (نسخة مرآة) تعمل في Claude Code وCodex وOpenCode وPi وغيرها. تتخطى الأدوات الأخرى الميزات القليلة الحصرية لـ Cursor (Automations وBugbot والوكلاء السحابيين) وتترك ملاحظة من سطر واحد."
+        "لا. النسخة الرسمية مكتوبة لـ Cursor. أما [backnotprop/pstack](https://github.com/backnotprop/pstack) فهي نسخة مُعاد تجهيزها (نسخة مرآة) تعمل في Claude Code وCodex وAntigravity وOpenCode وPi وغيرها. تتخطى الأدوات الأخرى الميزات القليلة الحصرية لـ Cursor (Automations وBugbot والوكلاء السحابيين) وتترك ملاحظة من سطر واحد."
       ],
       [
         "لا أعرف البرمجة جيدًا. هل يمكنني استخدامه؟",

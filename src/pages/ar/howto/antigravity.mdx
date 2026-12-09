@@ -1,0 +1,95 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: antigravity
+time: 3 دقائق للتثبيت، و5 للقراءة
+for: تستخدم Google Antigravity (سطر الأوامر agy CLI أو التطبيق أو بيئة IDE)
+step: 1
+# كل أمر في هذه الصفحة مكتوب لإضافة Antigravity، لذا يبقى كما هو مكتوب
+cmds: literal
+tldr: ثبّته بأمر agy واحد، ثم ابدأ بـ /pstack:poteto-mode.
+description: "تثبيت pstack في Google Antigravity: كيف تختلف الأوامر بين التثبيت كإضافة والتثبيت عبر npx، وكيف تحدّثه وتزيله، وكيف تُختار النماذج، وما يحدث للخطوات الخاصة بـ Cursor فقط."
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Cmd from "../../../components/Cmd.astro";
+import ToolPick from "../../../components/ToolPick.astro";
+
+## أمر واحد للتثبيت
+
+في الطرفية، شغّل:
+
+<Cmd c="agy plugin install https://github.com/backnotprop/pstack" />
+
+يعرض لك قائمة بما ثبّته: 60 مهارة (36 مهارة بالإضافة إلى 24 مبدأً) ووكيلًا واحدًا هو `comment-sicko`. ويُحفَظ في `~/.gemini/config/plugins/pstack/`، لذا يمكن استخدامه في كل مشروع.
+
+بعد التثبيت، <mark>يندرج كل أمر تحت `pstack:`</mark>: فتكتب `/pstack:poteto-mode`. وهذا هو الحال نفسه مع إضافة Claude Code. اختر Antigravity هنا، وسيتحوّل كل أمر في هذا الموقع إلى هذه الصيغة:
+
+<ToolPick />
+
+## جرّبه
+
+افتح محادثة **جديدة** وأرسل:
+
+<Copy id="agy-test" title="جرّبه" code="/pstack:poteto-help أي مهارة في pstack يجب أن يتعلّمها المبتدئ أولًا؟ أجب في جملة أو جملتين." />
+
+إذا ذكرت الإجابة poteto-mode، فأنت جاهز.
+
+## أو ثبّت عبر npx
+
+إذا كنت تفضّل الاستغناء عن البادئة، فشغّل هذا الأمر في مجلد مشروعك:
+
+<Cmd c="npx skills add backnotprop/pstack" />
+
+حدّد Antigravity عندما يسألك عن الأدوات. تُوضع المهارات في مجلد `.agents/skills/` داخل المشروع؛ ومع `-g` تُوضع في `~/.gemini/config/skills/`. وعند التثبيت بهذه الطريقة، لا تحمل الأوامر أي بادئة: تكتب `/poteto-mode` فقط.
+
+<u>يمتلك Antigravity أمر `/swarm` مدمجًا خاصًا به، وهو يتقدّم على أمر `/swarm` من pstack المثبّت عبر npx</u>. أما أمر `/pstack:swarm` في الإضافة فلا يتعارض معه. اختر طريقة تثبيت واحدة فقط، لا الاثنتين معًا.
+
+## اختر النماذج
+
+بعد التثبيت، شغّل مرةً واحدة:
+
+<Cmd c="/pstack:setup-pstack" />
+
+عندما يرسل Antigravity <Term k="子代理" />، لا يمكنه إلا اختيار واحد من أربعة مستويات: `inherit` (النموذج نفسه المستخدم في محادثتك)، أو `pro`، أو `flash`، أو `flash_lite`. ولا يقبل اسم نموذج محدد. لذلك يكتب الإعداد هذه المستويات في `~/.agents/pstack-models.md`، ويكون كل دور افتراضيًا على `inherit`.
+
+هذا يعني أن **المساعدين الإضافيين يستخدمون النموذج نفسه الذي تستخدمه محادثتك**. ولتغييره، بدّل نموذج المحادثة في Antigravity. ولمعرفة النماذج المتاحة في حسابك، شغّل `agy models`.
+
+<Callout type="tip" title="عدة نسخ ذكاء اصطناعي تكشف الثغرات">
+ترسل كلٌّ من `/arena` و`/interrogate` عدة نسخ من الذكاء الاصطناعي لفحص العمل. في Antigravity تكون نسخًا منفصلة، لكنها قد تأتي كلها من الشركة نفسها. ويوضح الذكاء الاصطناعي ذلك في نتائجه.
+</Callout>
+
+## كيف يختلف عن Cursor
+
+تستخدم المهارات أسماء Cursor. يوفّر pstack جدول مطابقة لـ Antigravity، ويترجمها الذكاء الاصطناعي من تلقاء نفسه. ما ستلاحظه:
+
+- **المساعدون الإضافيون**: يعملون في الخلفية ويرسلون النتيجة عندما ينتهون.
+- **الأسئلة**: في العادة تنبثق نافذة سؤال. لكن عند التشغيل لمرة واحدة بالأمر `agy -p` لا توجد نافذة، فيسأل في ردّه، أو يتّبع قواعد عدم التوقّف لانتظارك ويواصل العمل.
+- **`/loop`**: يستخدم المهام المجدولة في Antigravity (`schedule`) ليعاود التحقّق لاحقًا.
+- **لا يُثبَّت `poteto-agent`**: اسم نموذجه ليس من الأسماء التي يقبلها Antigravity. الوكيل الوحيد الذي ستراه هو `comment-sicko`، وهذا أمر متوقّع. يرسل الذكاء الاصطناعي مساعدًا إضافيًا عاديًا بدلًا منه، ويجعله يقرأ تعليمات poteto-mode أولًا.
+- **ميزات Cursor الحصرية** (Automations وBugbot والوكلاء السحابيون): تُتخطّى الخطوات التي تحتاج إليها. يظهر في الرد سطر واحد، `Skipped in Antigravity: …`، ثم يواصل العمل.
+- **لا يوجد Custom Mode** (الوضع المخصّص الدائم): ابدأ كل مهمة جديدة بـ `poteto-mode`.
+
+## التحديث والفحص وإزالة التثبيت
+
+في الطرفية:
+
+<p><Cmd c="agy plugin install https://github.com/backnotprop/pstack" /> التحديث: ثبّتها مجددًا لتحلّ محلّ النسخة القديمة.</p>
+<p><Cmd c="agy plugin list" /> اعرض الإضافات المثبّتة وتحقّق مما إذا كانت مفعّلة.</p>
+<p><Cmd c="agy plugin disable pstack" /> أوقفها مؤقتًا؛ ويمكنك إعادة تفعيلها بالأمر <code>agy plugin enable pstack</code>.</p>
+<p><Cmd c="agy plugin uninstall pstack" /> ألغِ التثبيت.</p>
+
+بعد التحديث، شغّل `/pstack:setup-pstack` مجددًا. وتُبقي إزالة التثبيت ملف `~/.agents/pstack-models.md`؛ فاحذفه بنفسك إذا لم تعد تستخدمه. راجع [التحديث والفحص وإزالة التثبيت](/ar/howto/update-remove/).
+
+## توقفت عند خطوة؟
+
+<Q q="أكتب /pstack: ولا أجد poteto-mode.">
+ابدأ محادثة جديدة أولًا. ما زال غير ظاهر؟ شغّل `agy plugin list` وتحقّق من أن pstack حالته `enabled`.
+</Q>
+<Q q="كتبت /swarm، لكنه ليس أمر pstack.">
+يُخفي أمر `/swarm` المدمج في Antigravity النسخة المثبّتة عبر npx. بدّل إلى التثبيت كإضافة واكتب `/pstack:swarm`. أو قل ببساطة: «اقرأ ملف مهارة swarm في pstack واتّبعه».
+</Q>
+<Q q="وضعت اسم نموذج محدد في الإعداد، لكن لا يبدو أنه يُطبَّق.">
+لا يقبل المساعدون الإضافيون في Antigravity إلا أربعة مستويات: `inherit` و`pro` و`flash` و`flash_lite`. شغّل `/pstack:setup-pstack` مجددًا ودَعه يكتب أحدها.
+</Q>

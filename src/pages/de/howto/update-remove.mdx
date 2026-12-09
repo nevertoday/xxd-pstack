@@ -20,10 +20,11 @@ Wähl den Tab für den Befehl, den du damals eingegeben hast:
 - `npx skills add` → Skills-Kommandozeile
 - `/plugin install` → Claude-Code-Plugin
 - `/add-plugin` → Cursor-Plugin
+- `agy plugin install` → Antigravity-Plugin
 
 Weißt du es nicht mehr? Wenn Befehle das Präfix `pstack:` brauchen, ist es das Claude-Code-Plugin.
 
-<Tabs id="ur" items={[["skills","Skills-Kommandozeile"],["cc","Claude-Code-Plugin"],["cursor","Cursor-Plugin"]]}>
+<Tabs id="ur" items={[["skills","Skills-Kommandozeile"],["cc","Claude-Code-Plugin"],["cursor","Cursor-Plugin"],["agy","Antigravity-Plugin"]]}>
 <div slot="skills">
 <p>Führ diese Befehle im Terminal aus (nicht im Chatfeld der KI):</p>
 <p><Cmd c="npx skills list" /> Installierte Skills anzeigen.</p>
@@ -45,6 +46,13 @@ Weißt du es nicht mehr? Wenn Befehle das Präfix `pstack:` brauchen, ist es das
 <div slot="cursor">
 <p>Verwalte es über Customize in der Seitenleiste. pstack dokumentiert keine Update-Schritte für das Cursor-Plugin, richte dich also nach der Oberfläche von Cursor.</p>
 </div>
+<div slot="agy">
+<p>Führ im Terminal aus:</p>
+<p><Cmd c="agy plugin install https://github.com/backnotprop/pstack" /> Aktualisieren: Einfach noch einmal installieren, dann wird die alte Kopie ersetzt.</p>
+<p><Cmd c="agy plugin list" /> Anzeigen, welche Plugins installiert sind und ob sie aktiv sind.</p>
+<p><Cmd c="agy plugin uninstall pstack" /> Deinstallieren.</p>
+<p><Cmd c="agy plugin disable pstack" /> Nur pausieren; mit <code>agy plugin enable pstack</code> schaltest du es später wieder ein.</p>
+</div>
 </Tabs>
 
 ## Nach dem Update: Setup erneut ausführen
@@ -61,7 +69,7 @@ Erkennt es einen alten Wert nicht, öffne zuerst die Einstellungsdatei, lösch d
 | --- | --- |
 | Cursor | `~/.cursor/rules/pstack-models.mdc` |
 | Claude Code | `~/.claude/rules/pstack-models.md` |
-| Codex und andere | `~/.agents/pstack-models.md` |
+| Codex, Antigravity und andere | `~/.agents/pstack-models.md` |
 
 <Callout type="ok" title="Erneutes Ausführen ist sicher">
 Wenn du `/setup-pstack` erneut ausführst, bleiben Rollen erhalten, die du bewusst geändert hast. Starte danach einen neuen Chat, sonst greift es nicht.
