@@ -87,6 +87,7 @@ const panels = [["overview", T.tabs[0], null], ...(lessons.length ? [["learn", T
 
     <div class="skilldoc__card">
       <dl class="skilldoc__facts">
+        {s.nick && <div><dt>{S.skills.nick}</dt><dd>{s.nick}</dd></div>}
         <div><dt>{S.skills.use}</dt><dd>{s.use}</dd></div>
         <div><dt>{S.skills.get}</dt><dd>{s.get}</dd></div>
         {s.note && <div><dt>{T.note}</dt><dd>{s.note}</dd></div>}

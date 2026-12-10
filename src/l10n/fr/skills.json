@@ -13,6 +13,7 @@
     "poteto-mode": {
       "one": "Le point d'entrée principal. Vous dites ce que vous voulez et ce qui compte comme terminé ; il planifie les étapes lui-même.",
       "use": "Tout ce qui demande du soin. Passez-vous-en pour une modification évidente d'une seule ligne.",
+      "nick": "poteto, jeu de mots sur potato (patate), est le pseudo de Lauren Tan, qui a créé pstack. C'est sa façon de travailler.",
       "get": "Le travail terminé et un court rapport. Il commence par votre objectif, appuie chaque affirmation sur des preuves ou indique si elle est mesurée, déduite ou supposée, et nomme les principes utilisés.",
       "note": "Il effectue le travail réversible sans demander et ne s'arrête qu'avant un déploiement, une suppression de données ou un force-push sur une branche partagée.",
       "ex": "/poteto-mode L'export écrit parfois des lignes en double. Commence par le reproduire, puis corrige-le, puis prouve que le correctif fonctionne.",
@@ -24,6 +25,7 @@
     "poteto-help": {
       "one": "Demandez-lui « quel skill convient ici ? » et il répond avec un prompt que vous pouvez envoyer tel quel.",
       "use": "Vous débutez, ou vous ne savez pas trop quel skill utiliser.",
+      "nick": "Le guichet d'aide de poteto. Il vous dit lequel utiliser et ne lance pas le travail.",
       "get": "Une réponse directe, au plus un exemple de prompt que vous pouvez envoyer tel quel, et un lien vers le fichier d'où vient la réponse.",
       "ex": "/poteto-help Je veux passer cette branche en revue. Quel skill dois-je utiliser ?",
       "needs": [
@@ -40,18 +42,21 @@
     "in-your-own-words": {
       "one": "Fait reformuler votre demande par l'IA avec ses propres mots, pour repérer les malentendus dès le départ.",
       "use": "Votre demande est un peu brouillonne ou sort d'une longue discussion, et vous craignez que l'IA comprenne de travers.",
+      "nick": "La question préférée du prof : « Tu peux le redire avec tes propres mots ? » Si l'IA y arrive, elle a compris.",
       "get": "Vos objectifs et le problème que vous voulez résoudre, reformulés par l'IA avec ses propres mots pour que vous puissiez repérer un malentendu.",
       "ex": "/in-your-own-words"
     },
     "sharpen": {
       "one": "Affûte votre prompt : il ajoute les étapes et les vérifications auxquelles un expert penserait. Il ne fait pas le travail.",
       "use": "Une tâche importante, et vous voulez que la demande soit au point avant de l'envoyer.",
+      "nick": "On affûte la lame avant de couper, et le prompt avant de l'envoyer.",
       "get": "Un prompt réécrit qui ajoute ce qu'un professionnel de haut niveau ferait, la matière brute et les méthodes qu'il utiliserait, ainsi qu'une vérification extérieure confirmant que le résultat est bon.",
       "ex": "/sharpen Rédige un guide de migration pour le format de configuration v2."
     },
     "reframe": {
       "one": "Vous apprend les mots qu'utilisent les experts pour ce que vous construisez, puis réécrit votre description avec ces termes.",
       "use": "Vous n'arrivez pas à nommer ce que vous construisez, donc vous ne pouvez pas le demander clairement à l'IA.",
+      "nick": "Mettre un nouveau cadre autour : la même chose, avec les mots des experts.",
       "get": "8 à 12 termes d'experts classés par impact, chacun avec sa définition en une ligne et un lien vers un exemple réel, puis votre description réécrite avec ces mots.",
       "ex": "/reframe La page des paramètres enregistre certains champs tout de suite et d'autres seulement à la validation, et les gens perdent leurs modifications."
     },
@@ -80,6 +85,7 @@
     "recall": {
       "one": "Lit vos chats récents et les notes partagées pour vous rappeler où en sont les choses et quelle est la suite.",
       "use": "Vous reprenez un ancien sujet après quelques jours, ou vous voulez retrouver votre avancée avant un nouveau chat.",
+      "nick": "Recall (se rappeler), comme feuilleter son carnet pour voir où on en était.",
       "get": "Une synthèse : jusqu'à 5 points sur l'état actuel, chaque fil accompagné d'une étiquette de statut, jusqu'à 5 problèmes récurrents et la meilleure prochaine étape.",
       "ex": "/recall Aide-moi à me rappeler où on s'était arrêtés sur la fonctionnalité d'export la semaine dernière",
       "needs": [
@@ -90,6 +96,7 @@
     "architect": {
       "one": "Avant d'écrire du code qui s'étend sur plusieurs modules, il esquisse deux formes possibles (comment on l'appelle, quels types), puis choisit la plus simple.",
       "use": "Le changement dépasse une seule fonction et touche plusieurs modules.",
+      "nick": "Un architecte trace deux plans et en choisit un avant de poser la première pierre.",
       "get": "Deux ébauches de conception différentes (types, signatures, frontières des modules) et son choix : celle où chaque élément d'état a un seul propriétaire et où les appelants doivent en savoir le moins possible.",
       "ex": "/architect Conçois d'abord le flux d'import, ne te jette pas sur le code. Ce qui m'importe le plus, c'est comment le reste du code l'appelle.",
       "needs": [
@@ -99,6 +106,7 @@
     "arena": {
       "one": "Plusieurs IA s'attaquent chacune au problème, le modèle d'une autre entreprise les note, et la meilleure reprend les bonnes idées des autres.",
       "use": "Des choix difficiles à changer par la suite, comme des noms, des formats ou des algorithmes, pour lesquels vous voulez plusieurs options.",
+      "nick": "Une arène. Plusieurs IA s'affrontent, un modèle d'un autre fournisseur juge, et la gagnante sert de base.",
       "get": "Un seul résultat fusionné accompagné d'une courte note : sur quel candidat il s'est appuyé et pourquoi, ce qu'il a repris des autres, ce qu'il a écarté et comment s'est passée la vérification.",
       "note": "Par défaut, trois modèles font toute la tâche chacun et un juge les note, ce qui consomme beaucoup de tokens.",
       "ex": "/arena Ce format de clé de cache sera difficile à changer plus tard. Donne-moi 5 options."
@@ -106,12 +114,14 @@
     "swarm": {
       "one": "Découpe le travail en morceaux séparés, envoie une IA par morceau et résume le tout dans un seul rapport.",
       "use": "Vous avez beaucoup d'éléments à passer en revue : chaque package, chaque fonctionnalité.",
+      "nick": "Un essaim d'abeilles. Chaque ouvrière prend un morceau, et seul un résumé revient dans votre chat.",
       "get": "Un seul rapport consolidé : un tableau de résultats indiquant PASS, ISSUES ou BLOCKED pour chaque tranche, une ligne par problème, et toute tranche qui ne s'est pas terminée.",
       "ex": "/swarm Lance check.sh pour chaque package dans packages/, un agent par package, et donne-moi un seul rapport à la fin."
     },
     "interrogate": {
       "one": "Fait chercher des bugs dans votre changement par plusieurs modèles différents, en ne gardant que ceux qu'une commande peut montrer. Il ne modifie rien.",
       "use": "Le code est écrit mais vous avez encore un doute, et vous voulez le faire passer au crible avant de fusionner.",
+      "nick": "Un interrogatoire. Plusieurs IA passent votre changement sur le gril ; seul compte un échec prouvé à l'exécution.",
       "get": "Un rapport où chaque problème retenu s'accompagne de sa commande, de la sortie obtenue et de la façon dont il contredit l'intention, ou simplement « aucun problème vérifié ».",
       "note": "Par défaut, trois modèles essaient chacun de casser la modification en exécutant du code, ce qui consomme beaucoup de tokens.",
       "ex": "/interrogate Passe toute la branche en revue et sois pointilleux. Ne signale que de vrais bugs ou des choses qui fonctionnaient avant et ne marchent plus."
@@ -119,6 +129,7 @@
     "blast-radius": {
       "one": "Qu'est-ce qu'un petit changement pourrait casser d'autre ? Il cherche la réponse et exécute du code pour prouver pourquoi c'est sans risque.",
       "use": "Le changement est petit, mais vous n'êtes pas tout à fait tranquille.",
+      "nick": "Rayon d'impact. Même deux lignes modifiées créent une onde de choc ; ce skill vérifie jusqu'où elle porte.",
       "get": "Un compte rendu qui nomme l'unique fait rendant la modification sans risque, prouvé en exécutant du code ou marqué comme non prouvé, chaque risque avec son fichier et sa ligne, et un test à lancer avant de fusionner.",
       "ex": "/blast-radius Qu'est-ce que ce changement affecte d'autre ?",
       "needs": [
@@ -131,6 +142,7 @@
     "figure-it-out": {
       "one": "Quand aucune des 22 approches prêtes à l'emploi ne convient, il en conçoit une sur-le-champ. Vous pouvez vérifier chaque étape.",
       "use": "Les gros chantiers, les tâches sans approche prête à l'emploi, ou celles que vous relirez à votre retour.",
+      "nick": "« Débrouille-toi. » Sans playbook adapté, il en écrit un sur-le-champ.",
       "get": "Le plan étape par étape qu'il a conçu, le niveau de rigueur choisi et pourquoi, où se trouve le journal de décisions, ce qui est vérifié par rapport au test de fin et ce qui reste ouvert.",
       "note": "Un gros chantier peut tourner pendant des heures ; il vous montre donc le cadrage une fois avant que la longue exécution commence.",
       "ex": "/figure-it-out Fais passer tous les appelants du store synchrone au nouveau store asynchrone, avec exactement le même comportement."
@@ -138,6 +150,7 @@
     "tdd": {
       "one": "Écrit d'abord un test qui échoue, puis corrige le code, puis relance le test pour le voir passer.",
       "use": "Corriger un bug, quand les tests sont faciles à lancer sur votre machine.",
+      "nick": "TDD veut dire test-driven development (piloté par les tests) : écrire un test qui échoue, puis le faire passer.",
       "get": "Un test qui échoue avant le correctif et passe après, avec les deux exécutions affichées. Quand un test n'est pas pratique, il explique pourquoi et quelle vérification il a utilisée à la place.",
       "ex": "/tdd implémente"
     },
@@ -150,12 +163,14 @@
     "unslop": {
       "one": "Retire les tics d'IA d'un texte : formules toutes faites, mots creux, listes de trois éléments, tirets cadratins.",
       "use": "Les README, les descriptions de PR, les messages de commit, ou une réponse d'IA trop bavarde.",
+      "nick": "Slop était la pâtée des cochons ; aujourd'hui, c'est le long remplissage creux de l'IA. Unslop nettoie tout ça.",
       "get": "Votre texte réécrit avec le même sens et le même ton, sans remplissage, sans vocabulaire typique de l'IA, sans tirets ni conclusions génériques.",
       "ex": "/unslop Nettoie le nouveau contenu du README, sans tirets cadratins"
     },
     "no-comments": {
       "one": "Nettoie les commentaires avant la revue, en ne gardant que les licences, la documentation d'API publique et les notes sur les règles externes.",
       "use": "Avant d'envoyer le code en revue.",
+      "nick": "« Pas de commentaires. » Il envoie comment-sicko (en argot, sicko veut dire maniaque obsédé), qui supprime tout commentaire répétant juste le code.",
       "get": "Votre diff nettoyé de ses commentaires, plus une liste : combien ont été supprimés, lesquels ont été rétablis, quels contournements ont été corrigés et ce qui reste ouvert.",
       "note": "Il ne se contente pas de supprimer des commentaires. Il réécrit aussi le code de contournement que ces commentaires expliquaient.",
       "ex": "/no-comments le diff"
@@ -205,6 +220,7 @@
     "statechart": {
       "one": "Dessine les états par lesquels passe un utilisateur, et indique ceux qui enfreignent une règle ainsi que le chemin pour y arriver. Il peut aussi tracer le diagramme d'une preuve Lean 4 et indiquer ce qui n'est pas encore prouvé.",
       "use": "Des personnes qui ne lisent pas le code, comme les équipes produit et design, ont besoin de « voir » comment cela se comporte.",
+      "nick": "Un diagramme d'états trace chaque état et chaque chemin ; celui qui enfreint une règle saute aux yeux.",
       "get": "Des diagrammes Mermaid qui signalent les états enfreignant une règle et le chemin le plus court vers chacun. Pour Lean 4, un graphe de lemmes et un arbre de preuve qui signalent les lacunes non prouvées.",
       "note": "Nécessite une version récente de Node (22.18 ou ultérieure), Bun ou Deno. La première exécution TLA+ télécharge Java et TLC, il faut donc une connexion réseau.",
       "ex": "/statechart Que voit l'utilisateur quand il modifie des notes hors ligne ?"
@@ -212,18 +228,21 @@
     "benchmark-checklist": {
       "one": "Passe un chiffre de performance au crible de 7 questions. Le verdict se limite à : plus rapide, plus lent, aucune différence, ou incertain.",
       "use": "Vous avez mesuré des performances, ou les chiffres de quelqu'un paraissent étrangement bons.",
+      "nick": "Un bilan de santé pour un benchmark (mesure de performance) : sept questions avant de crier victoire.",
       "get": "D'abord un verdict (plus rapide, plus lent, aucune différence mesurable ou non concluant), puis le chiffre avec son unité, le nombre d'exécutions, la plage de valeurs et ce qui le limite.",
       "ex": "/benchmark-checklist Vérifie ce gain de vitesse de 40 % avant qu'il entre dans la PR"
     },
     "bro": {
       "one": "Redit la dernière réponse en termes simples : plus court, sans jargon.",
       "use": "La réponse de l'IA était très technique et vous ne savez toujours pas ce qu'elle a dit.",
+      "nick": "« Bro (pote), en mots simples. » Il redit la dernière réponse comme le ferait un ami.",
       "get": "La dernière réponse redite en mots simples, en plus court et sans jargon.",
       "ex": "/bro"
     },
     "ketchup": {
-      "one": "Sonne comme « catch up » (se remettre à jour) : ce qui a changé et quelles décisions vous attendent. Il ne fait que lire, il ne modifie jamais rien.",
+      "one": "Ce qui a changé et quelles décisions vous attendent. Il ne fait que lire, il ne modifie jamais rien.",
       "use": "Vous revenez après une absence et vous voulez un point rapide.",
+      "nick": "Ketchup ? Un jeu de mots : ça sonne comme catch up (se remettre à jour).",
       "get": "Une première phrase sur ce qui attend votre décision, puis des captures d'écran ou des schémas, une ligne par point demandé, et chaque décision avec son choix, ses preuves et son risque.",
       "ex": "/ketchup",
       "needs": [
@@ -233,6 +252,7 @@
     "ketchup-video": {
       "one": "Même principe que /ketchup, mais sous forme d'une courte vidéo diaporama sous-titrée.",
       "use": "Vous préférez regarder l'avancement plutôt que le lire.",
+      "nick": "Ketchup en vidéo : se remettre à jour en un court diaporama sous-titré.",
       "get": "Une vidéo muette et sous-titrée d'au plus 10 diapositives dans la réponse, avec les décisions qui vous attendent listées en texte en dessous.",
       "ex": "/ketchup-video",
       "needs": [
@@ -243,12 +263,14 @@
     "show-me-your-work": {
       "one": "Fait noter à l'IA une ligne par décision : ce qu'elle a fait, pourquoi, les preuves, le résultat.",
       "use": "Les tâches longues, ou celles que vous laisserez tourner toutes seules.",
+      "nick": "Le « show your work » du prof de maths (détaille tes étapes) : une ligne par décision pour vérifier plus tard.",
       "get": "Un journal TSV avec une ligne par décision : heure, phase, quoi, pourquoi, preuves et résultat, ainsi qu'une liste finale Attention venant du modèle d'un autre fournisseur.",
       "ex": "/show-me-your-work Montre-moi étape par étape ce que tu as fait cette nuit"
     },
     "reflect": {
       "one": "Après une tâche, il relit le chat et ne retient que les leçons qui changeraient le travail à venir. Rien ne change sans votre accord.",
       "use": "Une tâche a été trop lente ou a fait trop de détours, et vous voulez éviter cela la prochaine fois.",
+      "nick": "Faire le bilan : après le travail, intégrer ce qu'on a appris dans les skills.",
       "get": "Trois listes : les leçons retenues avec le problème, la modification proposée et son skill, celles rejetées avec leurs raisons, et un backlog de ce qu'une vérification pourrait imposer.",
       "note": "Il ne modifie aucun skill sans votre accord, puis modifie une copie dans votre propre dossier de skills.",
       "ex": "/reflect C'était trop lent. Note ce que tu as appris pour que ça ne se reproduise plus."
@@ -256,6 +278,7 @@
     "correct": {
       "one": "Repère les erreurs que l'IA répète sans cesse et les bloque, avec la structure et les types en premier, et la doc en dernier.",
       "use": "Vous corrigez la même erreur pour la deuxième fois.",
+      "nick": "Corriger une bonne fois : transformer une erreur répétée en contrôle imposé par la machine.",
       "get": "Pour chaque erreur répétée : les preuves, le niveau choisi pour la bloquer (structure, types, tests ou doc) et pourquoi un niveau supérieur n'a pas fonctionné, avec un commit de correction par classe.",
       "note": "Il modifie le code et fait les commits directement, et ajoute un tableau de règles à votre fichier d'instructions d'agent, comme AGENTS.md.",
       "ex": "/correct L'IA continue de contourner la couche repository et d'appeler directement le client de base de données"
@@ -263,6 +286,7 @@
     "no-prose": {
       "one": "Nettoie les fichiers d'instructions écrits pour l'IA : transforme ce qui peut l'être en vérifications dans le code, teste le reste côte à côte et supprime ce qui n'a pas aidé.",
       "use": "AGENTS.md, CLAUDE.md et vos règles ne cessent de grossir, et vous ne savez plus quelles parties aident encore.",
+      "nick": "Prose veut dire longs paragraphes. Les consignes pour l'IA passent en contrôles dans le code si possible, et le reste disparaît s'il n'aide pas.",
       "get": "Des fichiers AGENTS.md, CLAUDE.md et autres documents d'agent allégés, les règles vérifiables transformées en contrôles dans le code, les tailles en octets avant et après, et un tableau de résultats s'il reste du texte à tester.",
       "note": "Le test par ablation lance 3 configurations 3 fois chacune plus un juge, ce qui coûte beaucoup de tokens, et les fichiers qui n'atteignent pas le seuil sont supprimés.",
       "ex": "/no-prose CLAUDE.md et les règles sous .claude/",
@@ -274,6 +298,7 @@
     "automate-me": {
       "one": "Lit vos chats et crée un skill « <votre-nom>-mode » qui travaille comme vous.",
       "use": "Vous connaissez bien /poteto-mode et vous en voulez un qui vous ressemble davantage.",
+      "nick": "« Automatise-moi » : vos habitudes deviennent votre propre skill <votre-nom>-mode.",
       "get": "Un skill « <votre-nom>-mode » rédigé d'après vos habitudes, ouvert sous forme de PR sur une nouvelle branche et jamais poussé directement sur main.",
       "ex": "/automate-me"
     },

@@ -233,6 +233,7 @@
     "manual": "Você digita",
     "named": "Chame quando precisar",
     "use": "Quando usar",
+    "nick": "O nome",
     "get": "O que você recebe",
     "search": "Filtre por nome ou tarefa, ex.: review, lento, por que",
     "filterLabel": "Quem chama",

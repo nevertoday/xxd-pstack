@@ -583,6 +583,8 @@
   .skcard__use { margin-top: auto; color: var(--muted); font-size: var(--text-xs); line-height: 18px; }
   .skcard__use > span, .skcard__get > span { margin-inline-end: 6px; color: var(--ink); }
   .skcard__get { color: var(--muted); font-size: var(--text-xs); line-height: 18px; }
+  .skcard__nick { color: var(--ink); font-size: var(--text-xs); line-height: 18px; }
+  .skcard__nick > span { margin-inline-end: 6px; color: var(--muted); }
   :target.skcard .skcard__link { animation: skill-flash 1600ms var(--ease-out-quart, ease-out); }
   @keyframes skill-flash { 0%, 30% { background: var(--wash-strong); } 100% { background: var(--paper); } }
   @media (prefers-reduced-motion: reduce) { :target.skcard .skcard__link { animation: none; } .skcard__link { transition: none; } }

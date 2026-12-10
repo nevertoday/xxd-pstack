@@ -233,6 +233,7 @@
     "manual": "Type it yourself",
     "named": "Call when needed",
     "use": "When to use",
+    "nick": "The name",
     "get": "What you get",
     "search": "Filter by name or task, e.g. review, slow, why",
     "filterLabel": "Who calls it",
