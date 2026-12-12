@@ -719,7 +719,7 @@
   /* 箭头和流动的点：从右往左的语言里镜像过来 */
   [dir="rtl"] .home__cta .ui-icon, [dir="rtl"] .outline__link > .ui-icon, [dir="rtl"] .skilldoc__next .ui-icon { transform: scaleX(-1); }
   /* 命令、行内代码保持从左往右；要发给 AI 的提示词和回复示意是这种语言写的，跟着从右往左 */
-  [dir="rtl"] :not(pre) > code, [dir="rtl"] .cmd, [dir="rtl"] kbd { direction: ltr; unicode-bidi: isolate; }
+  [dir="rtl"] :not(pre) > code, [dir="rtl"] .cmd, [dir="rtl"] .sk, [dir="rtl"] .fig-cmd, [dir="rtl"] kbd { direction: ltr; unicode-bidi: isolate; }
   [dir="rtl"] pre { direction: ltr; text-align: left; }
   [dir="rtl"] .copy-block pre, [dir="rtl"] .reply-demo pre { direction: rtl; text-align: right; }
   /* UI Kit 的侧栏选中条、目录竖线写的是左边（物理方向），从右往左时换到右边 */
