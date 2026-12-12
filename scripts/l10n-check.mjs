@@ -17,7 +17,7 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { compile } from "@mdx-js/mdx";
-import { isFull } from "../src/data/nav.js";
+import { isFull, HOWTO_FLAT } from "../src/data/nav.js";
 import { LESSON_FIGS } from "../src/data/figs.js";
 import { L10N_DIR } from "../src/l10n/load.js";
 import { templates, zhTemplates, pageUnits, SHELLS } from "./l10n-units.mjs";
@@ -274,6 +274,20 @@ async function checkPage(R, rel) {
 }
 
 // ---------- 入口 ----------
+/** 10 份 README 的 How-to 徽章和列表行，数字要等于 nav.js 里的篇数（词的单复数、变格只能人看） */
+function readmeHowtoCounts() {
+  const want = HOWTO_FLAT.length, out = [];
+  for (const f of readdirSync(".").filter((f) => /^README(\.\w+)?\.md$/.test(f)).sort()) {
+    const lines = readFileSync(f, "utf8").split("\n");
+    for (const [what, re] of [["徽章", /badge\/How--to-(\d+)/], ["How-to 那一行", /\/howto\/\)\*\*[:：]\s*(\d+)/]]) {
+      const hits = lines.flatMap((l, i) => { const m = l.match(re); return m ? [{ n: +m[1], line: i + 1 }] : []; });
+      if (hits.length !== 1) out.push(`${f}：找到 ${hits.length} 处 How-to ${what}，应该正好 1 处`);
+      for (const h of hits) if (h.n !== want) out.push(`${f}:${h.line}：How-to ${what}写的是 ${h.n} 篇，nav.js 里有 ${want} 篇`);
+    }
+  }
+  return out;
+}
+
 export async function check(langs) {
   const tpl = templates();
   const zhTpl = zhTemplates();
@@ -282,6 +296,8 @@ export async function check(langs) {
   // src/l10n/en/ 是交给翻译的模板，要和源数据一致（改了中文 / 英文数据忘了 export，这里会说）
   const stale = Object.entries(tpl).filter(([u, v]) => { const p = join(L10N_DIR, "en", `${u}.json`); return !existsSync(p) || readFileSync(p, "utf8") !== JSON.stringify(v, null, 2) + "\n"; }).map(([u]) => u);
   if (stale.length) { bad++; console.log(`✗ 英文模板过期了（${stale.slice(0, 5).join("、")}${stale.length > 5 ? ` 等 ${stale.length} 个` : ""}）：跑 node scripts/l10n.mjs export`); }
+  const readmeErrors = readmeHowtoCounts();
+  if (readmeErrors.length) { bad += readmeErrors.length; for (const e of readmeErrors) console.log(`✗ ${e}`); }
   for (const lang of langs) {
     const R = new Report(lang);
     if (!existsSync(join(L10N_DIR, lang)) && !existsSync(`src/pages/${lang}`)) { console.log(`✗ ${lang}：不认识这种语言`); bad++; continue; }
