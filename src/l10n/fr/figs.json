@@ -185,6 +185,32 @@
     "low": "Dernier recours",
     "cap": "/correct commence par le haut. Si un barreau supérieur fonctionne, il n'utilise pas de barreau inférieur."
   },
+  "h-plan": {
+    "steps": [
+      {
+        "t": "Exposer l'idée",
+        "d": "Contexte, inquiétudes, ce qui ne peut pas changer"
+      },
+      {
+        "t": "L'IA reformule",
+        "d": "Corrigez tout de suite"
+      },
+      {
+        "t": "Fixer la conception",
+        "d": "Construire des prototypes, comparer"
+      },
+      {
+        "t": "Dessiner le flux de données",
+        "d": "Le faire dessiner par /teach"
+      },
+      {
+        "t": "Écrire le plan",
+        "d": "Un contrôle par partie, puis l'IA attend"
+      }
+    ],
+    "gate": "Votre feu vert",
+    "cap": "Les quatre premières étapes fixent ce qu'il faut construire. Le plan vient en cinquième."
+  },
   "h-bug": {
     "steps": [
       {

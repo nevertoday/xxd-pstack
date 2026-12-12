@@ -6,7 +6,6 @@ tldr: "Em mudanças grandes, compare alguns designs ou faça protótipos. Diga o
 description: "Defina o design (/architect, /arena, /interrogate, protótipos), construa (/tdd) e depois limpe (/unslop, /no-comments)."
 ---
 import Checkpoint from "../../../components/Checkpoint.astro";
-import Term from "../../../components/Term.astro";
 import Copy from "../../../components/Copy.astro";
 import Q from "../../../components/Q.astro";
 import Fig from "../../../components/Fig.astro";
@@ -90,7 +89,7 @@ Quando mexer em TypeScript, cite `/typescript-best-practices`. <u>Essa skill nã
 <p>Diga “ainda não decida, faça dois ou três protótipos e compare lado a lado”. Ou digite <code>exhaust the design space</code>, que significa “tente todas as opções”. É um <a href="/pt/wiki/principles/">nome de princípio</a> que o pstack reconhece, então digitar exatamente assim funciona.</p>
 </Q>
 <Q q="Quero que a IA escreva um plano antes de começar.">
-<p>Quando o design estiver definido, diga: <code>/poteto-mode Transforme este design em um plano. Divida em PRs pequenos que possam ser verificados de forma independente, cada um com seus passos de verificação.</code> Ela só escreve o plano e não implementa. Um <Term k="PR" /> é um conjunto de mudanças entregue para alguém revisar.</p>
+<p>Peça o plano quando o design estiver definido. Como pedir e o que entra nele: <a href="/pt/howto/plan/">Antes de construir: transforme uma ideia em requisitos, um design e um plano</a>.</p>
 </Q>
 <Q q="Qual é a diferença entre /swarm e /arena?">
 <p><code>/arena</code> coloca várias IAs para fazer o mesmo trabalho e escolhe o melhor. <code>/swarm</code> divide um trabalho grande em pedaços para várias IAs. Veja <a href="/pt/wiki/arena-swarm/">como /arena difere de /swarm</a>.</p>

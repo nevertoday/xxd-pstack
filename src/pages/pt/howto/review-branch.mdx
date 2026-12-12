@@ -82,6 +82,9 @@ Responda: “Escreva uma repro para o item que o segundo adversário levantou em
 <Q q="O Babysit deixou tudo verde. Por que ele não faz merge?">
 Isso é de propósito. Diga “land the stack” ou “pode fazer merge”. Primeiro, ele coloca IAs ajudantes que não escreveram o código para verificar cada PR e depois faz merge de baixo para cima.
 </Q>
+<Q q="Devo sempre pedir para várias IAs revisarem umas às outras?">
+Não. poteto considera revisões adversariais em geral um desperdício de <Term k="token" />, que seriam mais bem gastos em reproduções, testes e <Term k="形式化验证" />. poteto também planeja fazer o pstack usar menos o <code>/interrogate</code> (<a href="https://x.com/poteto/status/2117437607940681849">o post</a>). Na versão 0.15.51 ele ainda está lá, e só mantém problemas que consegue rodar de novo. Se o seu projeto ainda não tem uma <a href="/pt/howto/verify-app/">skill de verificação</a>, configure uma primeiro.
+</Q>
 <Q q="O /no-comments apagou um comentário que eu queria manter.">
 Ele só mantém comentários sobre “coisas que não podemos mudar”. Se você discordar, diga a qual limitação externa o comentário se refere e peça para ele decidir de novo.
 </Q>

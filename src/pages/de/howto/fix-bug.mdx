@@ -75,3 +75,6 @@ Antworte: „apply prove it works. Führ die Repro-Schritte noch einmal aus und 
 <Q q="Die KI hat an einer späteren Stelle eine if-Prüfung eingebaut und nennt es behoben.">
 Antworte: „fix root causes. Dieser Zustand darf gar nicht erst entstehen. Finde die Stelle, an der es zuerst schiefgeht.“ <code>fix root causes</code> heißt: die eigentliche Ursache beheben. Auch das ist der Name eines Prinzips. Eine Prüfung zählt nur dann als Fix, wenn dieser Zustand wirklich zulässig ist.
 </Q>
+<Q q="Ich habe um die kleinstmögliche Änderung gebeten, und die KI hat einen Patch eingebaut.">
+poteto warnt: Die Bitte um die kleinste oder schnellste Änderung kann Agents dazu bringen, schlechteren Code zu schreiben (<a href="https://x.com/poteto/status/2121646643124809848">der Post</a>). Der nächste Agent kopiert den Patch, als wäre das die Arbeitsweise des Projekts, und bald steckt der Patch überall. Antworte: „fix root causes. Beheb die eigentliche Ursache, auch wenn die Änderung größer wird.“ Die eigenen Regeln von pstack verlangen ebenfalls die kleinste Änderung. Gemeint ist die kleinste Änderung, die die eigentliche Ursache behebt.
+</Q>

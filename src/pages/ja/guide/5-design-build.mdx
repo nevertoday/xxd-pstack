@@ -6,7 +6,6 @@ tldr: "大きな変更では、設計をいくつか比べるかプロトタイ�
 description: "設計を固め（/architect、/arena、/interrogate、プロトタイプ）、実装し（/tdd）、最後にきれいに整えます（/unslop、/no-comments）。"
 ---
 import Checkpoint from "../../../components/Checkpoint.astro";
-import Term from "../../../components/Term.astro";
 import Copy from "../../../components/Copy.astro";
 import Q from "../../../components/Q.astro";
 import Fig from "../../../components/Fig.astro";
@@ -90,7 +89,7 @@ TypeScript を変更するときは、`/typescript-best-practices` を指定し�
 <p>「まだ決めないで、プロトタイプを 2、3 個作って並べて比較してください」と伝えてください。あるいは <code>exhaust the design space</code> と入力しても構いません。「選択肢をすべて試す」という意味です。pstack が知っている<a href="/ja/wiki/principles/">原則の名前</a>なので、そのまま入力すれば通じます。</p>
 </Q>
 <Q q="作り始める前に、まず計画を書いてほしいです。">
-<p>設計が決まったら、<code>/poteto-mode この設計を計画にしてください。それぞれ単独で検証できる小さな PR に分割し、各 PR に検証手順を付けてください。</code>と伝えてください。計画を書くだけで、実装はしません。<Term k="PR" />（プルリクエスト）とは、レビューしてもらうために渡す変更のまとまりのことです。</p>
+<p>設計が固まったら、計画を頼んでください。頼み方と、計画に何を書くかは、<a href="/ja/howto/plan/">作る前に：アイデアを要件、設計、計画にする</a>をご覧ください。</p>
 </Q>
 <Q q="/swarm と /arena はどう違いますか？">
 <p><code>/arena</code> は複数の AI に同じ作業をさせ、一番良いものを選びます。<code>/swarm</code> は大きな作業を分割して複数の AI に振り分けます。詳しくは <a href="/ja/wiki/arena-swarm/">/arena と /swarm の違い</a>を見てください。</p>

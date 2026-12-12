@@ -80,6 +80,16 @@ Für einen Wert, den du immer weiter verbessern willst, wie die Bundle-Größe o
 - **Eine Änderung und eine Messung pro Runde.** Ist es schneller, bleibt die Änderung und wird einzeln committet. Ist es nicht schneller, wird sie zurückgesetzt.
 - **Eine Zeile pro Runde.** Sie landet in `decision.tsv`, damit du jeden Versuch siehst.
 
+## Absurd hoch zielen und die Prüfung streng halten
+
+<Copy id="perf-big" title="Hoch zielen" code="/poteto-mode Mach den Endpoint der Mitgliederliste 100-mal schneller. Die zurückgegebenen Zeilen und ihr Inhalt müssen exakt wie heute sein. Wenn du das nicht schaffst, zeig mir die gemessenen Zahlen und was das Tempo ausbremst." />
+
+- **„100-mal schneller“**: Bittest du nur darum, ein bisschen schneller zu werden, reicht ein kleiner Fix. Für das 100-Fache reichen kleine Fixes nicht, also muss die KI den Algorithmus oder die Datenstrukturen ändern.
+- **„Exakt wie heute“**: Das Ziel darf absurd sein. Die Prüfung darf nicht locker sein. Steht fest, was sich nicht ändern darf, kann die KI nicht schneller werden, indem sie weniger zurückgibt.
+- **„Zeig mir die gemessenen Zahlen“**: Das 100-Fache nicht zu schaffen, ist normal. Du willst gemessene Ergebnisse und was im Weg steht.
+
+poteto findet, Prompts sollten sich ein bisschen größenwahnsinnig anfühlen ([der Post](https://x.com/poteto/status/2126754224843473374)). Im selben Post steht noch ein Beispiel: die Hälfte der Codebasis löschen, ohne etwas kaputtzumachen.
+
 ## Kommst du nicht weiter?
 
 <Q q="Die KI sagt „das macht es schneller“, ohne zu messen.">

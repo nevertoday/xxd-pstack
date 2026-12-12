@@ -185,6 +185,32 @@
     "low": "Último recurso",
     "cap": "O /correct começa de cima. Se um degrau mais alto resolver, ele não usa um mais baixo."
   },
+  "h-plan": {
+    "steps": [
+      {
+        "t": "Dizer a ideia",
+        "d": "Contexto, preocupações, o que não pode mudar"
+      },
+      {
+        "t": "A IA reformula",
+        "d": "Corrija na hora"
+      },
+      {
+        "t": "Definir o design",
+        "d": "Fazer protótipos, comparar"
+      },
+      {
+        "t": "Desenhar o fluxo de dados",
+        "d": "Peça ao /teach para desenhar"
+      },
+      {
+        "t": "Escrever o plano",
+        "d": "Uma verificação por parte, e a IA espera"
+      }
+    ],
+    "gate": "Você diz para começar",
+    "cap": "Os quatro primeiros passos definem o que construir. O plano vem em quinto."
+  },
   "h-bug": {
     "steps": [
       {

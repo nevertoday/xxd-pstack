@@ -80,6 +80,16 @@ Para un número que quieras seguir mejorando, como el tamaño del bundle o el ti
 - **Un cambio y una medición por ronda.** Si es más rápido, se conserva y se hace un commit solo con ese cambio. Si no es más rápido, se revierte.
 - **Una línea por ronda.** Se guarda en `decision.tsv`, para que puedas ver cada intento.
 
+## Apunta absurdamente alto y mantén estricta la comprobación
+
+<Copy id="perf-big" title="Apunta alto" code="/poteto-mode haz que el endpoint de la lista de miembros vaya 100 veces más rápido. Las filas devueltas y su contenido deben coincidir exactamente con los de hoy. Si no llegas, muéstrame los números medidos y qué lo está frenando." />
+
+- **«100 veces más rápido»**: si pides solo un poco más rápido, con un arreglo pequeño basta. A 100 veces, los arreglos pequeños no alcanzan, así que la IA tiene que cambiar el algoritmo o las estructuras de datos.
+- **«Deben coincidir exactamente con los de hoy»**: el objetivo puede ser absurdo, pero la comprobación no puede ser laxa. Si escribes lo que no debe cambiar, la IA no puede ir más rápido devolviendo menos.
+- **«Muéstrame los números medidos»**: no llegar a las 100 veces es normal. Quieres resultados medidos y saber qué lo frena.
+
+poteto dice que los prompts deberían sonar un poco descabellados ([la publicación](https://x.com/poteto/status/2126754224843473374)). En la misma publicación hay otro ejemplo: borrar la mitad del código sin romper nada.
+
 ## ¿Te atascaste?
 
 <Q q="La IA dice «esto lo hará más rápido» sin medir.">

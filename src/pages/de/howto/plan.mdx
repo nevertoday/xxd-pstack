@@ -1,0 +1,98 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: plan
+time: 6 Minuten Lesezeit; ein bis drei Chats zum Umsetzen
+for: Du hast eine Idee und weißt nicht, wie du die Anforderungen schreibst, den Entwurf machst oder den Datenfluss zeichnest
+step: 5
+tldr: Von einer Idee zu einem Plan, dem du folgen kannst. Die KI gibt dein Ziel in eigenen Worten wieder, du legst den Entwurf fest und zeichnest ihn, und der Plan kommt zuletzt.
+description: "Vor dem Bauen planen: Lass die KI dein Ziel in eigenen Worten wiedergeben, lern die Fachwörter mit /reframe, leg den Entwurf mit Prototypen und /architect fest, zeichne den Datenfluss mit /teach oder /statechart, und hol dir dann einen Plan, in dem jeder Teil eine Prüfung hat, Geschwindigkeit inklusive."
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Fig from "../../../components/Fig.astro";
+
+## Kopier zuerst das hier
+
+Sag die ganze Idee auf einmal: den Hintergrund, deine Sorgen, was sich nicht ändern darf. Sag, was dir einfällt. Durcheinander ist in Ordnung. poteto redet dafür zehn Minuten lang per Spracheingabe ([der Post](https://x.com/poteto/status/2104745542828122358)).
+
+Dann schick das hier:
+
+<Copy id="plan-restate" code="Gib in deinen eigenen Worten wieder, was du für meine Ziele hältst und welches Problem ich lösen will. Schreib noch keinen Code." />
+
+**Was du bekommst**: dein Ziel und dein Problem, in den Worten der KI. Wenn die Wiedergabe danebenliegt, korrigier sie jetzt. Jetzt kostet das Korrigieren am wenigsten. Der erste Satz ist einer der Prompts, die poteto am häufigsten nutzt ([der Post](https://x.com/poteto/status/2104744961904394699)). `/in-your-own-words` ist die Skill-Version derselben Sache.
+
+<Fig id="h-plan" />
+
+## Du kannst nicht sagen, was du willst? Lern zuerst die Fachwörter
+
+poteto sagt: Du kannst nur verlangen, was du dir vorstellen kannst. Wenn du einem Effekt keinen Namen geben kannst, tut sich die KI schwer, ihn richtig hinzubekommen.
+
+<Copy id="plan-reframe" code="/reframe Nach einem Klick dauert es eine Sekunde, bis etwas reagiert, also denken die Leute, der Klick sei nicht angekommen, und klicken noch einmal." />
+
+**Was du bekommst**: 8 bis 12 Begriffe, die Fachleute benutzen, jeder mit einer Zeile Erklärung und einem echten Beispiel. Danach schreibt die KI deine Beschreibung mit diesen Wörtern um.
+
+poteto hat eine Liste von Wörtern gepostet, die sich zu lernen lohnen ([der Post](https://x.com/poteto/status/2128224903812006072)), und schlägt `/reframe` vor, um sie zu lernen ([der Post](https://x.com/poteto/status/2128227297828421937)). Eines davon ist optimistic UI: Erfolg sofort anzeigen und dann warten, bis der Server bestätigt. Bevor du die umgeschriebene Beschreibung abschickst, kannst du sie durch `/sharpen` laufen lassen.
+
+## Schreib die Anforderungen in drei Sätzen
+
+Was du willst, woran du merkst, dass es fertig ist, und was dir die KI zeigen soll, wenn es fertig ist. Das Wie und die Beispiele stehen in [Schritt 3](/de/guide/3-first-task/).
+
+„Woran du merkst, dass es fertig ist“ muss etwas sein, das du als bestanden oder nicht bestanden markieren kannst. Auch das Tempo braucht eine Zahl, etwa „die Liste öffnet sich in weniger als 200 ms“.
+
+## Bau ein paar Versionen zum Vergleichen, dann leg den Entwurf fest
+
+- **Unsicher, welche besser ist**: Lass die KI zwei oder drei Prototypen bauen und dir Screenshots zum Aussuchen schicken. Eine Lektion, die poteto dieses Jahr gelernt hat: nicht fragen, ob man es machen soll, sondern es machen und mit etwas Sichtbarem zurückkommen ([der Post](https://x.com/poteto/status/2121417335055831368)).
+- **Die Änderung betrifft mehrere Stellen**: Nimm `/architect`. Ergänze „Zeig mir zuerst den Entwurf, und schreib Code erst, wenn ich zustimme.“
+- **Code, den andere nutzen werden**: Schreib zuerst das Tutorial, wie sie ihn nutzen, und arbeite dich von dort zum Entwurf zurück.
+
+Die Prompts für alle drei stehen in [Schritt 5](/de/guide/5-design-build/).
+
+## Zeichne, wie die Daten fließen
+
+| Du willst | Nimm | Du bekommst |
+| --- | --- | --- |
+| Den heutigen Code verstehen | `/teach` | Diagramme, Stück für Stück aufgebaut |
+| Wem die Daten in einem neuen Entwurf gehören | `/architect` | Typen und Modulgrenzen |
+| Einen zentralen Ablauf, der nicht kaputtgehen darf | `/statechart` | Ein geprüftes Zustandsdiagramm |
+
+**Den heutigen Code verstehen:**
+
+<Copy id="plan-teach" code="/teach Zeichne mit Diagrammen, wie die Bestelldaten fließen: vom Klick auf den Button über das Schreiben in die Datenbank bis zum Neuladen der Seite." />
+
+Wenn ein Datenfluss aus mehreren Teilen besteht, zeichnet die KI ihn in Schritten. Das erste Diagramm zeigt nur zwei Teile. Jedes weitere zeichnet das vorige neu und fügt einen Teil hinzu, sodass du siehst, wie sich der ganze Weg zusammensetzt. Die Diagramme sind Mermaid-Code. Wenn dein Tool sie nicht als Bilder anzeigt, füg den Code in [mermaid.live](https://mermaid.live) ein.
+
+**Ein neuer Entwurf:** `/architect` wählt die Struktur, bei der alle Daten jeweils genau einen Eigentümer haben. Sobald der Entwurf steht, lass `/teach` den neuen Entwurf zeichnen, damit du ihn mit anderen durchgehen kannst.
+
+**Ein zentraler Ablauf:** Zahlungen, Retries, Offline-Sync, alles, bei dem ein Fehler teuer ist. Der Prompt von poteto ([der Post](https://x.com/poteto/status/2119521036660314339)):
+
+<Copy id="plan-chart" code="Finde alle impliziten Zustandsmaschinen in meiner App. Nutz dann /create-formal-verification-skill, um diese Zustandsmaschinen zu modellieren, ein Skill pro Subsystem. Und nutz /statechart, um meine wichtigsten Nutzerabläufe sichtbar zu machen." />
+
+Diese Diagramme sind geprüft. Zustände, die gegen eine Regel verstoßen, sind im Diagramm markiert, und die KI listet die kürzesten Schritte auf, die zu jedem davon führen. Was du installierst und wie du sie liest, steht unter [Formale Verifikation](/de/howto/formal-verify/).
+
+## Schreib den Plan zuletzt, mit den Geschwindigkeitszielen darin
+
+pstack hat absichtlich keinen Skill zum Planen. Sobald der Entwurf steht, bitte um den Plan:
+
+<Copy id="plan-plan" code="/poteto-mode Mach aus diesem Entwurf einen Plan. Kleine, prüfbare PRs. Schreib für jeden PR die Performance-Prüfung aus: welche Zahl, wie du sie misst, den Ausgangswert vor der Änderung und den Wert, ab dem die Prüfung fehlschlägt." />
+
+**Was du bekommst**: eine Plandatei mit einem Abschnitt pro <Term k="PR" />. Jeder Abschnitt listet auf, wovon er abhängt, welche Dateien er ändert und was er tut. Er sagt auch, was du sehen wirst und wie geprüft wird. Bestandene Tests allein zählen nicht als geprüft. Die KI stoppt, sobald der Plan geschrieben ist, und fängt erst an, wenn du grünes Licht gibst.
+
+Das Playbook zum Planen verlangt schon eine Performance-Prüfung in jedem PR. Im Prompt ausgeschrieben, fällt sie nicht unter den Tisch.
+
+<mark>Schreib die Geschwindigkeitsziele als Zahlen in den Plan, damit es hinterher etwas zum Vergleichen gibt.</mark> Wie du sie so misst, dass du ihnen vertrauen kannst, steht unter [Zu langsam?](/de/howto/perf/).
+
+## Kommst du nicht weiter?
+
+<Q q="Die KI hat nichts in eigenen Worten wiedergegeben und direkt angefangen, Code zu schreiben.">
+<p>Stopp sie: „Schreib noch keinen Code. Gib mein Ziel in deinen eigenen Worten wieder.“</p>
+</Q>
+<Q q="Der Plan ist sehr detailliert, aber nichts darin wurde ausprobiert.">
+<p>Antworte: „Mach aus den Stellen, bei denen du unsicher bist, Prototypen, und schreib die Ergebnisse in den Plan.“ Ein Plan, bei dem nie etwas ausprobiert wurde, kann falsch liegen – egal wie detailliert er ist.</p>
+</Q>
+<Q q="Die KI sagt, die Änderung sei zu klein für einen Plan.">
+<p>Wenn die Änderung eine oder zwei Dateien betrifft und der Weg klar ist, lässt die KI den Plan weg. Lass sie einfach die Arbeit machen.</p>
+</Q>
+<Q q="Ich brauche ein Anforderungsdokument, das andere lesen können.">
+<p>Nenn <code>/technical-writing</code> und sag, wer es lesen wird. Siehe <a href="/de/howto/write-docs/">READMEs, Doku und PR-Beschreibungen schreiben</a>.</p>
+</Q>

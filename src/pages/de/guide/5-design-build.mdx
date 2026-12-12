@@ -6,7 +6,6 @@ tldr: "Vergleiche bei großen Änderungen ein paar Entwürfe oder bau Prototypen
 description: "Entwurf klären (/architect, /arena, /interrogate, Prototypen), bauen (/tdd), dann aufräumen (/unslop, /no-comments)."
 ---
 import Checkpoint from "../../../components/Checkpoint.astro";
-import Term from "../../../components/Term.astro";
 import Copy from "../../../components/Copy.astro";
 import Q from "../../../components/Q.astro";
 import Fig from "../../../components/Fig.astro";
@@ -90,7 +89,7 @@ Wenn du TypeScript änderst, nenne `/typescript-best-practices`. <u>Der Skill wi
 <p>Sag: „Entscheide noch nicht, bau zwei oder drei Prototypen und vergleiche sie nebeneinander.“ Oder tipp <code>exhaust the design space</code> ein – das bedeutet „alle Optionen ausprobieren“. Das ist der <a href="/de/wiki/principles/">Name eines Prinzips</a>, das pstack kennt, also funktioniert es genau so eingetippt.</p>
 </Q>
 <Q q="Ich möchte, dass die KI erst einen Plan schreibt, bevor sie loslegt.">
-<p>Sobald der Entwurf steht, sag: <code>/poteto-mode Mach aus diesem Entwurf einen Plan. Teil ihn in kleine PRs auf, die sich jeweils einzeln prüfen lassen, jeder mit eigenen Prüfschritten.</code> Die KI schreibt nur den Plan und setzt noch nichts um. Ein <Term k="PR" /> ist eine Sammlung von Änderungen, die du jemandem zum Prüfen gibst.</p>
+<p>Bitte um den Plan, sobald der Entwurf steht. Wie du darum bittest und was drinstehen soll: <a href="/de/howto/plan/">Bevor du baust: aus einer Idee Anforderungen, einen Entwurf und einen Plan machen</a>.</p>
 </Q>
 <Q q="Wie unterscheidet sich /swarm von /arena?">
 <p><code>/arena</code> lässt mehrere KIs dieselbe Aufgabe erledigen und wählt die beste Lösung aus. <code>/swarm</code> zerlegt eine große Aufgabe in Teile für mehrere KIs. Siehe <a href="/de/wiki/arena-swarm/">wie sich /arena von /swarm unterscheidet</a>.</p>

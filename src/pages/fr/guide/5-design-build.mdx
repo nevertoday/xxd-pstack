@@ -6,7 +6,6 @@ tldr: "Pour les grosses modifications, comparez quelques pistes de conception ou
 description: "Fixez la conception (/architect, /arena, /interrogate, prototypes), développez (/tdd), puis nettoyez (/unslop, /no-comments)."
 ---
 import Checkpoint from "../../../components/Checkpoint.astro";
-import Term from "../../../components/Term.astro";
 import Copy from "../../../components/Copy.astro";
 import Q from "../../../components/Q.astro";
 import Fig from "../../../components/Fig.astro";
@@ -90,7 +89,7 @@ Quand vous modifiez du TypeScript, mentionnez `/typescript-best-practices`. <u>I
 <p>Dites « ne décide pas encore, construis deux ou trois prototypes et compare-les côte à côte ». Ou tapez <code>exhaust the design space</code>, qui veut dire « essayer toutes les options ». C'est un <a href="/fr/wiki/principles/">nom de principe</a> que pstack connaît, donc le taper tel quel fonctionne.</p>
 </Q>
 <Q q="Je veux que l'IA écrive un plan avant de commencer.">
-<p>Une fois la conception arrêtée, dites : <code>/poteto-mode Transforme cette conception en plan. Découpe-le en petites PR vérifiables séparément, chacune avec ses étapes de vérification.</code> Il n'écrit que le plan et ne code pas. Une <Term k="PR" /> est un ensemble de modifications remises à quelqu'un pour revue.</p>
+<p>Demandez le plan une fois la conception arrêtée. Comment le demander, et ce qu'il contient : <a href="/fr/howto/plan/">Avant de construire : transformer une idée en exigences, une conception et un plan</a>.</p>
 </Q>
 <Q q="Quelle est la différence entre /swarm et /arena ?">
 <p><code>/arena</code> fait faire le même travail à plusieurs IA et choisit le meilleur résultat. <code>/swarm</code> découpe un gros travail en morceaux pour plusieurs IA. Consultez <a href="/fr/wiki/arena-swarm/">en quoi /arena diffère de /swarm</a>.</p>

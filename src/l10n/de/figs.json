@@ -185,6 +185,32 @@
     "low": "Letzter Ausweg",
     "cap": "/correct fängt oben an. Wenn eine höhere Stufe greift, nutzt der Skill keine tiefere."
   },
+  "h-plan": {
+    "steps": [
+      {
+        "t": "Idee erzählen",
+        "d": "Hintergrund, Sorgen, was sich nicht ändern darf"
+      },
+      {
+        "t": "Die KI fasst zusammen",
+        "d": "Sofort korrigieren"
+      },
+      {
+        "t": "Entwurf festlegen",
+        "d": "Prototypen bauen, vergleichen"
+      },
+      {
+        "t": "Datenfluss zeichnen",
+        "d": "/teach zeichnen lassen"
+      },
+      {
+        "t": "Plan schreiben",
+        "d": "Eine Prüfung pro Teil, dann wartet die KI"
+      }
+    ],
+    "gate": "Du gibst grünes Licht",
+    "cap": "Die ersten vier Schritte klären, was gebaut wird. Der Plan kommt an fünfter Stelle."
+  },
   "h-bug": {
     "steps": [
       {

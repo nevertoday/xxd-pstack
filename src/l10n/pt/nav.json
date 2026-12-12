@@ -71,6 +71,7 @@
     "others": "De outros usuários"
   },
   "howto": {
+    "plan": "Antes de construir: transforme uma ideia em requisitos, um design e um plano",
     "fix-bug": "Corrigir um bug: reproduzir, corrigir, provar",
     "add-feature": "Adicionar uma funcionalidade sem quebrar as antigas",
     "refactor": "Refatorar: código novo, mesmo comportamento",

@@ -185,6 +185,32 @@
     "low": "Último recurso",
     "cap": "/correct empieza por arriba. Si funciona un peldaño superior, no usa uno inferior."
   },
+  "h-plan": {
+    "steps": [
+      {
+        "t": "Decir la idea",
+        "d": "Contexto, preocupaciones, lo que no puede cambiar"
+      },
+      {
+        "t": "La IA reformula",
+        "d": "Corrígela enseguida"
+      },
+      {
+        "t": "Definir el diseño",
+        "d": "Hacer prototipos y comparar"
+      },
+      {
+        "t": "Dibujar el flujo de datos",
+        "d": "Haz que /teach lo dibuje"
+      },
+      {
+        "t": "Escribir el plan",
+        "d": "Una comprobación por parte, y luego espera"
+      }
+    ],
+    "gate": "Tú das luz verde",
+    "cap": "Los cuatro primeros pasos deciden qué construir. El plan va en quinto lugar."
+  },
   "h-bug": {
     "steps": [
       {

@@ -1,0 +1,98 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: plan
+time: 6 minutes de lecture ; une à trois conversations pour le faire
+for: Vous avez une idée et vous ne savez pas comment écrire les exigences, la concevoir, ni dessiner comment les données circulent
+step: 5
+tldr: Passez d'une idée à un plan que vous pouvez suivre. L'IA reformule votre objectif, vous fixez la conception et la dessinez, et le plan vient en dernier.
+description: "Planifiez avant de construire : faites reformuler votre objectif par l'IA, apprenez les mots des experts avec /reframe, fixez la conception avec des prototypes et /architect, dessinez le flux de données avec /teach ou /statechart, puis obtenez un plan où chaque partie a un contrôle, vitesse comprise."
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Fig from "../../../components/Fig.astro";
+
+## Copiez ceci d'abord
+
+Commencez par dire toute l'idée d'un seul coup : le contexte, vos inquiétudes, ce qui ne doit pas changer. Dites ce qui vous passe par la tête. Ce n'est pas grave si c'est brouillon. poteto parle pendant dix minutes, en dictée vocale ([le post](https://x.com/poteto/status/2104745542828122358)).
+
+Puis envoyez ceci :
+
+<Copy id="plan-restate" code="Reformule avec tes propres mots ce que tu crois être mes objectifs et le problème que j'essaie de résoudre. N'écris pas encore de code." />
+
+**Ce que vous obtenez** : votre objectif et votre problème, dans les mots de l'IA. Si ce n'est pas ça, corrigez maintenant. C'est le moment où ça coûte le moins. La première phrase est l'un des prompts les plus utilisés par poteto ([le post](https://x.com/poteto/status/2104744961904394699)). `/in-your-own-words` fait la même chose, sous forme de skill.
+
+<Fig id="h-plan" />
+
+## Vous n'arrivez pas à dire ce que vous voulez ? Apprenez d'abord les mots des experts
+
+poteto dit qu'on ne peut demander que ce qu'on arrive à imaginer. Si vous ne pouvez pas nommer un effet, l'IA a du mal à le réussir.
+
+<Copy id="plan-reframe" code="/reframe Après un clic, ça met une seconde à réagir, donc les gens croient que le clic n'a pas été pris en compte et cliquent encore." />
+
+**Ce que vous obtenez** : 8 à 12 termes qu'utilisent les experts, chacun avec une ligne d'explication et un exemple réel. Ensuite, l'IA réécrit votre description avec ces mots.
+
+poteto a publié une liste de mots qui valent le coup d'être appris ([le post](https://x.com/poteto/status/2128224903812006072)), et propose `/reframe` pour les apprendre ([le post](https://x.com/poteto/status/2128227297828421937)). L'un d'eux est optimistic UI : montrer le succès tout de suite, puis attendre que le serveur confirme. Avant d'envoyer la description réécrite, vous pouvez la faire passer par `/sharpen`.
+
+## Écrivez les exigences en trois phrases
+
+Ce que vous voulez, comment savoir que c'est terminé, et quoi vous montrer une fois que c'est fait. Le comment et les exemples sont dans [l'étape 3](/fr/guide/3-first-task/).
+
+« Comment savoir que c'est terminé » doit être quelque chose que vous pouvez noter réussi ou raté. La vitesse a besoin d'un chiffre aussi, par exemple « la liste s'ouvre en moins de 200 ms ».
+
+## Construisez quelques versions pour comparer, puis fixez la conception
+
+- **Vous ne savez pas quelle option est la meilleure** : demandez à l'IA de construire deux ou trois prototypes et de vous envoyer des captures d'écran pour choisir. Une leçon que poteto a tirée cette année : ne demandez pas s'il faut le faire, faites-le, puis revenez avec quelque chose qu'on peut voir ([le post](https://x.com/poteto/status/2121417335055831368)).
+- **La modification touche plusieurs endroits** : utilisez `/architect`. Ajoutez « montre-moi d'abord la conception, et n'écris du code qu'après mon accord ».
+- **Du code que d'autres personnes utiliseront** : écrivez d'abord le tutoriel sur la façon dont elles s'en serviront, puis remontez jusqu'à la conception.
+
+Les prompts de ces trois cas sont dans [l'étape 5](/fr/guide/5-design-build/).
+
+## Dessinez comment circulent les données
+
+| Vous voulez | Utilisez | Vous obtenez |
+| --- | --- | --- |
+| Comprendre le code d'aujourd'hui | `/teach` | Des schémas construits un par un |
+| Qui possède les données dans une nouvelle conception | `/architect` | Les types et les frontières entre modules |
+| Un flux essentiel qui ne doit pas casser | `/statechart` | Un diagramme d'états vérifié |
+
+**Comprendre le code d'aujourd'hui** :
+
+<Copy id="plan-teach" code="/teach Utilise des schémas pour montrer comment circulent les données d'une commande : du clic sur le bouton, à l'écriture dans la base de données, jusqu'au rafraîchissement de la page." />
+
+Quand un flux de données a plusieurs parties, l'IA le dessine par étapes. Le premier schéma ne montre que deux parties. Chacun des suivants redessine le précédent et en ajoute une, pour que vous voyiez le chemin entier se construire. Les schémas sont du code Mermaid. Si votre outil ne les affiche pas en images, collez le code dans [mermaid.live](https://mermaid.live).
+
+**Une nouvelle conception** : `/architect` choisit la forme où chaque donnée a un seul propriétaire. Une fois la conception fixée, faites dessiner la nouvelle conception par `/teach`, pour la revoir avec d'autres personnes.
+
+**Un flux essentiel** : paiements, réessais, synchronisation hors ligne, partout où une erreur coûte cher. Le prompt de poteto ([le post](https://x.com/poteto/status/2119521036660314339)) :
+
+<Copy id="plan-chart" code="Trouve toutes les machines à états implicites de mon application. Ensuite, utilise /create-formal-verification-skill pour modéliser ces machines à états, un skill par sous-système. Et utilise /statechart pour visualiser mes parcours utilisateur les plus importants." />
+
+Ces schémas sont vérifiés. Les états qui enfreignent une règle sont marqués sur le schéma, et l'IA liste les étapes les plus courtes qui mènent à chacun. Ce qu'il faut installer et comment les lire est dans la [vérification formelle](/fr/howto/formal-verify/).
+
+## Écrivez le plan en dernier, et inscrivez-y les objectifs de vitesse
+
+pstack n'a pas de skill de planification, et c'est voulu. Une fois la conception fixée, demandez le plan :
+
+<Copy id="plan-plan" code="/poteto-mode Transforme cette conception en plan. De petites PR vérifiables. Pour chaque PR, détaille le contrôle de performance : quel chiffre, comment le mesurer, la référence avant le changement, et la valeur qui fait rater le contrôle." />
+
+**Ce que vous obtenez** : un fichier de plan, avec une section par <Term k="PR" />. Chaque section liste de quoi elle dépend, les fichiers qu'elle modifie et ce qu'elle fait. Elle indique aussi ce que vous verrez et comment c'est vérifié. Des tests qui passent ne suffisent pas, à eux seuls, pour dire que c'est vérifié. L'IA s'arrête une fois le plan écrit, et ne commence qu'à votre feu vert.
+
+Le playbook de planification (la marche à suivre standard pour un type de tâche) demande déjà un contrôle de performance dans chaque PR. L'écrire dans le prompt évite de l'oublier.
+
+<mark>Mettez les objectifs de vitesse dans le plan sous forme de chiffres, pour avoir de quoi comparer une fois que c'est terminé.</mark> Pour les mesurer de façon à pouvoir vous y fier, consultez [Trop lent ?](/fr/howto/perf/).
+
+## Un blocage ?
+
+<Q q="L'IA n'a rien reformulé et s'est mise directement à écrire du code.">
+<p>Arrêtez-la : « N'écris pas encore de code. Reformule mon objectif avec tes propres mots. »</p>
+</Q>
+<Q q="Le plan est très détaillé, mais rien dedans n'a été essayé.">
+<p>Répondez : « Transforme en prototypes les parties incertaines, et mets les résultats dans le plan. » Un plan que personne n'a essayé peut être faux, aussi détaillé soit-il.</p>
+</Q>
+<Q q="L'IA dit que la modification est trop petite pour un plan.">
+<p>Quand la modification tient dans un ou deux fichiers et que l'approche est évidente, l'IA saute le plan. Demandez-lui simplement de faire le travail.</p>
+</Q>
+<Q q="J'ai besoin d'un document d'exigences que d'autres personnes pourront lire.">
+<p>Nommez <code>/technical-writing</code> et dites qui va le lire. Consultez <a href="/fr/howto/write-docs/">Rédiger des README, de la documentation et des descriptions de PR</a>.</p>
+</Q>

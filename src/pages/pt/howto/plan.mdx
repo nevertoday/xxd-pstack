@@ -1,0 +1,98 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: plan
+time: 6 minutos para ler; uma a três conversas para fazer
+for: Você tem uma ideia e não sabe como escrever os requisitos, definir o design ou desenhar como os dados fluem
+step: 5
+tldr: Vá de uma ideia a um plano que dá para seguir. A IA reformula o seu objetivo, você define o design e desenha, e o plano vem por último.
+description: "Planeje antes de construir: peça à IA para reformular o seu objetivo, aprenda as palavras de quem entende com /reframe, defina o design com protótipos e /architect, desenhe o fluxo de dados com /teach ou /statechart e receba um plano em que cada parte tem uma verificação, velocidade incluída."
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Fig from "../../../components/Fig.astro";
+
+## Copie isto primeiro
+
+Comece dizendo a ideia inteira de uma vez: o contexto, as suas preocupações, o que não pode mudar. Fale o que vier à cabeça. Pode ficar bagunçado. poteto fala por dez minutos, por voz ([o post](https://x.com/poteto/status/2104745542828122358)).
+
+Depois envie isto:
+
+<Copy id="plan-restate" code="reformule com as suas próprias palavras o que você acha que são os meus objetivos e qual problema eu estou tentando resolver. ainda não escreva código." />
+
+**O que você recebe**: o seu objetivo e o seu problema, nas palavras da IA. Se estiver errado, corrija agora. É a hora mais barata de fazer isso. A primeira frase é um dos prompts que poteto mais usa ([o post](https://x.com/poteto/status/2104744961904394699)). `/in-your-own-words` é a versão em skill da mesma coisa.
+
+<Fig id="h-plan" />
+
+## Não consegue dizer o que quer? Aprenda primeiro as palavras de quem entende
+
+poteto diz que você só consegue pedir o que consegue imaginar. Se você não souber dar nome a um efeito, a IA tem dificuldade de acertar.
+
+<Copy id="plan-reframe" code="/reframe depois de um clique, a reação demora um segundo, então as pessoas acham que o clique não foi registrado e clicam de novo." />
+
+**O que você recebe**: de 8 a 12 termos que especialistas usam, cada um com uma linha de explicação e um exemplo real. Depois a IA reescreve a sua descrição com essas palavras.
+
+poteto publicou uma lista de palavras que vale a pena aprender ([o post](https://x.com/poteto/status/2128224903812006072)) e sugere o `/reframe` para aprendê-las ([o post](https://x.com/poteto/status/2128227297828421937)). Uma delas é optimistic UI: mostrar sucesso na hora e só depois esperar a confirmação do servidor. Antes de enviar a descrição reescrita, você pode passá-la pelo `/sharpen`.
+
+## Escreva os requisitos em três frases
+
+O que você quer, como saber que terminou e o que mostrar para você quando terminar. O como e os exemplos estão no [Passo 3](/pt/guide/3-first-task/).
+
+“Como saber que terminou” precisa ser algo que você marca como passou ou falhou. Velocidade também precisa de um número, como “a lista abre em menos de 200 ms”.
+
+## Faça algumas versões para comparar e depois defina o design
+
+- **Sem certeza de qual é melhor**: peça à IA dois ou três protótipos e capturas de tela para você escolher. Uma lição que poteto aprendeu este ano: não pergunte se deve fazer, faça e volte com algo que dá para ver ([o post](https://x.com/poteto/status/2121417335055831368)).
+- **A mudança mexe em vários lugares**: use `/architect`. Acrescente “mostre o design primeiro e só escreva código depois que eu concordar”.
+- **Código que outras pessoas vão usar**: escreva primeiro o tutorial de como elas vão usar e, a partir dele, chegue no design.
+
+Os prompts dos três estão no [Passo 5](/pt/guide/5-design-build/).
+
+## Desenhe como os dados fluem
+
+| Você quer | Usar | Você recebe |
+| --- | --- | --- |
+| Entender o código de hoje | `/teach` | Diagramas montados um por um |
+| Quem é dono dos dados num design novo | `/architect` | Tipos e fronteiras entre módulos |
+| Um fluxo crítico que não pode quebrar | `/statechart` | Um diagrama de estados verificado |
+
+**Entender o código de hoje:**
+
+<Copy id="plan-teach" code="/teach use diagramas para mostrar como os dados do pedido fluem: do clique no botão, à gravação no banco, até a página atualizar." />
+
+Quando o fluxo de dados tem várias partes, a IA desenha em etapas. O primeiro diagrama mostra só duas. Cada seguinte redesenha o anterior e acrescenta mais uma, e você vê o caminho inteiro se formar. Os diagramas são código Mermaid. Se a sua ferramenta não mostrar como imagem, cole o código no [mermaid.live](https://mermaid.live).
+
+**Um design novo:** o `/architect` escolhe a forma em que cada dado tem um único dono. Com o design definido, peça ao `/teach` para desenhar o design novo, para você revisar com outras pessoas.
+
+**Um fluxo crítico:** pagamentos, retentativas, sincronização offline, qualquer coisa em que um erro sai caro. O prompt de poteto ([o post](https://x.com/poteto/status/2119521036660314339)):
+
+<Copy id="plan-chart" code="encontre todas as máquinas de estados implícitas no meu app. depois use /create-formal-verification-skill para modelar essas máquinas de estados, uma skill por subsistema. e use /statechart para visualizar os fluxos de usuário mais importantes" />
+
+Esses diagramas são verificados. Estados que quebram uma regra ficam marcados no diagrama, e a IA lista os passos mais curtos até cada um. O que instalar e como ler está em [Verificação formal](/pt/howto/formal-verify/).
+
+## Escreva o plano por último, com as metas de velocidade
+
+O pstack não tem skill de planejamento, de propósito. Com o design definido, peça o plano:
+
+<Copy id="plan-plan" code="/poteto-mode transforme este design em um plano. PRs pequenos e verificáveis. para cada PR, detalhe a verificação de performance: qual número, como medir, a baseline antes da mudança e o valor que conta como falha." />
+
+**O que você recebe**: um arquivo de plano, com uma seção por <Term k="PR" />. Cada seção lista do que depende, quais arquivos muda e o que faz. Também diz o que você vai ver e como se verifica. Só os testes passarem não conta como verificado. A IA para quando o plano está escrito e só começa quando você diz para começar.
+
+O playbook de planejamento já pede uma verificação de performance em cada PR. Escrever isso no prompt garante que não passe batido.
+
+<mark>Coloque as metas de velocidade no plano como números, para ter com o que comparar quando terminar.</mark> Para medir de um jeito em que você confie, veja [Lento demais?](/pt/howto/perf/).
+
+## Travou?
+
+<Q q="A IA não reformulou nada e foi direto escrever código.">
+<p>Interrompa: “Ainda não escreva código. Reformule o meu objetivo com as suas próprias palavras.”</p>
+</Q>
+<Q q="O plano está muito detalhado, mas nada nele foi testado.">
+<p>Responda: “Transforme em protótipos as partes em que você está em dúvida e coloque os resultados no plano.” Um plano que ninguém testou pode estar errado, por mais detalhado que seja.</p>
+</Q>
+<Q q="A IA diz que a mudança é pequena demais para um plano.">
+<p>Quando a mudança é de um ou dois arquivos e o caminho é óbvio, a IA pula o plano. É só pedir para ela fazer o trabalho.</p>
+</Q>
+<Q q="Preciso de um documento de requisitos para outras pessoas lerem.">
+<p>Cite <code>/technical-writing</code> e diga quem vai ler. Veja <a href="/pt/howto/write-docs/">Escrever READMEs, documentação e descrições de PR</a>.</p>
+</Q>

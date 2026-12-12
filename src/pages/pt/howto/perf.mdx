@@ -80,6 +80,16 @@ Para um número que você quer continuar melhorando, como tamanho do bundle ou t
 - **Uma mudança e uma medição por rodada.** Se ficou mais rápido, ela mantém a mudança e faz um commit separado. Se não ficou, reverte.
 - **Uma linha por rodada.** Tudo vai para `decision.tsv`, para você ver cada tentativa.
 
+## Mire absurdamente alto e mantenha a verificação rigorosa
+
+<Copy id="perf-big" title="Mire alto" code="/poteto-mode deixe o endpoint da lista de membros 100 vezes mais rápido. as linhas retornadas e o conteúdo delas precisam ser exatamente iguais aos de hoje. se não chegar lá, me mostre os números medidos e o que está segurando." />
+
+- **“100 vezes mais rápido”**: se você pedir só um pouco mais rápido, um conserto pequeno basta. Em 100 vezes, consertos pequenos não chegam lá, então a IA tem que mudar o algoritmo ou as estruturas de dados.
+- **“exatamente iguais aos de hoje”**: a meta pode ser absurda, a verificação não pode afrouxar. Com o que não pode mudar escrito, a IA não consegue ficar mais rápida devolvendo menos dados.
+- **“me mostre os números medidos”**: não chegar a 100 vezes é normal. Você quer os resultados medidos e o que está no caminho.
+
+Para poteto, os prompts devem parecer um pouco fora da realidade ([o post](https://x.com/poteto/status/2126754224843473374)). O mesmo post traz outro: apague metade do código sem quebrar nada.
+
 ## Travou?
 
 <Q q="A IA diz “isso vai deixar mais rápido” sem medir.">

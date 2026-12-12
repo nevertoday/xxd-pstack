@@ -6,7 +6,6 @@ tldr: "큰 변경은 설계를 몇 가지 비교하거나 프로토타입을 만
 description: "설계를 정하고(/architect, /arena, /interrogate, 프로토타입), 구현한 뒤(/tdd), 정리해요(/unslop, /no-comments)."
 ---
 import Checkpoint from "../../../components/Checkpoint.astro";
-import Term from "../../../components/Term.astro";
 import Copy from "../../../components/Copy.astro";
 import Q from "../../../components/Q.astro";
 import Fig from "../../../components/Fig.astro";
@@ -90,7 +89,7 @@ TypeScript를 고칠 때는 `/typescript-best-practices`를 직접 적어 주세
 <p>“아직 결정하지 말고, 프로토타입을 두세 개 만들어 나란히 비교해 주세요”라고 말해 보세요. 아니면 <code>exhaust the design space</code>라고 입력해 보세요. “가능한 선택지를 전부 시도해 보라”는 뜻이에요. pstack이 알아듣는 <a href="/ko/wiki/principles/">원칙 이름</a>이라 그대로 입력하면 돼요.</p>
 </Q>
 <Q q="시작하기 전에 계획부터 써 줬으면 좋겠어요.">
-<p>설계가 정해지면 이렇게 말해 주세요: <code>/poteto-mode 이 설계를 계획으로 정리해 주세요. 각각 독립적으로 검증할 수 있는 작은 PR로 나누고, PR마다 검증 단계를 적어 주세요.</code> 계획만 쓰고 구현은 하지 않아요. <Term k="PR" />은 다른 사람에게 리뷰를 요청하려고 넘기는 변경 묶음이에요.</p>
+<p>설계가 정해지면 계획을 요청하세요. 어떻게 부탁하는지, 계획에 무엇을 넣는지는 <a href="/ko/howto/plan/">만들기 전에: 아이디어를 요구 사항, 설계, 계획으로 바꾸기</a>를 보세요.</p>
 </Q>
 <Q q="/swarm은 /arena와 어떻게 다른가요?">
 <p><code>/arena</code>는 AI 여러 개에게 같은 일을 시켜서 가장 좋은 결과를 골라요. <code>/swarm</code>은 큰 일을 여러 조각으로 나누어 AI 여러 개에게 맡겨요. <a href="/ko/wiki/arena-swarm/">/arena와 /swarm의 차이</a>에서 자세히 보세요.</p>

@@ -82,6 +82,9 @@ Antworte: „Schreib mir ein Repro für den Punkt, den das zweite Prüfmodell un
 <Q q="Babysitting hat alles grün bekommen. Warum mergt es nicht?">
 Das ist Absicht. Sag „land the stack“ oder „jetzt mergen“. Zuerst lässt es jeden PR von Helfer-KIs prüfen, die den Code nicht geschrieben haben, und mergt dann von unten nach oben.
 </Q>
+<Q q="Soll ich immer mehrere KIs sich gegenseitig prüfen lassen?">
+Nein. poteto hält Reviews, bei denen Modelle die Änderung kaputtzumachen versuchen, meist für verschwendete <Term k="token" />. Die steckt man besser in Reproduktionen, Tests und <Term k="形式化验证" />. poteto plant außerdem, dass pstack <code>/interrogate</code> seltener nutzt (<a href="https://x.com/poteto/status/2117437607940681849">der Post</a>). In 0.15.51 ist <code>/interrogate</code> noch da und behält nur Probleme, die sich reproduzieren lassen. Wenn dein Projekt noch keinen <a href="/de/howto/verify-app/">Prüf-Skill</a> hat, richte zuerst einen ein.
+</Q>
 <Q q="/no-comments hat einen Kommentar gelöscht, den ich behalten wollte.">
 Die KI behält nur Kommentare zu „Dingen, die wir nicht ändern können“. Wenn du das anders siehst, sag ihr, um welche externe Einschränkung es in dem Kommentar geht, und lass sie noch einmal entscheiden.
 </Q>

@@ -80,6 +80,16 @@ Pour un chiffre que vous voulez continuer d'améliorer, comme la taille du bundl
 - **Une modification et une mesure par tour.** Si c'est plus rapide, la modification est gardée dans un commit séparé. Si ce n'est pas plus rapide, elle est annulée.
 - **Une ligne par tour.** Elle est enregistrée dans `decision.tsv`, pour que vous puissiez voir chaque tentative.
 
+## Visez absurdement haut, et gardez le contrôle strict
+
+<Copy id="perf-big" title="Viser haut" code="/poteto-mode rends l'endpoint de la liste des membres 100 fois plus rapide. les lignes renvoyées et leur contenu doivent correspondre exactement à ceux d'aujourd'hui. si tu n'y arrives pas, montre-moi les chiffres mesurés et ce qui les freine." />
+
+- **« 100 fois plus rapide »** : si vous demandez juste un peu plus vite, un petit correctif suffit. À 100 fois, les petits correctifs ne peuvent pas y arriver, donc l'IA doit changer l'algorithme ou les structures de données.
+- **« doivent correspondre exactement à ceux d'aujourd'hui »** : la cible peut être absurde, le contrôle ne peut pas être laxiste. Une fois écrit ce qui ne doit pas changer, l'IA ne peut pas aller plus vite en renvoyant moins.
+- **« montre-moi les chiffres mesurés »** : ne pas atteindre 100 fois est normal. Vous voulez des résultats mesurés, et ce qui bloque.
+
+poteto estime que les prompts doivent sembler un peu démesurés ([le post](https://x.com/poteto/status/2126754224843473374)). Le même post en contient un autre : supprimer la moitié du code sans rien casser.
+
 ## Un blocage ?
 
 <Q q="L'IA dit « cela va le rendre plus rapide » sans mesurer.">

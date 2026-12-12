@@ -82,6 +82,9 @@ Responde: «Escríbeme un caso de reproducción para el punto que planteó el se
 <Q q="Babysit lo dejó todo en verde. ¿Por qué no lo fusiona?">
 Es a propósito. Di «land the stack» o «adelante, fusiónalo». Primero, Babysit hace que unas IA ayudantes que no escribieron el código revisen cada PR y luego fusiona de abajo hacia arriba.
 </Q>
+<Q q="¿Siempre tengo que hacer que varias IA se revisen entre sí?">
+No. poteto considera que las revisiones adversariales son, sobre todo, un desperdicio de <Term k="token" />. Esos tokens rinden más en casos de reproducción, tests y <Term k="形式化验证" />. poteto también planea hacer que pstack use menos <code>/interrogate</code> (<a href="https://x.com/poteto/status/2117437607940681849">la publicación</a>). En la 0.15.51, <code>/interrogate</code> sigue ahí, y solo conserva los problemas que puede volver a ejecutar. Si tu proyecto todavía no tiene una <a href="/es/howto/verify-app/">skill de verificación</a>, configúrala primero.
+</Q>
 <Q q="/no-comments borró un comentario que quería conservar.">
 Solo mantiene comentarios sobre «cosas que no podemos cambiar». Si no estás de acuerdo, dile a qué limitación externa se refiere el comentario y haz que decida de nuevo.
 </Q>

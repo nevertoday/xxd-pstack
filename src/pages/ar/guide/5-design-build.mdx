@@ -6,7 +6,6 @@ tldr: "في التغييرات الكبيرة، قارن بين عدة تصمي�
 description: "احسم التصميم (/architect، /arena، /interrogate، النماذج الأولية)، ثم ابنِ (/tdd)، ثم نظّف العمل (/unslop، /no-comments)."
 ---
 import Checkpoint from "../../../components/Checkpoint.astro";
-import Term from "../../../components/Term.astro";
 import Copy from "../../../components/Copy.astro";
 import Q from "../../../components/Q.astro";
 import Fig from "../../../components/Fig.astro";
@@ -90,7 +89,7 @@ import Fig from "../../../components/Fig.astro";
 <p>قل له: «لا تحسم القرار بعد، ابنِ نموذجين أو ثلاثة نماذج أولية وقارن بينها جنبًا إلى جنب». أو اكتب <code>exhaust the design space</code>، ومعناها «جرّب كل الخيارات». هذا <a href="/ar/wiki/principles/">اسم مبدأ</a> يعرفه pstack، لذا تكفي كتابته كما هو.</p>
 </Q>
 <Q q="أريده أن يكتب خطة قبل أن يبدأ.">
-<p>بعد الاستقرار على التصميم، قل له: <code>/poteto-mode حوّل هذا التصميم إلى خطة. قسّمها إلى طلبات PR صغيرة يمكن التحقّق من كل منها على حدة، مع خطوات التحقّق لكل طلب.</code> حينها يكتب الخطة فقط ولا يبدأ البناء. <Term k="PR" /> هو مجموعة تغييرات تُسلَّم لشخص آخر لمراجعتها.</p>
+<p>اطلب الخطة بعد الاستقرار على التصميم. كيف تطلبها وما الذي تتضمنه: <a href="/ar/howto/plan/">قبل أن تبني: حوّل الفكرة إلى متطلبات وتصميم وخطة</a>.</p>
 </Q>
 <Q q="ما الفرق بين /swarm و/arena؟">
 <p>يجعل <code>/arena</code> عدة مساعدين من الذكاء الاصطناعي يؤدّون المهمة نفسها، ثم يختار الأفضل. أما <code>/swarm</code> فيقسّم مهمة كبيرة إلى أجزاء على عدة مساعدين من الذكاء الاصطناعي. راجع <a href="/ar/wiki/arena-swarm/">الفرق بين /arena و/swarm</a>.</p>
