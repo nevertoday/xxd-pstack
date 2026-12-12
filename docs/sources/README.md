@@ -83,3 +83,27 @@
 | X 上的回复（10 秒教程那条 https://x.com/poteto/status/2110757066709356851 下面） | 一手，零散 | 一周额度 8 小时用光；预算管想多久不管总花费；自动套上 poteto-mode 待办太多 |
 
 没用上、可以再看的：知乎三篇（抓取时 403）、linux.do（403）、zenn 上 karamage 的文章、YC Lightcone 播客、作者 38 分钟的「2500 个 PR」视频。
+
+## meow 整理的「跟着土豆姐学 AI 编程，11 个值得收藏的 Agent 实战技巧」（2026-12-11 收集）
+
+https://x.com/meow2149/status/2131425675798270280 ，本地副本 `raw/meow-11-tips.md`。
+
+**可信度：中文二手转述，原帖都找到了。** 11 条都来自作者在 X 上的帖子，转述和原文一致（2026-12-12 用 `api.fxtwitter.com` 逐条核对）。本站引用一律链作者原帖；文章本身作为中文读物列在 `howto/field-notes`。原帖是在 [poteto.fyi 的帖子合集](https://poteto.fyi/en/prompts/)里找到的，这个站是第三方整理，只用来找链接，不作出处。
+
+| # | 一条 | 作者原帖 | 本站哪页 |
+| --- | --- | --- | --- |
+| 1 | 让它复述需求；先用语音说十分钟 | [2104744961904394699](https://x.com/poteto/status/2104744961904394699)、[2104745542828122358](https://x.com/poteto/status/2104745542828122358) | `howto/plan`、`guide/3-first-task` |
+| 2 | 学新词，你只能要你想得到的东西；用 `/reframe` | [2128224903812006072](https://x.com/poteto/status/2128224903812006072)、[2128227297828421937](https://x.com/poteto/status/2128227297828421937) | `howto/plan`、`howto/recipes` |
+| 3 | 提示词要有点妄想：快 100 倍、删掉一半代码 | [2126754224843473374](https://x.com/poteto/status/2126754224843473374) | `howto/perf` |
+| 4 | 别接受第一版 | 无单独原帖，见官方 `docs/guide/04-design.md` | `guide/5-design-build`、`howto/perf` |
+| 5 | 快速修补有害，补丁会被下一个 AI 照抄 | [2121646643124809848](https://x.com/poteto/status/2121646643124809848) | `howto/fix-bug` |
+| 6 | 提示词里加 empirical(ly) | [2127183911050690606](https://x.com/poteto/status/2127183911050690606) | `howto/steer` |
+| 7 | 对抗式审查多半浪费 token，不如实证加形式化验证 | [2117437607940681849](https://x.com/poteto/status/2117437607940681849) | `howto/review-branch` |
+| 8 | 审计并删减写给 AI 的文字（四步提示词） | [2128595523787431957](https://x.com/poteto/status/2128595523787431957) | `guide/8-make-it-yours`（`/no-prose`） |
+| 9 | 信任 AI 的倒金字塔 | [2111133080526495985](https://x.com/poteto/status/2111133080526495985) | `guide/8-make-it-yours`（四级梯子图） |
+| 10 | 并行很多个时，只看要你拍板的事 | [2109024196760305861](https://x.com/poteto/status/2109024196760305861) | `guide/7-overnight`（`/ketchup`） |
+| 11 | 别问该不该做，做出来给我看 | [2121417335055831368](https://x.com/poteto/status/2121417335055831368) | `guide/5-design-build`、`howto/plan` |
+
+另外用到的一条：用 `/create-formal-verification-skill` 给状态机建模、`/statechart` 画出最重要的用户流程（[2119521036660314339](https://x.com/poteto/status/2119521036660314339)），在 `howto/plan` 的「画图」一节。
+
+**和仓库不一致的地方。** 第 7 条作者说「会少用 `/interrogate`，可能删掉」。0.15.51 仍在用它，本站照仓库写，只在 `howto/review-branch` 的折叠项里讲作者的看法。下次同步 pstack 先看它还在不在。
