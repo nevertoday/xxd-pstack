@@ -185,6 +185,32 @@
     "low": "Last resort",
     "cap": "/correct starts from the top. If a higher rung works, it doesn't use a lower one."
   },
+  "h-plan": {
+    "steps": [
+      {
+        "t": "Say the idea",
+        "d": "Background, worries, what can't change"
+      },
+      {
+        "t": "It restates",
+        "d": "Correct it right away"
+      },
+      {
+        "t": "Settle the design",
+        "d": "Build prototypes, compare"
+      },
+      {
+        "t": "Draw the data flow",
+        "d": "Have /teach draw it"
+      },
+      {
+        "t": "Write the plan",
+        "d": "A check per part, then it waits"
+      }
+    ],
+    "gate": "You say go",
+    "cap": "The first four steps settle what to build. The plan comes fifth."
+  },
   "h-bug": {
     "steps": [
       {

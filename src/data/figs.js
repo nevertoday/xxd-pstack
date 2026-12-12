@@ -201,6 +201,34 @@ export const FIGS = {
     },
   },
 
+  // How-to 动手之前：从想法到计划，计划最后写，写完等你说开始
+  "h-plan": {
+    type: "flow",
+    base: { icons: ["Mic", "MessageCircle", "FlaskConical", "Workflow", "ListChecks"], gateAt: 4 },
+    zh: {
+      steps: [
+        { t: "说出想法", d: "背景、顾虑、不能碰的" },
+        { t: "让它复述", d: "说偏了马上纠正" },
+        { t: "定设计", d: "做原型，比一比" },
+        { t: "画出数据怎么走", d: "让 /teach 画" },
+        { t: "写计划", d: "每块带检查，写完等你" },
+      ],
+      gate: "你说开始",
+      cap: "前四步都在定要做什么，第五步才写计划。",
+    },
+    en: {
+      steps: [
+        { t: "Say the idea", d: "Background, worries, what can't change" },
+        { t: "It restates", d: "Correct it right away" },
+        { t: "Settle the design", d: "Build prototypes, compare" },
+        { t: "Draw the data flow", d: "Have /teach draw it" },
+        { t: "Write the plan", d: "A check per part, then it waits" },
+      ],
+      gate: "You say go",
+      cap: "The first four steps settle what to build. The plan comes fifth.",
+    },
+  },
+
   // How-to 修 bug：同一个复现步骤用两次
   "h-bug": {
     type: "flow",

@@ -17,7 +17,7 @@
 ![مسار المبتدئين](https://img.shields.io/badge/%D9%85%D8%B3%D8%A7%D8%B1_%D8%A7%D9%84%D9%85%D8%A8%D8%AA%D8%AF%D8%A6%D9%8A%D9%86-3_%D8%AF%D8%B1%D9%88%D8%B3-8A9A8C?style=flat-square)
 ![الدليل](https://img.shields.io/badge/%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84-9_%D8%AE%D8%B7%D9%88%D8%A7%D8%AA-8A9A8C?style=flat-square)
 ![المهارات](https://img.shields.io/badge/%D8%A7%D9%84%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA-36-D7B9C8?style=flat-square)
-![How-to](https://img.shields.io/badge/How--to-21_%D8%AF%D9%84%D9%8A%D9%84%D9%8B%D8%A7-C9A97A?style=flat-square)
+![How-to](https://img.shields.io/badge/How--to-22_%D8%AF%D9%84%D9%8A%D9%84%D9%8B%D8%A7-C9A97A?style=flat-square)
 ![Wiki](https://img.shields.io/badge/Wiki-20_%D9%85%D8%AF%D8%AE%D9%84%D9%8B%D8%A7-9AA8C4?style=flat-square)
 ![اللغات](https://img.shields.io/badge/%D8%A7%D9%84%D9%84%D8%BA%D8%A7%D8%AA-10-9AA8C4?style=flat-square)
 ![الأدوات](https://img.shields.io/badge/Claude_Code_·_Cursor_·_Codex_·_Antigravity-✓-8A9A8C?style=flat-square)
@@ -178,7 +178,7 @@ npx skills add backnotprop/pstack
 - **[مسار المبتدئين](https://pstack.xiaoxiaodong.ai/ar/start/1-why/)**: 3 دروس، 20 دقيقة، بلا برمجة · ماذا يفعل لك ← تثبيته ← استخدامه أول مرة
 - **[الدليل الكامل](https://pstack.xiaoxiaodong.ai/ar/guide/0-what/)**: 9 خطوات لمن يكتب الكود · ما هو ← التثبيت ← اختيار النماذج ← المهمة الأولى ← الفهم أولًا ← التصميم والبناء والتنظيف ← التحقق والتسليم ← طوال الليل ← بعد أن تعتاد عليه
 - **[مرجع المهارات](https://pstack.xiaoxiaodong.ai/ar/skills/)**: 36 مهارة، لكل منها نصها الكامل وتحليل لصياغتها
-- **[How-to](https://pstack.xiaoxiaodong.ai/ar/howto/)**: 21 دليلًا، كل دليل لمهمة واحدة
+- **[How-to](https://pstack.xiaoxiaodong.ai/ar/howto/)**: 22 دليلًا، كل دليل لمهمة واحدة
 - **[Wiki](https://pstack.xiaoxiaodong.ai/ar/wiki/)**: 20 مفهومًا · جملة واحدة ← تشبيه ← في pstack ← أخطاء شائعة؛ مع جداول المبادئ الـ 24 وأدلة العمل الـ 22
 - **[الأسئلة الشائعة](https://pstack.xiaoxiaodong.ai/ar/faq/)**: هل يكلّف مالًا؟ هل يجب أن أستخدم Cursor؟ هل سيعبث بالكود الخاص بي؟
 - **اللغات**: الموقع كله · 10 لغات: دروس المبتدئين والدليل الكامل والمهارات وHow-to وWiki والأسئلة الشائعة

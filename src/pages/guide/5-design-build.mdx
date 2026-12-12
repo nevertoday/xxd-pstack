@@ -6,7 +6,6 @@ tldr: 大改动先比方案或做原型，动手时说清看到的现象，交�
 description: 先定设计（/architect、/arena、/interrogate、原型），再动手（/tdd），最后清理（/unslop、/no-comments）。
 ---
 import Checkpoint from "../../components/Checkpoint.astro";
-import Term from "../../components/Term.astro";
 import Copy from "../../components/Copy.astro";
 import Q from "../../components/Q.astro";
 import Fig from "../../components/Fig.astro";
@@ -90,7 +89,7 @@ bug 在本地能用测试抓到时，打：
 <p>说「先别定，做两三个原型并排比较」。也可以打 <code>exhaust the design space</code>，意思是「把方案都试一遍」。这是 pstack 认识的<a href="/wiki/principles/">原则名</a>，原样打出来它就懂。</p>
 </Q>
 <Q q="我想让它写个计划再动手。">
-<p>设计定了以后说：<code>/poteto-mode 把这个设计写成计划。拆成可以单独验证的小 PR，每个都带验证步骤。</code>它只写计划，不动手。<Term k="PR" /> 就是一组交给别人审的改动。</p>
+<p>设计定了以后再要计划。怎么要、计划里写什么，见<a href="/howto/plan/">动手之前：把想法变成需求、设计和计划</a>。</p>
 </Q>
 <Q q="/swarm 和 /arena 有什么不一样？">
 <p><code>/arena</code> 让几个 AI 做同一件事，比出最好的。<code>/swarm</code> 把大活切成几块分给几个 AI。详见 <a href="/wiki/arena-swarm/">/arena 和 /swarm 的区别</a>。</p>

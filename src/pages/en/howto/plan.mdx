@@ -1,0 +1,98 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: plan
+time: 6 minutes to read; one to three conversations to do
+for: You have an idea and don't know how to write the requirements, design it, or draw how the data flows
+step: 5
+tldr: Get from an idea to a plan you can follow. It restates your goal, you settle the design and draw it, and the plan comes last.
+description: "Plan before you build: have the AI restate your goal, learn the expert words with /reframe, settle the design with prototypes and /architect, draw the data flow with /teach or /statechart, then get a plan where every part has a check, speed included."
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Fig from "../../../components/Fig.astro";
+
+## Copy this first
+
+Start by saying the whole idea in one go: the background, your worries, what must not change. Say whatever comes to mind. It's fine if it's messy. The author talks for ten minutes over voice ([the post](https://x.com/poteto/status/2104745542828122358)).
+
+Then send this:
+
+<Copy id="plan-restate" code="restate in your own words what you think my goals are and what the problem i'm trying to solve is. don't write code yet." />
+
+**What you get**: your goal and your problem, in its words. If it's off, correct it now. This is the cheapest moment to do it. The first sentence is one of the author's most used prompts ([the post](https://x.com/poteto/status/2104744961904394699)). `/in-your-own-words` is the skill version of the same thing.
+
+<Fig id="h-plan" />
+
+## Can't say what you want? Learn the expert words first
+
+The author says you can only ask for what you can imagine. If you can't name an effect, the AI has a hard time getting it right.
+
+<Copy id="plan-reframe" code="/reframe after a click it takes a second to react, so people think the click didn't register and click again." />
+
+**What you get**: 8 to 12 terms the experts use, each with one line of explanation and a real example. Then it rewrites your description with those words.
+
+The author posted a list of words worth learning ([the post](https://x.com/poteto/status/2128224903812006072)), and suggests `/reframe` to learn them ([the post](https://x.com/poteto/status/2128227297828421937)). One is optimistic UI: show success right away, then wait for the server to confirm. Before you send the rewritten description, you can run it through `/sharpen`.
+
+## Write the requirements in three sentences
+
+What you want, how to tell it's done, and what to show you when it's done. The how and the examples are in [Step 3](/en/guide/3-first-task/).
+
+"How to tell it's done" has to be something you can mark pass or fail. Speed needs a number too, like "the list opens in under 200 ms".
+
+## Build a few versions to compare, then settle the design
+
+- **Not sure which is better**: have it build two or three prototypes and send you screenshots to pick from. A lesson the author learned this year: don't ask whether to do it, do it, then come back with something you can see ([the post](https://x.com/poteto/status/2121417335055831368)).
+- **The change touches several places**: use `/architect`. Add "show me the design first, and write code only after I agree".
+- **Code other people will use**: write the tutorial for how they'll use it first, then work back to the design.
+
+The prompts for all three are in [Step 5](/en/guide/5-design-build/).
+
+## Draw how the data flows
+
+| You want | Use | You get |
+| --- | --- | --- |
+| Understand today's code | `/teach` | Diagrams built up one by one |
+| Who owns data in a new design | `/architect` | Types and module boundaries |
+| A key flow that can't break | `/statechart` | A checked state diagram |
+
+**Understand today's code:**
+
+<Copy id="plan-teach" code="/teach use diagrams to show how order data flows: from the button click, to the database write, to the page refresh." />
+
+When a data flow has several parts, it draws it in steps. The first diagram shows only two parts. Each next one redraws the last and adds one more, so you watch the whole path come together. The diagrams are Mermaid code. If your tool doesn't show them as pictures, paste the code into [mermaid.live](https://mermaid.live).
+
+**A new design:** `/architect` picks the shape where each piece of data has one owner. Once the design is settled, have `/teach` draw the new design so you can go over it with others.
+
+**A key flow:** payments, retries, offline sync, anything where a mistake is expensive. The author's prompt ([the post](https://x.com/poteto/status/2119521036660314339)):
+
+<Copy id="plan-chart" code="find all of the implicit state machines in my app. then use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows" />
+
+These diagrams are checked. States that break a rule are marked on the diagram, and it lists the shortest steps that reach each one. What to install and how to read them is in [Formal verification](/en/howto/formal-verify/).
+
+## Write the plan last, with the speed targets in it
+
+pstack has no planning skill, on purpose. Once the design is settled, ask for the plan:
+
+<Copy id="plan-plan" code="/poteto-mode turn this design into a plan. small verifiable PRs. for each PR, spell out the perf check: which number, how to measure it, the baseline before the change, and the value that fails." />
+
+**What you get**: a plan file with one section per <Term k="PR" />. Each section lists what it depends on, the files it changes and what it does. It also says what you'll see and how it's verified. Passing tests alone doesn't count as verified. It stops once the plan is written, and starts only when you say go.
+
+The planning playbook already asks for a perf check in every PR. Writing it in the prompt makes sure it isn't missed.
+
+<mark>Put speed targets in the plan as numbers, so there's something to compare against when it's done.</mark> For how to measure them so you can trust them, see [Too slow?](/en/howto/perf/).
+
+## Stuck?
+
+<Q q="It didn't restate anything and went straight to writing code.">
+<p>Stop it: "Don't write code yet. Restate my goal in your own words."</p>
+</Q>
+<Q q="The plan is very detailed, but nothing in it has been tried.">
+<p>Reply: "Turn the parts you're unsure about into prototypes, and put the results in the plan." A plan nobody has tried can be wrong no matter how detailed it is.</p>
+</Q>
+<Q q="It says the change is too small for a plan.">
+<p>When the change is one or two files and the approach is obvious, it skips the plan. Just have it do the work.</p>
+</Q>
+<Q q="I need a requirements doc for other people to read.">
+<p>Name <code>/technical-writing</code> and say who will read it. See <a href="/en/howto/write-docs/">Write READMEs, docs and PR descriptions</a>.</p>
+</Q>

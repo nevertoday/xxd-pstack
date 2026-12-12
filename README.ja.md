@@ -15,7 +15,7 @@
 ![入門](https://img.shields.io/badge/%E5%85%A5%E9%96%80-3%E3%83%AC%E3%83%83%E3%82%B9%E3%83%B3-8A9A8C?style=flat-square)
 ![ガイド](https://img.shields.io/badge/%E3%82%AC%E3%82%A4%E3%83%89-9%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-8A9A8C?style=flat-square)
 ![スキル](https://img.shields.io/badge/%E3%82%B9%E3%82%AD%E3%83%AB-35%E5%80%8B-D7B9C8?style=flat-square)
-![How-to](https://img.shields.io/badge/How--to-21%E6%9C%AC-C9A97A?style=flat-square)
+![How-to](https://img.shields.io/badge/How--to-22%E6%9C%AC-C9A97A?style=flat-square)
 ![Wiki](https://img.shields.io/badge/Wiki-20%E9%A0%85%E7%9B%AE-9AA8C4?style=flat-square)
 ![対応言語](https://img.shields.io/badge/%E5%AF%BE%E5%BF%9C%E8%A8%80%E8%AA%9E-10-9AA8C4?style=flat-square)
 ![ツール](https://img.shields.io/badge/Claude_Code_·_Cursor_·_Codex_·_Antigravity-✓-8A9A8C?style=flat-square)
@@ -168,7 +168,7 @@ npx skills add backnotprop/pstack
 - **[入門コース](https://pstack.xiaoxiaodong.ai/ja/start/1-why/)**：3 レッスン、20 分、コードは書かなくて大丈夫 · 何をしてくれるのか → インストール → 初めて使う
 - **[フルガイド](https://pstack.xiaoxiaodong.ai/ja/guide/0-what/)**：コードを書く人向けの 9 ステップ · 何なのか → インストール → モデル選び → 最初のタスク → まず理解する → 設計・実装・片付け → 検証して届ける → 一晩任せる → 慣れてきたら
 - **[スキルリファレンス](https://pstack.xiaoxiaodong.ai/ja/skills/)**：36 個のスキル。どれも全文と言い回しの解説つき
-- **[How-to](https://pstack.xiaoxiaodong.ai/ja/howto/)**：21 本、一本につき一つのこと
+- **[How-to](https://pstack.xiaoxiaodong.ai/ja/howto/)**：22 本、一本につき一つのこと
 - **[Wiki](https://pstack.xiaoxiaodong.ai/ja/wiki/)**：20 の概念 · 一言で → たとえると → pstack では → よくある誤解。24 の原則と 22 のプレイブックの対照表つき
 - **[FAQ](https://pstack.xiaoxiaodong.ai/ja/faq/)**：お金はかかる？ Cursor でないとだめ？ コードを勝手に書き換えない？
 - **言語**：サイト全体 · 10 言語。入門レッスン、フルガイド、スキル、How-to、Wiki、FAQ

@@ -95,6 +95,7 @@ export const stepHref = (s, lang = "zh") => href(`/guide/${s.slug}/`, lang);
 // 每组的 id 只用来对上另外 8 种语言的翻译（src/l10n/<语言>/nav.json 的 howtoGroups），不出现在页面上
 export const HOWTO = [
   { id: "real", group: "在真实项目里", en: { group: "In real projects" }, items: [
+    { slug: "plan", title: "动手之前：把想法变成需求、设计和计划", en: { title: "Before you build: turn an idea into requirements, a design and a plan" } },
     { slug: "fix-bug", title: "修一个 bug：先复现，再修，再证明", en: { title: "Fix a bug: reproduce, fix, prove it" } },
     { slug: "add-feature", title: "加一个新功能，不碰坏旧的", en: { title: "Add a feature without breaking old ones" } },
     { slug: "refactor", title: "重构：换个写法，功能不变", en: { title: "Refactor: new code, same behavior" } },

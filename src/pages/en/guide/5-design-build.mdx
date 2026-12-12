@@ -6,7 +6,6 @@ tldr: "For big changes, compare a few designs or build prototypes. Say what you 
 description: "Settle the design (/architect, /arena, /interrogate, prototypes), build (/tdd), then clean up (/unslop, /no-comments)."
 ---
 import Checkpoint from "../../../components/Checkpoint.astro";
-import Term from "../../../components/Term.astro";
 import Copy from "../../../components/Copy.astro";
 import Q from "../../../components/Q.astro";
 import Fig from "../../../components/Fig.astro";
@@ -90,7 +89,7 @@ When you change TypeScript, name `/typescript-best-practices`. <u>It won't load 
 <p>Say "don't decide yet, build two or three prototypes and compare them side by side". Or type <code>exhaust the design space</code>, which means "try all the options". It's a <a href="/en/wiki/principles/">principle name</a> pstack knows, so typing it as is works.</p>
 </Q>
 <Q q="I want it to write a plan before it starts.">
-<p>Once the design is settled, say: <code>/poteto-mode Turn this design into a plan. Split it into small PRs that can each be verified on their own, each with its verification steps.</code> It only writes the plan, and doesn't build. A <Term k="PR" /> is a set of changes handed to someone to review.</p>
+<p>Ask for the plan once the design is settled. How to ask and what goes in it: <a href="/en/howto/plan/">Before you build: turn an idea into requirements, a design and a plan</a>.</p>
 </Q>
 <Q q="How is /swarm different from /arena?">
 <p><code>/arena</code> has several AIs do the same job, and picks the best. <code>/swarm</code> cuts a big job into pieces for several AIs. See <a href="/en/wiki/arena-swarm/">how /arena differs from /swarm</a>.</p>
