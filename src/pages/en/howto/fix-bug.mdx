@@ -75,3 +75,6 @@ Reply: "apply prove it works. Run the repro steps again and show me the real out
 <Q q="It added an if check later on and called it fixed.">
 Reply: "fix root causes. This state should never happen. Find where it first goes wrong." <code>fix root causes</code> means fix the real cause. It's also a principle name. A check only counts as a fix if that state is actually valid.
 </Q>
+<Q q="I asked for the smallest possible change, and it added a patch.">
+The author warns that asking for the smallest or quickest change can make agents write worse code (<a href="https://x.com/poteto/status/2121646643124809848">the post</a>). The next agent copies the patch as if it were how the project does things, and soon it's everywhere. Reply: "fix root causes. Fix the real cause, even if the change is bigger." pstack's own rules also ask for the smallest change. That means the smallest change that fixes the real cause.
+</Q>

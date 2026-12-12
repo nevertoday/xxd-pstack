@@ -82,6 +82,9 @@ pstack 文档里常出现的 <code>/deslop</code> 来自 Cursor 的另一个插�
 <Q q="Babysit 全绿了，怎么还不合并？">
 这是故意的。说「land the stack」或「合并吧」，它会先让没写过代码的帮手逐个验证 PR，再从最底下开始合并。
 </Q>
+<Q q="每次都要让几个 AI 互相审吗？">
+不用。作者认为互相挑刺的审查多半浪费 <Term k="token" />，不如花在复现、测试和<Term k="形式化验证" />上。作者还说会让 pstack 少用 <code>/interrogate</code>（<a href="https://x.com/poteto/status/2117437607940681849">原帖</a>）。0.15.51 里它还在，而且只留重跑得出来的问题。项目还没有<a href="/howto/verify-app/">验证技能</a>的话，先配一个。
+</Q>
 <Q q="/no-comments 把我想留的注释删了。">
 它只留讲「我们改不了的东西」的注释。觉得删错了，告诉它这条注释在讲哪个外部限制，让它重新判断。
 </Q>

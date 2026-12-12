@@ -80,6 +80,16 @@ For a number you want to keep improving, like bundle size or first-screen time, 
 - **One change and one measurement per round.** Faster means it's kept and committed alone. Not faster means it's reverted.
 - **One line per round.** It goes in `decision.tsv`, so you can see every attempt.
 
+## Aim absurdly high, and keep the check strict
+
+<Copy id="perf-big" title="Aim high" code="/poteto-mode make the member list endpoint 100x faster. the returned rows and their contents must match today's exactly. if you can't get there, show me the measured numbers and what's holding them back." />
+
+- **"100x faster"**: ask for a bit faster, and one small fix is enough. At 100x, small fixes can't get there, so it has to change the algorithm or the data structures.
+- **"Must match today's exactly"**: the target can be absurd, the check can't be loose. With what must not change written down, it can't get faster by returning less.
+- **"Show me the measured numbers"**: falling short of 100x is normal. You want measured results and what's in the way.
+
+The author's view is that prompts should feel a little delusional ([the post](https://x.com/poteto/status/2126754224843473374)). The same post has another one: delete half the codebase without breaking anything.
+
 ## Stuck?
 
 <Q q="It says “this will make it faster” without measuring.">

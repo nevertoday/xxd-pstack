@@ -82,6 +82,9 @@ Reply: "Write me a repro for the item the second adversary raised in Dropped." I
 <Q q="Babysit got everything green. Why won't it merge?">
 That's on purpose. Say "land the stack" or "go ahead and merge." It first has helpers that didn't write the code check each PR, then merges from the bottom up.
 </Q>
+<Q q="Should I always have several AIs review each other?">
+No. The author considers adversarial reviews mostly a waste of <Term k="token" />s, better spent on reproductions, tests and <Term k="形式化验证" />. The author also plans to make pstack use <code>/interrogate</code> less (<a href="https://x.com/poteto/status/2117437607940681849">the post</a>). In 0.15.51 it's still there, and it keeps only problems it can rerun. If your project has no <a href="/en/howto/verify-app/">verification skill</a> yet, set one up first.
+</Q>
 <Q q="/no-comments deleted a comment I wanted.">
 It only keeps comments about "things we can't change." If you disagree, tell it which outside limit the comment is about, and have it decide again.
 </Q>
