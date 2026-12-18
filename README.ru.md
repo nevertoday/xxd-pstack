@@ -2,7 +2,7 @@
 
 # pstack для начинающих
 
-[English](./README.en.md) · [中文](./README.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Español](./README.es.md) · [Português](./README.pt.md) · [Français](./README.fr.md) · [Deutsch](./README.de.md) · **Русский** · [العربية](./README.ar.md)
+[English](./README.en.md) · [简体中文](./README.md) · [繁體中文](./README.zh-hant.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Español](./README.es.md) · [Português](./README.pt.md) · [Français](./README.fr.md) · [Deutsch](./README.de.md) · **Русский** · [العربية](./README.ar.md)
 
 ### ИИ говорит: «Исправлено». Вы открываете — всё ещё сломано.
 
@@ -10,14 +10,14 @@
 
 <a href="https://pstack.xiaoxiaodong.ai/ru/start/1-why/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ru-1-dark.svg"><img src="assets/doors/ru-1.svg" height="92" alt="Без опыта в коде: 3 урока · 20 минут"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/ru/guide/0-what/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ru-2-dark.svg"><img src="assets/doors/ru-2.svg" height="92" alt="Пишете код: Гайд из 9 шагов"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/ru/skills/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ru-3-dark.svg"><img src="assets/doors/ru-3.svg" height="92" alt="Учиться промптам: 36 навыков по частям"></picture></a>
 
-<sub>Бесплатно · открытый код · 10 языков</sub>
+<sub>Бесплатно · открытый код · 11 языков</sub>
 
 ![Курс для новичков](https://img.shields.io/badge/%D0%9A%D1%83%D1%80%D1%81_%D0%B4%D0%BB%D1%8F_%D0%BD%D0%BE%D0%B2%D0%B8%D1%87%D0%BA%D0%BE%D0%B2-3_%D1%83%D1%80%D0%BE%D0%BA%D0%B0-8A9A8C?style=flat-square)
 ![Руководство](https://img.shields.io/badge/%D0%A0%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE-9_%D1%88%D0%B0%D0%B3%D0%BE%D0%B2-8A9A8C?style=flat-square)
 ![Навыки](https://img.shields.io/badge/%D0%9D%D0%B0%D0%B2%D1%8B%D0%BA%D0%B8-36-D7B9C8?style=flat-square)
 ![How-to](https://img.shields.io/badge/How--to-22_%D1%81%D1%82%D0%B0%D1%82%D1%8C%D0%B8-C9A97A?style=flat-square)
 ![Wiki](https://img.shields.io/badge/Wiki-20_%D1%81%D1%82%D0%B0%D1%82%D0%B5%D0%B9-9AA8C4?style=flat-square)
-![Языки](https://img.shields.io/badge/%D0%AF%D0%B7%D1%8B%D0%BA%D0%B8-10-9AA8C4?style=flat-square)
+![Языки](https://img.shields.io/badge/%D0%AF%D0%B7%D1%8B%D0%BA%D0%B8-11-9AA8C4?style=flat-square)
 ![Инструменты](https://img.shields.io/badge/Claude_Code_·_Cursor_·_Codex_·_Antigravity-✓-8A9A8C?style=flat-square)
 
 </div>
@@ -85,7 +85,7 @@ poteto написал pstack для себя. Официальная докум�
 - **Научитесь читать его ответы**: где искать пересказ задачи, список дел и проверки, как понять, хорошо ли он справился, и какую одну фразу отправить, если он ушёл не туда.
 - **Учитесь писать промпты у профессионала**: полный текст всех 36 навыков, и в каждом разобрано несколько фраз: что эта строка заставляет делать ИИ, почему она так написана и как взять приём себе.
 - **Простыми словами**: каждая страница начинается с одной строки о том, в чём она поможет, а незнакомые термины объясняются при наведении.
-- **Для читателей по всему миру**: весь сайт есть на 10 языках, от первого урока до полного текста навыков, так что читать можно на своём.
+- **Для читателей по всему миру**: весь сайт есть на 11 языках, от первого урока до полного текста навыков, так что читать можно на своём.
 - **Без устаревших сведений**: сверено с текущей версией pstack; каждая команда совпадает с официальным репозиторием.
 
 ## 🧭 Как он работает
@@ -171,7 +171,7 @@ npx skills add backnotprop/pstack
 - **[How-to](https://pstack.xiaoxiaodong.ai/ru/howto/)**: 22 статьи, в каждой одна задача
 - **[Wiki](https://pstack.xiaoxiaodong.ai/ru/wiki/)**: 20 понятий · одной фразой → аналогия → в pstack → частые заблуждения; включает таблицы 24 принципов и 22 плейбуков
 - **[Частые вопросы](https://pstack.xiaoxiaodong.ai/ru/faq/)**: Это платно? Обязательно ли нужен Cursor? Не испортит ли он мой код?
-- **Языки**: Весь сайт · 10 языков: уроки для новичков, полное руководство, навыки, how-to, wiki и частые вопросы
+- **Языки**: Весь сайт · 11 языков: уроки для новичков, полное руководство, навыки, how-to, wiki и частые вопросы
 
 Нажмите <kbd>⌘</kbd> <kbd>K</kbd> в правом верхнем углу любой страницы, чтобы искать по всему сайту. В тексте **маркером** и **жирным подчёркиванием** выделено главное, а у терминов с пунктирным подчёркиванием при наведении появляется пояснение в одну строку.
 

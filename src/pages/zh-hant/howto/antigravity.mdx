@@ -1,0 +1,95 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: antigravity
+time: 裝好 3 分鐘，讀完 5 分鐘
+for: 用 Google Antigravity（agy 命令列、App 或 IDE）
+step: 1
+# 這一篇的指令都是 Antigravity 外掛版的寫法，不跟著「我用的工具」換
+cmds: literal
+tldr: 一條 agy 指令裝好，用 /pstack:poteto-mode 開工。
+description: 把 pstack 裝進 Google Antigravity：外掛裝法和 npx 裝法的指令有什麼不同，怎麼更新、解除安裝，模型怎麼選，以及 Cursor 獨有的步驟會怎樣。
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Cmd from "../../../components/Cmd.astro";
+import ToolPick from "../../../components/ToolPick.astro";
+
+## 一條指令安裝
+
+在終端機裡執行：
+
+<Cmd c="agy plugin install https://github.com/backnotprop/pstack" />
+
+它會列出裝好的東西：60 個技能（36 個技能加 24 條原則），還有 1 個代理 `comment-sicko`。裝在 `~/.gemini/config/plugins/pstack/`，所有專案都能用。
+
+裝好以後，<mark>指令都掛在 `pstack:` 下面</mark>：要打 `/pstack:poteto-mode`。這和 Claude Code 外掛版一樣。在這裡選 Antigravity，全站的指令都會換成這個寫法：
+
+<ToolPick />
+
+## 裝完測一下
+
+開一個**新的**對話，送出：
+
+<Copy id="agy-test" title="測試一下" code="/pstack:poteto-help pstack 裡新手最該先學哪個技能？用一兩句話回答。" />
+
+回答裡提到 poteto-mode，就是裝好了。
+
+## 也可以用 npx 安裝
+
+不想打前綴，可以在專案目錄裡執行：
+
+<Cmd c="npx skills add backnotprop/pstack" />
+
+選工具時勾上 Antigravity。技能裝進專案的 `.agents/skills/`；加 `-g` 裝進 `~/.gemini/config/skills/`。這樣裝的指令不帶前綴，就是 `/poteto-mode`。
+
+<u>Antigravity 內建一個 `/swarm` 指令，會蓋住 npx 裝的 pstack `/swarm`</u>。外掛版是 `/pstack:swarm`，不會撞名。兩種裝法選一種就好，不要都裝。
+
+## 選模型
+
+裝完跑一次：
+
+<Cmd c="/pstack:setup-pstack" />
+
+Antigravity 派<Term k="子代理" text="子代理" />時，只能選四檔：`inherit`（跟你這個對話用同一個模型）、`pro`、`flash`、`flash_lite`，不能指定具體的模型名稱。所以 setup 寫進 `~/.agents/pstack-models.md` 的也是這四檔，預設全部是 `inherit`。
+
+這樣一來，**你這個對話用什麼模型，幫手就用什麼模型**。要換，在 Antigravity 裡換對話的模型。想看你的帳號能用哪些模型，執行 `agy models`。
+
+<Callout type="tip" title="幾個 AI 一起挑毛病">
+`/arena`、`/interrogate` 會派幾個 AI 各看一遍。在 Antigravity 裡，它們是幾個獨立的 AI，但不保證來自不同廠商。AI 會在結果裡說明這一點。
+</Callout>
+
+## 和 Cursor 比，有哪些不一樣
+
+技能裡寫的是 Cursor 的叫法，pstack 內建一份 Antigravity 對照表，AI 會自己換算。你會注意到的幾處：
+
+- **派幫手**：派出去的幫手在背景跑，跑完自己回來報告。
+- **提問**：平時會彈出提問框。用 `agy -p` 一次性跑的時候沒有提問框，它會在回覆裡問，或者依不打擾你的規矩自己往下做。
+- **`/loop`**：換成 Antigravity 的排程任務（`schedule`），隔一會兒再查。
+- **`poteto-agent` 不會裝上**：它寫的模型名稱 Antigravity 不認。裝完的代理裡只有 `comment-sicko`，這是正常的。AI 會改派一個普通幫手，先讀 poteto-mode 的說明再動手。
+- **Cursor 獨有的功能**（Automations、Bugbot、雲端代理）：用到它們的步驟會略過，回覆裡留一行 `Skipped in Antigravity: …`，然後接著做下一步。
+- **沒有 Custom Mode（Cursor 的「常駐模式」）**：每個新任務開頭都寫上 `poteto-mode`。
+
+## 更新、檢視、解除安裝
+
+在終端機裡執行：
+
+<p><Cmd c="agy plugin install https://github.com/backnotprop/pstack" /> 更新：再裝一次，會替換舊的。</p>
+<p><Cmd c="agy plugin list" /> 看裝了哪些外掛程式、有沒有開啟。</p>
+<p><Cmd c="agy plugin disable pstack" /> 暫停，以後用 <code>agy plugin enable pstack</code> 再打開。</p>
+<p><Cmd c="agy plugin uninstall pstack" /> 解除安裝。</p>
+
+更新以後重跑一次 `/pstack:setup-pstack`。解除安裝以後，`~/.agents/pstack-models.md` 不會跟著刪，徹底不用了就手動刪掉。見[更新、檢視、解除安裝](/zh-hant/howto/update-remove/)。
+
+## 卡住了？
+
+<Q q="輸入 /pstack: 以後找不到 poteto-mode。">
+先開一個新對話。還找不到，執行 `agy plugin list`，看 pstack 是不是 `enabled`。
+</Q>
+<Q q="打 /swarm，跑的不是 pstack 那個。">
+npx 裝的 `/swarm` 被 Antigravity 內建的蓋住了。改用外掛裝法，打 `/pstack:swarm`。或者直接說：「讀 pstack 的 swarm 技能檔案，照著做」。
+</Q>
+<Q q="setup 裡寫了具體的模型名稱，好像沒生效。">
+Antigravity 派幫手只認 `inherit`、`pro`、`flash`、`flash_lite` 四檔。重跑 `/pstack:setup-pstack`，讓它寫成這四檔之一。
+</Q>

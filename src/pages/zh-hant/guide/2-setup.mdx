@@ -1,0 +1,77 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 2
+need: 上一步裝好的 pstack
+tldr: 跑一次 /setup-pstack，答幾個問題配好模型和預算，再開一個新對話。
+description: 跑一次 /setup-pstack：選預算、看每個角色用什麼模型、決定要不要驗證技能，然後開新對話。
+---
+import Callout from "../../../components/Callout.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Term from "../../../components/Term.astro";
+import Copy from "../../../components/Copy.astro";
+import Q from "../../../components/Q.astro";
+
+## 送出這一條指令
+
+<Copy id="setup" code="/setup-pstack" />
+
+它會查你能用哪些模型，再問幾個問題。答案寫進一個設定檔，以後每個技能都依它選模型。
+
+## 問預算時：拿不準就選 large
+
+<Term k="推理预算" text="推理預算" />就是讓模型想多久。越久越仔細，也越貴。
+
+| 選項 | 推理檔位 | 適合 |
+| --- | --- | --- |
+| `large` | xhigh（預設） | 拿不準就選它 |
+| `medium` | high | 想省一點 |
+| `small` | medium | 簡單任務、預算緊 |
+
+`large` 就是最高檔。pstack 裡沒有哪個角色會超過 xhigh。
+
+## 問每個角色用什麼模型時：先用預設
+
+每種<Term k="模型角色" text="模型角色" />可以用不同的模型：
+
+- **寫程式、寫文字、做判斷的**：預設都是 opus 5.5。
+- **審查小組**：預設 fable 5.2、opus 5.5、gemini 4 neon 各一個，故意讓不同的模型互相挑錯。
+
+最貴的 fable 5.2 平時不出場。審查小組之外，只有你點名要它，或者 opus 5.5 同一件事連著兩次沒做成，才會用它。
+
+只改你在意的。設成 `auto` 或 `inherit-parent`，就是跟主對話用同一個模型。
+
+<Callout type="tip" title="用 Claude Code 的話">
+Claude Code 裡派出去的幫手 AI 只能用 Claude 家的模型。審查小組裡 gemini 那個座位，會改用目前對話的模型。三套現成搭配見[在 Claude Code 裡用](/zh-hant/howto/claude-code/#怎麼配最好)。
+</Callout>
+
+## 問要不要驗證技能時：新手選「要」
+
+專案裡還沒有辦法證明「應用程式真的能用」的話，它會提議生成一個<Term k="验证技能" text="驗證技能" />。
+
+<strong>新手選「要」。</strong>能檢查自己工作的 AI，會一直做到檢查通過，不用你手動查。
+
+它可能還會問要不要<Term k="形式化验证" text="形式驗證" />技能。程式碼裡有並行、重試這類難測的地方才選「要」，以後也能補。
+
+## 配完開一個新對話
+
+設定檔寫在這裡：
+
+- **Cursor**：`~/.cursor/rules/pstack-models.mdc`
+- **Claude Code**：`~/.claude/rules/pstack-models.md`
+- **Codex 等其他工具**：`~/.agents/pstack-models.md`
+
+Cursor 和 Claude Code 只在新對話開始時讀它。所以<mark>配完關掉這個對話，開一個新的</mark>。
+
+## 卡住了？
+
+<Q q="以後想換模型、換預算怎麼辦？">
+<p>再跑一次 <code>/setup-pstack</code>，改過的角色會保留。想讓某個角色回到預設，刪掉設定檔裡那一行。</p>
+</Q>
+<Q q="pstack 更新後預設模型變了，我的沒跟著變。">
+<p>舊設定裡還是舊值。再跑一次 <code>/setup-pstack</code>：它認得出的舊預設會換成新的，並告訴你換了哪些，你自己選的保留。它認不出的舊值，先刪掉那一行（或整個檔案）再跑。</p>
+</Q>
+<Q q="驗證技能當時沒要，現在想要。">
+<p>執行 <code>/create-verification-skill</code>。詳見<a href="/zh-hant/guide/6-verify-ship/">第 6 步</a>。</p>
+</Q>
+
+<Checkpoint id="s2" items={["跑完了 /setup-pstack，選了一個預算", "它告訴我設定寫到了哪個檔案", "想清楚了要不要驗證技能（新手建議要）", "已經開了一個新對話"]} />

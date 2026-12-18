@@ -1,0 +1,60 @@
+{
+  "description": "寫程式碼之前，先畫出型別、函式簽章和模組結構的草圖，然後在填入實作的過程中一直跟著。用於 /architect、「architect this」、「design this」，或者一上來就寫程式碼會把錯誤的結構定死的、不簡單的工作。",
+  "brief": {
+    "compare": [
+      {
+        "without": "想到哪寫到哪，直接寫實作",
+        "with": "先摸清碰到的每個系統，畫出型別、簽章和模組邊界的草圖"
+      },
+      {
+        "without": "只出一個方案就開工",
+        "with": "畫兩種不同的結構，挑狀態只有一個主人、呼叫方要知道最少的那個"
+      },
+      {
+        "without": "寫不下去就打補丁硬繞過去",
+        "with": "繞路反覆出現就重新設計，不再打補丁"
+      }
+    ],
+    "intro": "寫程式碼前先摸清碰到的系統，畫兩種結構草圖，依「狀態一個主人、每件事一種做法、呼叫方知道最少」挑一個；繞路反覆出現就重新設計，大的或有爭議的設計交給 `arena`。",
+    "sections": []
+  },
+  "lessons": [
+    {
+      "quote": "Before writing code, trace every system the change touches, then sketch two different shapes for it (types, signatures, module boundaries) and pick the one where each piece of state has one owner, each task has one way to do it, and callers need to know least.",
+      "quoteTr": "寫程式碼之前，先把這次改動碰到的每個系統都摸清楚，然後為它畫兩種不同的結構（型別、函式簽章、模組邊界），挑出這樣一種：每份狀態只有一個主人，每件事只有一種做法，呼叫方需要知道的最少。",
+      "title": "硬要第二個方案，再依標準挑",
+      "does": "它至少畫出兩種結構不同的設計，再依三條具體標準挑一個，不會抓住第一個想法就開寫。",
+      "why": "只要一個方案，AI 就會交第一個想到的；要兩個，再給出「一個主人、一種做法、知道得最少」這三把尺，比較才有依據。",
+      "try": "要方案時寫：「給我兩個思路完全不同的方案，依成本、好不好改、別人好不好接手三條比一比，再選一個。」"
+    },
+    {
+      "quote": "Redesign instead of patching if workarounds repeat.",
+      "quoteTr": "如果繞路的寫法反覆出現，就重新設計，不要打補丁。",
+      "title": "寫明什麼時候推倒重來",
+      "does": "同一種繞路一再出現時，它回頭重新設計，而不是在錯誤的結構上越補越多。",
+      "why": "「什麼時候放棄」很難判斷；把「繞路反覆出現」定成訊號，AI 就不會放棄得太早，也不會補個沒完。",
+      "try": "定改流程的門檻：「同一類投訴反覆出現，就重新設計流程，別再單獨補救。」"
+    },
+    {
+      "quote": "For a large or contested design, run the **arena** skill instead of sketching alone.",
+      "quoteTr": "設計很大或有爭議時，執行 **arena** 技能，不要一個人畫草圖。",
+      "title": "依事情大小加人手",
+      "does": "小設計它自己畫；大的或有爭議的設計，它讓幾個模型各畫一份再挑。",
+      "why": "寫明在什麼條件下升級做法，AI 就不會小事興師動眾，也不會大事一個人拍板。",
+      "try": "給 AI 一個升級條件：「小改動你直接定；牽涉三個以上頁面的，先拿兩三個方案給我比。」"
+    },
+    {
+      "quote": "Use for /architect, 'architect this', 'design this', or non-trivial work where jumping to code would lock in the wrong shape.",
+      "quoteTr": "用於 /architect、「architect this」、「design this」，或者一上來就寫程式碼會把錯誤的結構定死的、不簡單的工作。",
+      "title": "說出略過它會出什麼事",
+      "does": "碰到一上來就寫程式碼會定死錯誤結構的工作，它先停下來設計，不會直接開寫。",
+      "why": "光說「複雜的工作用它」很模糊；點出略過的後果（結構被定死），AI 才判斷得出哪些工作值得先設計。",
+      "try": "交代規矩時連後果一起說：「發群組公告前先給我看，發出去就撤不回了。」"
+    }
+  ],
+  "blocks": [
+    "# Architect（先設計再動手）",
+    "寫程式碼之前，先把這次改動碰到的每個系統都摸清楚，然後為它畫兩種不同的結構（型別、函式簽章、模組邊界），挑出這樣一種：每份狀態只有一個主人，每件事只有一種做法，呼叫方需要知道的最少。如果繞路的寫法反覆出現，就重新設計，不要打補丁。",
+    "設計很大或有爭議時，執行 **arena** 技能，不要一個人畫草圖。"
+  ]
+}

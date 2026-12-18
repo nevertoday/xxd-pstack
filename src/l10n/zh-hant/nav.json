@@ -1,0 +1,175 @@
+{
+  "lessons": {
+    "1-why": {
+      "title": "它能幫你什麼",
+      "minutes": "3 分鐘",
+      "sum": "pstack 是什麼，要準備什麼，代價是什麼"
+    },
+    "2-install": {
+      "title": "裝上它",
+      "minutes": "5 分鐘",
+      "sum": "在 Claude Code 裡輸入兩行，選一個選項"
+    },
+    "3-first-use": {
+      "title": "第一次用",
+      "minutes": "10 分鐘",
+      "sum": "傳一段三部分的話，做出一個小網頁"
+    }
+  },
+  "steps": {
+    "0-what": {
+      "title": "pstack 是什麼",
+      "minutes": "讀 5 分鐘",
+      "sum": "它有什麼用、代價是什麼、要準備什麼"
+    },
+    "1-install": {
+      "title": "安裝 pstack",
+      "minutes": "5 分鐘",
+      "sum": "Claude Code、Cursor、Codex、Antigravity 各一種裝法"
+    },
+    "2-setup": {
+      "title": "選模型和預算（可略過）",
+      "minutes": "10 分鐘",
+      "sum": "不設定也能用；想省錢或換模型再看"
+    },
+    "3-first-task": {
+      "title": "第一個任務",
+      "minutes": "15 分鐘",
+      "sum": "一句話交代清楚，再看它的複述和結果"
+    },
+    "4-understand": {
+      "title": "改之前先看懂",
+      "minutes": "15 分鐘",
+      "sum": "讓 AI 先講清楚程式碼怎麼運作，再決定改不改"
+    },
+    "5-design-build": {
+      "title": "設計、動手、收拾乾淨",
+      "minutes": "20 分鐘",
+      "sum": "大改動先定方案，寫完讓別的模型挑毛病，再刪掉多餘的"
+    },
+    "6-verify-ship": {
+      "title": "驗證和交付",
+      "minutes": "20 分鐘",
+      "sum": "先確認真的能用，再交上去合併"
+    },
+    "7-overnight": {
+      "title": "放手讓它跑",
+      "minutes": "15 分鐘",
+      "sum": "睡前交代清楚，早上看它的紀錄"
+    },
+    "8-make-it-yours": {
+      "title": "用熟以後",
+      "minutes": "隨用隨看",
+      "sum": "一句話拉回跑偏，同樣的錯不犯第二次"
+    }
+  },
+  "howtoGroups": {
+    "real": "在真實專案裡",
+    "prove": "讓 AI 自己證明",
+    "tools": "工具和環境",
+    "prompts": "提示詞",
+    "others": "別人的經驗"
+  },
+  "howto": {
+    "plan": "動手之前：把想法變成需求、設計和計畫",
+    "fix-bug": "修一個 bug：先重現，再修，再證明",
+    "add-feature": "加一個新功能，不弄壞舊的",
+    "refactor": "重構：換個寫法，功能不變",
+    "perf": "嫌它慢：用數字證明變快了",
+    "new-codebase": "接手一個陌生專案",
+    "review-branch": "交之前，讓幾個 AI 挑毛病",
+    "write-docs": "寫 README、文件、PR 說明",
+    "big-migration": "大改動：睡前交給它，早上看結果",
+    "verify-app": "幫專案配一個驗證技能，讓 AI 自己去點",
+    "formal-verify": "測試碰不到的 bug：形式驗證",
+    "claude-code": "在 Claude Code 裡用",
+    "cursor": "在 Cursor 裡用",
+    "codex": "在 Codex 和其他工具裡用",
+    "antigravity": "在 Antigravity 裡用",
+    "pick-skills": "只裝幾個技能",
+    "cost": "控制花費",
+    "update-remove": "更新、檢視、解除安裝",
+    "recipes": "照抄就能用的提示詞",
+    "steer": "它跑偏了，一句話拉回來",
+    "which-skill": "不知道該用哪個技能",
+    "field-notes": "用過的人怎麼說：值得抄的用法和坑"
+  },
+  "glossary": {
+    "Agent Skill": {
+      "label": "Agent Skill",
+      "tip": "一個資料夾裡放一份 SKILL.md：教 AI 在某類任務上「按這個做法來」的說明書。"
+    },
+    "技能": {
+      "label": "技能",
+      "tip": "Agent Skill 的中文叫法。pstack 就是一包技能。"
+    },
+    "SKILL.md": {
+      "label": "SKILL.md",
+      "tip": "技能的正文：開頭幾行寫名稱和什麼時候用，後面寫具體步驟和規矩。"
+    },
+    "宿主": {
+      "label": "宿主",
+      "tip": "真正執行 AI 的那個工具：Claude Code、Cursor、Codex、Antigravity 等。pstack 裝在它裡面。"
+    },
+    "剧本": {
+      "label": "劇本",
+      "tip": "一類事情的固定做法。例如修 bug：先讓問題再出現一次，找到真正的原因，修好，再檢查一遍。"
+    },
+    "poteto-mode": {
+      "label": "poteto-mode",
+      "tip": "pstack 的總開關。你說要什麼，它自己安排步驟。"
+    },
+    "子代理": {
+      "label": "子代理",
+      "tip": "主對話派出去做一小塊工作的幫手 AI，做完只把結果交回來。"
+    },
+    "worktree": {
+      "label": "worktree",
+      "tip": "同一個專案的第二份副本。幾個 AI 同時改程式碼，各改各的，互不打架。"
+    },
+    "待办清单": {
+      "label": "待辦清單",
+      "tip": "它開工時列出的步驟。不做的那步會寫明為什麼。"
+    },
+    "验证技能": {
+      "label": "驗證技能",
+      "tip": "一份說明書，教 AI 怎麼打開你的應用程式，像使用者一樣點一遍。"
+    },
+    "形式化验证": {
+      "label": "形式驗證",
+      "tip": "把一條規則在所有可能的情況下都檢查一遍，比挑幾個例子測試更徹底。"
+    },
+    "决策日志": {
+      "label": "決策日誌",
+      "tip": "AI 每做一個決定就記一行：時間、決定、理由、證據。第二天早上你看這個。"
+    },
+    "原则": {
+      "label": "原則",
+      "tip": "pstack 的 24 條做事規矩。每條都有個英文名字，打出名字它就知道你要什麼。"
+    },
+    "token": {
+      "label": "token",
+      "tip": "AI 用量的計算單位，相當於「額度」。pstack 檢查得多，用得也多。"
+    },
+    "推理预算": {
+      "label": "推理預算",
+      "tip": "讓模型想多久。越高越仔細，也越貴。pstack 預設用 xhigh 這一檔。"
+    },
+    "PR": {
+      "label": "PR",
+      "tip": "Pull Request：把一組改動交上去，請人看過以後再合併進正式版本。"
+    },
+    "斜杠命令": {
+      "label": "斜線指令",
+      "tip": "在對話框裡打 / 開頭的指令，例如 /poteto-mode，就是點名用某個技能。"
+    },
+    "模型角色": {
+      "label": "模型角色",
+      "tip": "pstack 把工作分成寫程式碼、做判斷、挑毛病幾種，每種可以用不同的模型。"
+    },
+    "Custom Mode": {
+      "label": "Custom Mode",
+      "tip": "Cursor 的「常駐模式」：打開一次，之後每句話都生效，不用每句都打 /poteto-mode。"
+    }
+  }
+}

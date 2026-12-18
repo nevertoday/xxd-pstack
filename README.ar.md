@@ -4,7 +4,7 @@
 
 # دليل pstack للمبتدئين
 
-[English](./README.en.md) · [中文](./README.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Español](./README.es.md) · [Português](./README.pt.md) · [Français](./README.fr.md) · [Deutsch](./README.de.md) · [Русский](./README.ru.md) · **العربية**
+[English](./README.en.md) · [简体中文](./README.md) · [繁體中文](./README.zh-hant.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Español](./README.es.md) · [Português](./README.pt.md) · [Français](./README.fr.md) · [Deutsch](./README.de.md) · [Русский](./README.ru.md) · **العربية**
 
 ### يقول لك الذكاء الاصطناعي: "تم الإصلاح". تفتحه، فتجده ما زال معطّلًا.
 
@@ -12,14 +12,14 @@
 
 <a href="https://pstack.xiaoxiaodong.ai/ar/start/1-why/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ar-1-dark.svg"><img src="assets/doors/ar-1.svg" height="92" alt="لم تكتب كودًا من قبل: 3 دروس · 20 دقيقة"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/ar/guide/0-what/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ar-2-dark.svg"><img src="assets/doors/ar-2.svg" height="92" alt="تكتب الكود: دليل من 9 خطوات"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/ar/skills/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ar-3-dark.svg"><img src="assets/doors/ar-3.svg" height="92" alt="تعلّم كتابة الطلبات: تفكيك 36 مهارة"></picture></a>
 
-<sub>مجاني · مفتوح المصدر · 10 لغات</sub>
+<sub>مجاني · مفتوح المصدر · 11 لغة</sub>
 
 ![مسار المبتدئين](https://img.shields.io/badge/%D9%85%D8%B3%D8%A7%D8%B1_%D8%A7%D9%84%D9%85%D8%A8%D8%AA%D8%AF%D8%A6%D9%8A%D9%86-3_%D8%AF%D8%B1%D9%88%D8%B3-8A9A8C?style=flat-square)
 ![الدليل](https://img.shields.io/badge/%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84-9_%D8%AE%D8%B7%D9%88%D8%A7%D8%AA-8A9A8C?style=flat-square)
 ![المهارات](https://img.shields.io/badge/%D8%A7%D9%84%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA-36-D7B9C8?style=flat-square)
 ![How-to](https://img.shields.io/badge/How--to-22_%D8%AF%D9%84%D9%8A%D9%84%D9%8B%D8%A7-C9A97A?style=flat-square)
 ![Wiki](https://img.shields.io/badge/Wiki-20_%D9%85%D8%AF%D8%AE%D9%84%D9%8B%D8%A7-9AA8C4?style=flat-square)
-![اللغات](https://img.shields.io/badge/%D8%A7%D9%84%D9%84%D8%BA%D8%A7%D8%AA-10-9AA8C4?style=flat-square)
+![اللغات](https://img.shields.io/badge/%D8%A7%D9%84%D9%84%D8%BA%D8%A7%D8%AA-11-9AA8C4?style=flat-square)
 ![الأدوات](https://img.shields.io/badge/Claude_Code_·_Cursor_·_Codex_·_Antigravity-✓-8A9A8C?style=flat-square)
 
 </div>
@@ -87,7 +87,7 @@
 - **تعلّم قراءة ردوده**: أين تجد إعادة صياغته للهدف وقائمة مهامه وفحوصه، وكيف تعرف هل أحسن العمل، وما الجملة الواحدة التي ترسلها حين ينحرف.
 - **تعلّم كتابة الأوامر من خبير**: اقرأ النص الكامل للمهارات الـ 36، مع تفكيك بضع جمل من كل مهارة: ماذا تجعل الذكاء الاصطناعي يفعل، ولماذا صيغت هكذا، وكيف تستعيرها.
 - **كلمات بسيطة**: كل صفحة تبدأ بسطر واحد عمّا تساعدك على إنجازه، والمصطلحات غير المألوفة تشرح نفسها عند تمرير المؤشر فوقها.
-- **مقروء في كل مكان**: الموقع كله متوفر بـ 10 لغات، من الدرس الأول إلى النص الكامل للمهارات، فتقرؤه بلغتك.
+- **مقروء في كل مكان**: الموقع كله متوفر بـ 11 لغة، من الدرس الأول إلى النص الكامل للمهارات، فتقرؤه بلغتك.
 - **محدَّث دائمًا**: روجع على إصدار pstack الحالي، وكل أمر مطابق للمستودع الرسمي.
 
 ## 🧭 كيف يعمل
@@ -181,7 +181,7 @@ npx skills add backnotprop/pstack
 - **[How-to](https://pstack.xiaoxiaodong.ai/ar/howto/)**: 22 دليلًا، كل دليل لمهمة واحدة
 - **[Wiki](https://pstack.xiaoxiaodong.ai/ar/wiki/)**: 20 مفهومًا · جملة واحدة ← تشبيه ← في pstack ← أخطاء شائعة؛ مع جداول المبادئ الـ 24 وأدلة العمل الـ 22
 - **[الأسئلة الشائعة](https://pstack.xiaoxiaodong.ai/ar/faq/)**: هل يكلّف مالًا؟ هل يجب أن أستخدم Cursor؟ هل سيعبث بالكود الخاص بي؟
-- **اللغات**: الموقع كله · 10 لغات: دروس المبتدئين والدليل الكامل والمهارات وHow-to وWiki والأسئلة الشائعة
+- **اللغات**: الموقع كله · 11 لغة: دروس المبتدئين والدليل الكامل والمهارات وHow-to وWiki والأسئلة الشائعة
 
 اضغط <kbd>⌘</kbd> <kbd>K</kbd> أعلى أي صفحة للبحث في الموقع كله. في النص، **قلم التظليل** و**الخط السفلي العريض** يحددان النقاط المهمة، والمصطلحات التي تحتها خط منقّط تُظهر شرحًا من سطر واحد عند تمرير المؤشر فوقها.
 

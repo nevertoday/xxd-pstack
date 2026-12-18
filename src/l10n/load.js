@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 /** 有翻译文件的语言（中文、英文是源语言，不在这里） */
-export const L10N_LANGS = ["ja", "ko", "es", "pt", "fr", "de", "ru", "ar"];
+export const L10N_LANGS = ["zh-hant", "ja", "ko", "es", "pt", "fr", "de", "ru", "ar"];
 export const L10N_DIR = join(process.cwd(), "src/l10n");
 
 const cache = new Map();

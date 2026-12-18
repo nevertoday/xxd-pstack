@@ -2,7 +2,7 @@
 
 # pstack 입문 가이드
 
-[English](./README.en.md) · [中文](./README.md) · [日本語](./README.ja.md) · **한국어** · [Español](./README.es.md) · [Português](./README.pt.md) · [Français](./README.fr.md) · [Deutsch](./README.de.md) · [Русский](./README.ru.md) · [العربية](./README.ar.md)
+[English](./README.en.md) · [简体中文](./README.md) · [繁體中文](./README.zh-hant.md) · [日本語](./README.ja.md) · **한국어** · [Español](./README.es.md) · [Português](./README.pt.md) · [Français](./README.fr.md) · [Deutsch](./README.de.md) · [Русский](./README.ru.md) · [العربية](./README.ar.md)
 
 ### AI는 "고쳤습니다"라고 합니다. 열어 보면 여전히 고장 나 있습니다.
 
@@ -10,14 +10,14 @@
 
 <a href="https://pstack.xiaoxiaodong.ai/ko/start/1-why/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ko-1-dark.svg"><img src="assets/doors/ko-1.svg" height="92" alt="코딩은 처음: 입문 3강 · 20분"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/ko/guide/0-what/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ko-2-dark.svg"><img src="assets/doors/ko-2.svg" height="92" alt="코드를 쓴다면: 9단계 전체 가이드"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/ko/skills/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ko-3-dark.svg"><img src="assets/doors/ko-3.svg" height="92" alt="프롬프트 배우기: 36개 스킬 해부"></picture></a>
 
-<sub>무료 · 오픈 소스 · 10개 언어</sub>
+<sub>무료 · 오픈 소스 · 11개 언어</sub>
 
 ![입문](https://img.shields.io/badge/%EC%9E%85%EB%AC%B8-3%EA%B0%95-8A9A8C?style=flat-square)
 ![가이드](https://img.shields.io/badge/%EA%B0%80%EC%9D%B4%EB%93%9C-9%EB%8B%A8%EA%B3%84-8A9A8C?style=flat-square)
 ![스킬](https://img.shields.io/badge/%EC%8A%A4%ED%82%AC-35%EA%B0%9C-D7B9C8?style=flat-square)
 ![How-to](https://img.shields.io/badge/How--to-22%ED%8E%B8-C9A97A?style=flat-square)
 ![Wiki](https://img.shields.io/badge/Wiki-20%EA%B0%9C_%ED%95%AD%EB%AA%A9-9AA8C4?style=flat-square)
-![언어](https://img.shields.io/badge/%EC%96%B8%EC%96%B4-10%EA%B0%9C-9AA8C4?style=flat-square)
+![언어](https://img.shields.io/badge/%EC%96%B8%EC%96%B4-11%EA%B0%9C-9AA8C4?style=flat-square)
 ![도구](https://img.shields.io/badge/Claude_Code_·_Cursor_·_Codex_·_Antigravity-✓-8A9A8C?style=flat-square)
 
 </div>
@@ -85,7 +85,7 @@ poteto는 pstack을 자기가 쓰려고 만들었습니다. 공식 문서는 읽
 - **답 읽는 법을 배운다**: 다시 정리한 목표, 할 일 목록, 검증 결과가 어디 있는지, 잘했는지 어떻게 판단하는지, 엇나갔을 때 보낼 한 줄까지.
 - **고수에게서 프롬프트 쓰는 법을 배운다**: 스킬 36개의 전문을 읽고, 각각 몇 문장씩 뜯어봅니다. 그 문장이 AI에게 무엇을 시키는지, 왜 그렇게 썼는지, 어떻게 가져다 쓰는지.
 - **쉬운 말**: 모든 페이지가 첫 줄에서 그 페이지가 무엇을 도와주는지 말하고, 낯선 용어는 마우스를 올리면 설명이 나옵니다.
-- **어느 나라에서든 읽을 수 있다**: 사이트 전체가 10개 언어로 되어 있어, 입문 강의부터 스킬 원문까지 자기 언어로 읽을 수 있습니다.
+- **어느 나라에서든 읽을 수 있다**: 사이트 전체가 11개 언어로 되어 있어, 입문 강의부터 스킬 원문까지 자기 언어로 읽을 수 있습니다.
 - **늘 최신 상태**: 현재 pstack 릴리스와 대조해 확인했고, 모든 명령은 공식 저장소와 같습니다.
 
 ## 🧭 어떻게 일하나
@@ -171,7 +171,7 @@ npx skills add backnotprop/pstack
 - **[How-to](https://pstack.xiaoxiaodong.ai/ko/howto/)**: 22편, 한 편에 한 가지 일
 - **[Wiki](https://pstack.xiaoxiaodong.ai/ko/wiki/)**: 개념 20개 · 한 문장 → 비유 → pstack에서는 → 흔한 오해. 원칙 24개와 플레이북 22개 대조표 포함
 - **[FAQ](https://pstack.xiaoxiaodong.ai/ko/faq/)**: 돈이 드나요? Cursor를 꼭 써야 하나요? 내 코드를 함부로 고치지 않나요?
-- **언어**: 사이트 전체 · 10개 언어. 입문 강의, 전체 가이드, 스킬, How-to, Wiki, FAQ
+- **언어**: 사이트 전체 · 11개 언어. 입문 강의, 전체 가이드, 스킬, How-to, Wiki, FAQ
 
 페이지 오른쪽 위에서 <kbd>⌘</kbd> <kbd>K</kbd>로 사이트 전체를 검색할 수 있습니다. 본문에서 **형광펜**과 **굵은 밑줄**은 핵심이고, 점선 밑줄이 있는 용어에 마우스를 올리면 한 줄 설명이 나옵니다.
 

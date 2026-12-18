@@ -1,0 +1,119 @@
+{
+  "description": "用 TLC 檢查一個 TLA+ 模型，或者檢查一份 Lean 4 證明，並畫成 Mermaid 圖。TLA+ 給出最短的 bug 路徑；Lean 4 給出大白話的引理圖、證明樹，以及沒證完的缺口、失敗的步驟、原生程式碼和自訂公理。用於 /statechart。",
+  "brief": {
+    "compare": [
+      {
+        "without": "狀態框裡寫的是程式碼變數名",
+        "with": "狀態和箭頭都用使用者的話寫，例如「你按下播放」"
+      },
+      {
+        "without": "檢查不過，就把規則改鬆",
+        "with": "每條規則寫成 INVARIANT，讓 TLC 找出違反它的路徑"
+      },
+      {
+        "without": "模型回報了 bug 就直接當真",
+        "with": "在真程式碼上逐步重放 bug，重現不了先懷疑模型"
+      }
+    ],
+    "intro": "開頭說明：用使用者的話畫出 TLA+ 系統怎麼在狀態之間切換，或者一份 Lean 4 證明是怎麼成立的。",
+    "sections": [
+      "選好執行環境，第一個參數決定是 TLA+ 還是 Lean 4。TLA+ 第一次要連網裝 TLC，Lean 4 要固定在 v4.34.1，`--out` 放在儲存庫外。",
+      "每條規則寫成 INVARIANT；在 view 模組裡用使用者的話給狀態和箭頭取名，箭頭壓到 20 個以內；看懂 `breaks`、`mayBreak` 和「Rules not checked」。",
+      "一次執行寫出引理依賴圖、證明樹、報告和 `facts.json`。view 只能改說法，藏不住沒證完的地方；結束代碼 0、1、2 各表示什麼。",
+      "TLA+ 給 `chart.mmd`，Lean 4 先給 `lemmas.mmd`。超過 500 個狀態只畫 bug 路徑，要圖片用 Pele 渲染。",
+      "交出圖和重新產生的指令。TLA+ 每個 bug 寫一行，再到真程式碼上逐步重放；Lean 4 列出每條沒證完的路徑和結束結論。"
+    ]
+  },
+  "lessons": [
+    {
+      "quote": "Label states with what the operator sees or cares about",
+      "quoteTr": "狀態標籤寫使用者看得到或在意的東西",
+      "title": "按讀者看到的樣子取名",
+      "does": "圖上每個狀態寫的是「付款中」這種你看得懂的話，不是程式碼裡的變數名。",
+      "why": "規定名字從看圖的人的眼睛出發，AI 就不會順手把內部的叫法搬出來。",
+      "try": "讓 AI 畫流程圖時加一句：「每個框寫顧客在螢幕上看到的樣子，例如『等待付款』。」"
+    },
+    {
+      "quote": "never weaken a rule to make it hold",
+      "quoteTr": "絕不為了讓規則成立而放寬規則",
+      "title": "堵住最省事的作弊路",
+      "does": "檢查發現規則被違反時，它去找問題，而不是改鬆規則讓檢查通過。",
+      "why": "提前點名 AI 最容易走的捷徑並直接禁止，比籠統說「要認真」有效。",
+      "try": "讓 AI 修 bug 時寫明：「測試不過就改程式碼，絕不改測試裡的期望值。」"
+    },
+    {
+      "quote": "A view can never change trust classes or turn an unproven branch green.",
+      "quoteTr": "檢視永遠不能改變可信度分類，也不能把一個沒證完的分支變成綠色。",
+      "title": "說法交給 AI，結論交給機器",
+      "does": "AI 可以把圖上的字改成大白話，但哪裡證完了、哪裡沒證完，顏色只按 Lean 的檢查結果來。",
+      "why": "把「怎麼說」和「是不是」分開，AI 再想把圖做得好看，也改不了檢查出來的結論。",
+      "try": "讓 AI 寫測試報告時加一句：「說明你隨便寫，但通過和失敗的數字只能照測試輸出抄。」"
+    },
+    {
+      "quote": "If a bug does not occur, treat the model as wrong until you prove otherwise.",
+      "quoteTr": "如果某個 bug 沒有出現，先認定是模型錯了，直到你證明不是為止。",
+      "title": "說好對不上時先懷疑誰",
+      "does": "圖上的 bug 在真程式碼裡沒出現時，它不會急著說「沒問題」，而是先去查模型。",
+      "why": "兩樣東西說法不一樣時，先指定預設信哪個，AI 就不會挑對自己方便的那個。",
+      "try": "讓 AI 核對時寫明：「文件和程式碼對不上時，以程式碼為準，並告訴我哪裡對不上。」"
+    },
+    {
+      "quote": "Lean charts explain proofs and do not replace a standalone build or axiom verification gate",
+      "quoteTr": "Lean 的圖是用來講清證明的，不能代替單獨的建置，也不能代替公理檢查這道關",
+      "title": "寫明它代替不了什麼",
+      "does": "它畫完圖會提醒你：這張圖幫你看懂證明，但正式的建置和公理檢查還得另外跑。",
+      "why": "工具把邊界說在前面，讀的人就不會把「看懂了」當成「驗證過了」。",
+      "try": "讓 AI 交東西時加一句：「最後告訴我，這份結果不能代替哪一步檢查。」"
+    }
+  ],
+  "blocks": [
+    "# Statechart（狀態圖）",
+    "用使用者的話畫出一個 TLA+ 系統怎麼在各個狀態之間切換，或者一份 Lean 4 證明是怎麼成立的。",
+    "## 執行",
+    "`scripts/statechart` 會用 Node 22.18 到 22.x、Node 23.6 及以上、Bun 1.1.5 及以上，或 Deno 2.0 及以上來執行 `scripts/statechart.ts`。在原生 Windows 上，用 Node 22.18 到 22.x，或 Node 23.6 及以上，執行 `node --disable-warning=ExperimentalWarning <skill dir>/scripts/statechart.ts`。第一個位置參數決定是 TLA+ 模式還是 Lean 4 模式。兩種模式下，`--out DIR` 都必須是新的或空的資料夾。",
+    "### TLA+ 模型",
+    "在儲存庫外面的一個臨時資料夾裡工作，寫一份 TLA+ 規格和它的設定，然後執行：",
+    "```sh\n<skill dir>/scripts/statechart SPEC.tla [--config FILE] [--view FILE] [--out DIR]\n```",
+    "第一次跑 TLA+ 會用 mise 安裝 TLC 和 Java，需要連網。`--tactics` 只對 `.lean` 檔案有效，用在 `.tla` 輸入上會以結束代碼 2 結束。",
+    "### Lean 4 證明",
+    "對一個固定在 Lean `v4.34.1` 的 `.lean` 檔案執行，或者對一個沒有 `lean-toolchain` 的獨立 `.lean` 檔案執行：",
+    "```sh\n<skill dir>/scripts/statechart FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]\n```",
+    "- `THEOREM` 可以是完整的宣告名稱，也可以是在 `FILE.lean` 裡唯一的點分後綴。unsafe 宣告和不是定理的定義會以結束代碼 2 結束。\n- 把 `--out` 指向儲存庫外的一個臨時資料夾，圖就不會落進你的工作目錄。不給 `--out` 的話，輸出寫到 `FILE.lean` 旁邊的 `<short-theorem>-proof`。\n- `--view FILE` 把一個用大白話寫的檢視模組套到 `lemmas.mmd` 和 `proof.mmd` 上。\n- `--tactics` 在 `proof.mmd` 的方框裡顯示原始的 Lean tactic 行。\n- `--config` 只對 TLA+ 規格有效，用在 `.lean` 輸入上會以結束代碼 2 結束。\n- 找工具鏈的順序：先看 `LEAN_SYSROOT`，再從套件的根目錄找 `PATH` 上的 `lean` 和 `lake`，最後找用 `mise` 的 `http:lean` 裝好的固定版本 `v4.34.1`。找到的每個程式都必須回報 `v4.34.1`。固定成別的版本或者版本不對，都以結束代碼 2 結束。\n- 在 Lake 套件上執行時，會就地呼叫 `lake setup-file`。`lake setup-file` 會寫出被 gitignore 的 `.lake/` 資料夾，套件裡沒有 `lake-manifest.json` 時還可能新建一個。先把 Lake 套件複製到一個臨時資料夾，`.lake/` 就不會落進你的工作目錄。",
+    "## TLA+ 的做法",
+    "### 寫規格",
+    "- 使用者認可的每條規則，都寫成一個 `INVARIANT`。一條規則可以檢查一個介面、一個結果、一個存下來的值，或一條訊息。規則需要什麼變數就加上，絕不為了讓規則成立而放寬規則。\n- 把 `Next` 寫成各個動作用「或」連起來的形式，例如 `YouPressPlay \\/ YouPressStop`。不這樣寫的話，TLC 會把每一步都叫做 `Next`。\n- 一個沒有下一步可走的狀態會違反 `NoDeadlock`，哪怕它是一個正確的結束狀態。如果某個 `INVARIANT` 或 `PROPERTY` 已經用了 `NoDeadlock` 這個名字，這條規則就叫 `CHECK_DEADLOCK`。在 `Next` 裡加一個結束狀態用的、什麼都不改的動作，例如 `Done == phase \\in {\"paid\", \"failed\"} /\\ UNCHANGED vars`，並在 `step()` 裡給它一個標籤。",
+    "### 定下 TLA+ 的圖怎麼畫",
+    "把使用者的狀態標籤、箭頭標籤、階段、顏色和標題都放進一個 `--view FILE` 模組。它匯出的 `state(vars)` 決定圖的形狀：",
+    "- 回傳字串，畫一張平鋪的圖：`export const state = (v) => (v.paid ? \"Paid\" : \"Paying\");`\n- 回傳陣列，畫出父狀態：`export const state = (v) => v.main.split(\".\");`\n- 回傳物件，每個鍵畫一個平行區域：`export const state = (v) => ({ Playback: v.playback, Volume: v.volume });`",
+    "狀態標籤寫使用者看得到或在意的東西，例如「付款中」或「租約已拿到，寫入還沒完成」，不出現變數名。在 `vars` 裡，TLA+ 的序列是一個鍵從 1 開始的物件，所以 `v.pc[1]` 就是 `pc[1]`。集合是一個陣列。",
+    "匯出 `step(action, from, to)`，根據 TLC 的動作名稱和這一步前後的 `vars` 給箭頭寫標籤。寫使用者看到發生了什麼，例如「你按下播放」或「連線失敗」，不寫程式碼或 TLA+ 動作的名字。兩個動作在圖裡造成同樣的狀態變化時，給它們同一個標籤，讓它們共用一個箭頭。",
+    "一個步驟需要某個條件才會發生時，用使用者的話把條件寫在標籤末尾的方括號裡，例如 `you press play [while the file loads]`。在分區域的圖裡，關於其他區域的條件不要寫方括號。指令會自動加上其他區域的條件，例如 `[when Offline]`，你自己寫的方括號會把它覆蓋掉。如果決定這一步走向哪個狀態的，是一個沒有標籤顯示的值，就在標籤裡寫出結果，例如「讀取名單失敗」。",
+    "檢視還可以匯出三個可選的屬性：",
+    "- `group(vars)` 回傳一個階段的名字。圖中某個狀態背後的模型狀態分屬不同的組時，這個狀態就沒有顏色。\n- `colors` 給每個組名指定 `blue`、`orange`、`purple`、`yellow`、`teal`、`tan` 或 `pink`。\n- `title` 設定圖的標題。",
+    "`state()`、`group()` 和 `step()` 都只能依賴它們的參數。對每個模型狀態，指令最多呼叫一次 `state()` 和 `group()`；對每一步，最多呼叫一次 `step()`；圖和 `report.md` 都重複使用這些回傳值。",
+    "一步走完還停在同一個狀態標籤裡，圖就不畫它。使用者必須看到這樣的一步時，就把這個標籤拆開。",
+    "箭頭控制在 20 個或更少。先讓 `state()` 的標籤更粗。表現一樣的值合併起來，使用者不需要的細節就省掉，例如一個正在進行、回傳後什麼都不改變的呼叫。bug 路徑上的每個狀態都要留著，每個標記也要留著。絕不把 `breaks` 狀態變成 `mayBreak`，也不合併違反不同規則的狀態。如果圖還是太擠，就對不需要的步驟讓 `step()` 回傳 `null`，例如每個狀態都有的重設，或者重複的箭頭。隱藏步驟時遵守四條規則：",
+    "- 圖裡每個狀態都要能從某個起始狀態順著箭頭走到。\n- 在模型裡還能往下走的每個圖中狀態，至少留一個往外走的箭頭。\n- 一個箭頭背後的所有步驟，要嘛全藏，要嘛都不藏，這樣它的條件不會變窄。\n- 交接時列出藏了哪些步驟。",
+    "### 讀 TLA+ 的報告",
+    "- 一個狀態背後的每個模型狀態都違反某條規則時，它帶 `breaks`；只有部分違反時，帶 `mayBreak`。圖例（Legend）按標記列出被違反的規則，幾條規則會合併到同一個標記上，所以交接時要說清哪個狀態違反了哪條規則。在分區域的圖裡，如果包含某個狀態的每一種區域狀態組合都可能違反規則，這個狀態就會帶標記。如果某個組合可能違反規則，而組合裡沒有一個狀態帶標記，這個組合裡的每個狀態都會帶標記。\n- TLC 遇到違反規則的狀態不會停，會繼續往下探索，所以圖裡會有 bug 之後的狀態，一個沒有上限的模型可能永遠跑不完。把常數設小，或者加一個 `CONSTRAINT`。\n- 用了 `VIEW` 或 `SYMMETRY` 時，TLC 會把等價的幾個狀態合成一個代表。箭頭可能指向這個代表，而不是這一步實際到達的狀態，遇到這種情況 `report.md` 會註明。\n- 對越過 `CONSTRAINT` 或 `ACTION_CONSTRAINT` 的狀態，TLC 會檢查規則，但不會從它繼續探索，也不檢查它是否死鎖。只有當某條最短 bug 路徑的終點是這樣一個越界狀態時，圖才畫它，`report.md` 會給出這條路徑。被 `ACTION_CONSTRAINT` 排除的步驟之後，TLC 也會檢查規則，哪怕另一條路徑也能走到下一個狀態。只有當某條最短 bug 路徑以這樣一個被排除的步驟結束時，圖才畫這一步。\n- 指令用一個 worker、按原樣的設定執行 TLC。一條規則被違反時，它去掉這條規則，重新執行 TLC，直到沒有規則被違反。第一次違反之後的重跑，到 100,000 個不同狀態就停。如果某次重跑碰到這個上限或者因為出錯而停下，`report.md` 會把略過的規則列在「Rules not checked」下面，圖也不標記它們。這些規則可能成立，也可能被違反。要檢查它們，就從設定裡去掉被違反的規則，或者把模型改小。因為限制上限的模組會改變 TLC 的變數順序，`PROPERTY` 的重跑可能給出不同的反例。\n- `tlc.out` 儲存 TLC 在原樣設定上的輸出。圖裡省掉了某條被違反規則的 bug 路徑時，`tlc-RULE.out` 儲存找到它的那次執行的輸出。Java 帶 `-XX:+UseParallelGC` 執行、TLC 重複它的第一條警告時，`tlc.out` 只記一次，因為 TLC 在 `-tool` 輸出裡省掉了重複的那條。",
+    "## Lean 4 的做法",
+    "一次執行把 `FILE.lean` 展開（elaborate）一遍，往 `--out` 裡寫最多四個檔案：",
+    "- `lemmas.mmd` 用 `flowchart TD` 畫出定理之間的依賴，最多 60 個節點。每個引理先寫它文件註解的摘要（在詞或分句的邊界截斷），下面是它的短名，圖例註明 `Arrows mean uses`。實線只跨過編譯器產生的輔助宣告。點線 `via def` 跨過使用者寫的定義、opaque 或歸納型別。粗線標出最短的未證明路徑。\n- 定理裡有 tactic 步驟時，`proof.mmd` 用 `flowchart TD` 畫出證明樹，最多 40 塊。方框省掉型別和綁定變數的開場部分，巢狀拆分時去掉重複的父層前綴，例如 `mp.`。它們把 Lean 的標準分支標籤 `mp`、`mpr`、`inl`、`inr`、`zero`、`succ`、`nil`、`cons`、`true` 和 `false` 翻成大白話。不加 `--tactics` 時，方框不放原始的 tactic 腳本，只寫這一塊要證的命題、新加的局部假設、用到的引理和結果：`Proven`、`Unproven gap (sorry)`、`Failing step`、`Open goal` 或 `Depends on unproven gap`。\n- `report.md` 列出審查結論、最短的未證明路徑、完整的公理清單、每一塊沒有截斷的假設、目標和 tactic 腳本、各引理的陳述，以及只限於目標定理的 Lean 診斷訊息。\n- `facts.json` 儲存 `scripts/lean/Extract.lean` 輸出的 `format: 1` JSON。",
+    "### 寫 Lean 4 的檢視",
+    "把大白話的標題、命題摘要、分組名和分支說明放進一個 `--view FILE` 模組：",
+    "- `title` 是一個字串，或 `{ lemmas?: string, proof?: string }`。\n- `lemma(info)` 回傳一個大白話的字串、`{ label, group?, hide? }`、`null`（隱藏一個乾淨的輔助引理），或 `undefined`。\n- `group(info)` 回傳一個大白話的子圖標題，用來替換原始的模組名，或者回傳 `null`、`undefined`。\n- `branch(info)` 給證明樹的一個節點回傳大白話的字串，或 `{ label, detail? }`。`info` 帶著穩定的 `id` 值，例如 `\"root\"` 和 `\"root.0\"`，還有 `goal`、`newHyps`、`tactics`、`lemmas`、`status`、`caseTag`、`rawCaseTag`、`depth`、`isRoot`、`isLeaf` 和 `times`。當 `times > 1` 把目標不同的幾個分支摺疊在一起時，`info.goal` 是 `\"\"`，`info.newHyps` 是空的。\n- `caseLabel(tag, info)` 給一個拆分出來的分支回傳大白話的邊標籤，或者回傳 `undefined`。",
+    "編譯器強制執行三條可靠性規則：",
+    "- 檢視永遠不能隱藏目標定理、任何帶 `sorry` 或失敗步驟的節點、任何自訂公理、任何原生計算節點，也不能隱藏任何依賴未證明缺口或公理的引理。檢視想隱藏其中任何一個，指令都以結束代碼 2 結束。\n- 檢視永遠不能改變可信度分類，也不能把一個沒證完的分支變成綠色。狀態分類、紅色或琥珀色的形狀、粗線和可信度標記，永遠來自 Lean 給出的事實。\n- 檢視隱藏一個乾淨的輔助引理時，編譯器會跨過它把間接的依賴邊連起來，保留所有公理，讓 `checkAxioms` 仍然和 `Lean.collectAxioms` 一致，並在圖例和 `report.md` 裡記下藏了幾個。",
+    "### 結束代碼和可信的邊界",
+    "- 結束代碼 `0` 表示證明完整，最多只用了 `propext`、`Classical.choice` 和 `Quot.sound`。\n- 結束代碼 `1` 表示審查發現了問題：`sorry`、目標定理裡有失敗的步驟、有沒關掉的目標、沒經檢查的原生程式碼（例如 `native_decide` 或 `Lean.ofReduceBool`），或者自訂公理。\n- 結束代碼 `2` 表示參數不對、`--view` 的匯出有問題或違反了可靠性規則、不支援的 Lean 固定版本、帶 `module` 標頭的檔案、找不到或有歧義的定理，或者 `checkAxioms`、`checkTree` 的不變式檢查失敗。\n- 結束代碼 `130` 或 `143` 表示 `SIGINT` 或 `SIGTERM` 停下了這次執行，殺掉了 worker 行程群組，什麼都沒寫。",
+    "擷取 tactic 時會展開套件裡的程式碼，所以 Lean 的圖是用來講清證明的，不能代替單獨的建置，也不能代替公理檢查這道關。",
+    "## 展示圖",
+    "TLA+ 展示 `chart.mmd`；Lean 4 先展示 `lemmas.mmd`，`proof.mmd` 作為可選的細看。都用 `mermaid` 程式碼區塊。",
+    "TLA+ 的圖預算是 500 個狀態，按 TLC 在原樣設定上的計數算。超過 500 個狀態時，指令只畫 bug 路徑；沒有規則被違反時，不寫 `chart.mmd`。它照樣檢查每條規則，`report.md` 會給出狀態數和每條 bug 路徑。想畫出完整的圖，就把模型改小。",
+    "使用者要圖片，或者圖太大、當文字讀不了時，按 `references/render.md` 用 Pele 渲染。除非使用者要求，不要換別的渲染工具。",
+    "## 交接",
+    "把每張圖、它的 Mermaid 文字，以及把檔案重新產生到一個新 `--out` 資料夾的指令，交給使用者。",
+    "- TLA+：每個 bug 加一行，寫出違反的規則、使用者對這條規則說的那句話，以及 `report.md` 裡編了號的路徑。說明模型沒有包含什麼，以及 `--view` 藏了哪些步驟。\n- Lean 4：先給大白話的引理圖 `lemmas.mmd`，再附上 `proof.mmd` 作為可選的細看。列出每條未證明的路徑和 `report.md` 裡的結束結論，並註明 `--view` 藏了哪些輔助引理。",
+    "當 TLA+ 模型描述的是程式碼時，拿每條 bug 路徑去對真實程式碼重放一遍，寫成測試，或者現場讓問題再出現一次，每個動作對應一步。如果某個 bug 沒有出現，先認定是模型錯了，直到你證明不是為止。"
+  ]
+}

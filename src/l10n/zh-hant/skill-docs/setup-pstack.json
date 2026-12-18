@@ -1,0 +1,96 @@
+{
+  "description": "設定 pstack 每個角色用哪個模型、用多大的推理預算。它會查出你能用的模型，寫一條始終生效的規則，覆蓋技能的預設設定。用於 /setup-pstack、「configure pstack models」、「pstack budget」，或者想改 pstack 的模型選擇時。",
+  "brief": {
+    "compare": [
+      {
+        "without": "寫進一個你用不了的模型名稱",
+        "with": "先列出這次能呼叫的模型，只寫裡面有的"
+      },
+      {
+        "without": "不問你就把設定寫好了",
+        "with": "先問三檔預算，再列出每個角色的模型，等你確認"
+      },
+      {
+        "without": "重跑時留著已經廢棄的角色行",
+        "with": "刪掉廢棄的角色，整份覆蓋檔案，重跑結果一樣"
+      }
+    ],
+    "intro": "開頭說明設定檔案放哪，Cursor、Claude Code 和其他工具各用一個路徑。",
+    "sections": [
+      "一共八步，從查能用的模型，到寫設定，最後是兩次可選的提議。",
+      "列出這次能傳給幫手 AI 的模型名稱，一個都查不到就請你貼上來。",
+      "已有設定就讀出預算和各角色的模型，當作起點，刪掉廢棄角色的行，舊版留下的預設值換成新的，並告訴你換了哪些。",
+      "問你選 large、medium、small 哪一檔，依檔位把每個角色的推理強度降零到兩檔（最高 xhigh），再列出來讓你確認或改。",
+      "寫之前再核對一遍，選中的模型不在能用的名單裡或強度高於 xhigh，就停下重新問你。",
+      "寫一行 `# defaults: 3`、一行預算，每個角色一行，整份覆蓋檔案，Cursor 版加上 `alwaysApply: true`。",
+      "告訴你寫了哪個檔案。在 Cursor 和 Claude Code 裡，新開的對話才用上它。",
+      "專案裡還沒有能驅動 app 的驗證辦法，就問一次要不要用 `/create-verification-skill` 生成。",
+      "還沒有形式驗證技能，就問一次要不要用 `/create-formal-verification-skill` 生成，你說不要就往下走。"
+    ]
+  },
+  "lessons": [
+    {
+      "quote": "Never write a real slug you have not confirmed is available.",
+      "quoteTr": "沒確認能用的真實模型名稱，絕不寫進去。",
+      "title": "沒確認過的不許寫",
+      "does": "設定裡只會出現你真能用的模型，不會冒出一個編出來的名字讓執行失敗。",
+      "why": "「絕不」加上「確認」這個具體動作，比一句「要準確」難繞過得多。",
+      "try": "讓 AI 整理報價時寫：「只列你在官網上確認過的價格，查不到的寫『未確認』。」"
+    },
+    {
+      "quote": "Offer these three options with these exact labels, and name the current budget when the rule records one.",
+      "quoteTr": "給出下面這三個選項，標籤要和這裡逐字一樣；如果規則裡記著目前預算，就說出來。",
+      "title": "把選項一字不差寫出來",
+      "does": "它問預算時，每次都給你同樣的三個選項，說法也一樣，還會告訴你現在選的是哪一檔。",
+      "why": "把選項原樣寫進提示詞並要求照抄，AI 就不會自己改寫、多加一個或漏掉一個。",
+      "try": "讓 AI 做問卷時寫：「問滿意度只給三個選項：『滿意』『一般』『不滿意』，原樣照抄。」"
+    },
+    {
+      "quote": "So `medium` turns `claude-opus-5-5-xhigh-fast` into `claude-opus-5-5-high-fast` and `claude-opus-5-5-high-fast` into `claude-opus-5-5-medium-fast`, and `small` turns them into `claude-opus-5-5-medium-fast` and `claude-opus-5-5-low-fast`.",
+      "quoteTr": "所以 `medium` 會把 `claude-opus-5-5-xhigh-fast` 變成 `claude-opus-5-5-high-fast`，把 `claude-opus-5-5-high-fast` 變成 `claude-opus-5-5-medium-fast`；`small` 會把它們變成 `claude-opus-5-5-medium-fast` 和 `claude-opus-5-5-low-fast`。",
+      "title": "規則後面跟個算好的例子",
+      "does": "它依預算換模型時不容易算錯，例如選中檔預算，就把每個模型降一檔，xhigh 變成 high。",
+      "why": "抽象的換算規則容易讀偏，緊跟一個算好的例子，AI 能拿自己的結果對一對。",
+      "try": "給換算規則時順手舉例：「金額四捨五入到百位，例如 1,260 寫成 1,300。」"
+    },
+    {
+      "quote": "On no, move on without pushing.",
+      "quoteTr": "對方拒絕，就接著往下走，不要硬推。",
+      "title": "只問一次，被拒就停",
+      "does": "它只提一次要不要生成驗證技能，你說不要，它就不再提。",
+      "why": "寫明問幾次、被拒後怎麼辦，AI 就不會一遍遍推銷附加功能。",
+      "try": "讓 AI 寫文章時加一句：「結尾可以問一次要不要配圖；我說不用，就別再提。」"
+    }
+  ],
+  "blocks": [
+    "# Setup pstack（設定 pstack）",
+    "寫入 pstack 的模型設定，每個角色一個模型：",
+    "- **Cursor：** `~/.cursor/rules/pstack-models.mdc`，一條始終生效的規則。\n- **Claude Code：** `~/.claude/rules/pstack-models.md`。Claude Code 會把 `~/.claude/rules/` 裡的每個檔案都載入每個新工作階段。\n- **其他所有工具**（Codex、Pi、OpenCode 等）：`~/.agents/pstack-models.md`。這些工具不會自己載入它，所以 pstack 的技能在挑模型時會讀這個檔案。",
+    "下文說的「設定檔案」，指的是你所用工具對應的那個檔案。在 Claude Code 裡，如果那個檔案不存在，就改讀 `~/.agents/pstack-models.md`，這個技能的舊版本把設定寫在那裡。",
+    "## 步驟",
+    "### 1. 查出能用的模型",
+    "列出這次工作階段裡你能傳給幫手 AI 的模型名稱（slug），也就是 Cursor 的 `Task`、Claude Code 的 `Agent`、OpenCode 的 `task`、Codex 的 `spawn_agent` 能接受的那些。這是靠得住的來源。如果你所用的工具還有一條能列出使用者模型的指令，為了列全，優先用它（例如 `opencode models` 或 `pi --list-models`）。如果一個都查不到，就請使用者把自己能用的模型名稱貼過來。沒確認能用的真實模型名稱，絕不寫進去。別名 `inherit-parent` 和 `auto` 永遠有效，儘管它們不是查出來的模型名稱。",
+    "### 2. 讀取目前狀態",
+    "預設的角色和模型對應關係，就是下面第 5 步給出的規則格式。如果設定檔案已經存在，就讀它，把它的 `# budget` 那一行和各角色的值當作目前的選擇。否則就從這些預設值開始。如果某一行的角色不在第 5 步裡，例如 `hardest tasks`、`architect runners`、`reflect tooling` 或 `why investigators`，那是已經撤掉的角色，刪掉這一行。",
+    "舊版的預設值在小組席位上放過另一個 Gemini 模型，後來又放過 `gemini-4-neon-high`。所以不管哪個設定檔案，小組角色（`arena runners`、`arena cross-judge pool`、`interrogate reviewers`）裡的 `gemini-4-neon-high`，或者不是 `gemini-4-neon-*` 的 `gemini-4-*` 項目，都是舊預設值，每一個都換成 `gemini-4-neon-xhigh`。其他等級的 Gemini 4 Neon 項目是使用者自己選的，保留不動。告訴使用者你換掉了哪幾項。",
+    "沒有 `# defaults: 3` 那一行的設定檔案，來自舊版的設定。舊版給每個角色都寫了一行，所以其中有些值是舊的預設值，不是使用者的選擇。在第 3 步之前，把下面這些值換掉：",
+    "- `arena cross-judge pool` 的清單如果正好是一個 `claude-fable-*` 項目、一個 `claude-opus-*` 項目和一個 `gemini-*` 項目，順序不限，就換成第 5 步裡這個角色的清單。Fable 和 Opus 出自同一家公司，所以 Opus 項目不能當評審的地方，Fable 項目也不能當。\n- `# budget: unlimited` 這一行改成 `large`，因為沒有哪個角色的強度高於 `xhigh`。\n- 如果設定檔案裡連 `# defaults: 2` 那一行也沒有，舊模型名稱就是符合 `grok-*` 的模型名稱。`feature, refactoring`、`bug-fix`、`perf-issue`、`hillclimb` 或 `swarm workers` 裡的舊模型名稱，換成第 5 步裡這個角色的預設值。在小組角色（`arena runners`、`arena cross-judge pool`、`interrogate reviewers`）裡，清單如果正好是一個 `claude-opus-*` 項目和一個舊模型名稱，順序不限，就換成第 5 步裡這個角色的清單。在其他任何清單裡，每個舊模型名稱都改成 `claude-opus-5-5-high-fast`。",
+    "其他每個值都是使用者的選擇，保留不動，包括其他角色裡的舊模型名稱，以及每一個 `inherit-parent` 或 `auto` 值。告訴使用者你換掉了哪些值。",
+    "### 3. 定預算、對應模型、確認",
+    "**(a) 問預算。** 優先用你的結構化提問工具（Cursor 裡的 `AskQuestion`、Claude Code 裡的 `AskUserQuestion`、OpenCode 裡的 `question`），不要用自由文字。給出下面這三個選項，標籤要和這裡逐字一樣；如果規則裡記著目前預算，就說出來。如果沒有規則，就說明 `large` 和技能的預設設定一致。",
+    "- `large — xhigh reasoning`\n- `medium — high reasoning`\n- `small — medium reasoning`",
+    "**(b) 套用預算。** 從技能的預設設定建一張工作表；如果是重跑，保留你依系列、清單或別名（`inherit-parent`、`auto`）改過的角色。系列就是 **arena** 技能階段 A 裡定義的那些，所以 Fable 自成一個系列。每個角色都有一個目標強度，就是它預設值的強度依預算挪過之後的結果。`large` 保持不變，`medium` 降一檔，`small` 降兩檔，強度從高到低是 `xhigh` > `high` > `medium` > `low`。沒有哪個角色的強度高於 `xhigh`；目標已經在最低一檔的，就停在那裡。大多數預設值在 `xhigh`，每個預算標籤寫的就是它們降到哪一檔。把這個角色裡每個真實模型名稱（包括小組清單裡的條目）的強度標記設為這個角色的目標強度。強度標記是模型名稱的最後一段；如果最後一段是 `fast`，就是它前面那一段。如果結果不是查出來的模型名稱，就用同一系列裡、強度不超過目標的最高那個已查出的模型名稱；沒有的話，就把這個角色標成需要選擇。`inherit-parent` 和 `auto` 不變。所以 `medium` 會把 `claude-opus-5-5-xhigh-fast` 變成 `claude-opus-5-5-high-fast`，把 `claude-opus-5-5-high-fast` 變成 `claude-opus-5-5-medium-fast`；`small` 會把它們變成 `claude-opus-5-5-medium-fast` 和 `claude-opus-5-5-low-fast`。Opus 5.5 總是用它的 `-fast` 模型名稱跑，所以每個 Opus 5.5 的值都以 `-fast` 結尾。Fable 5.2 和 Gemini 沒有 fast 模型名稱，所以絕不要寫。Gemini 4 Neon 的模型名稱從 `low` 到 `xhigh`，沒有 `max` 也沒有 `fast`，所以它的席位用最高的 `gemini-4-neon-xhigh`。小組角色裡的 Gemini 4 Neon 項目有自己的目標強度，就是 `xhigh` 依預算挪過之後的結果：`large` 保持 `gemini-4-neon-xhigh`，`medium` 寫 `gemini-4-neon-high`，`small` 寫 `gemini-4-neon-medium`。",
+    "**(c) 列出角色並確認。** 列出每個角色和它的模型，凡是不在已查出集合裡的真實模型名稱，都標成需要選擇。第 2 步刪掉的每一行也列出來。問使用者是照單全收，還是改某幾個角色；選項是查出來的、強度在 `xhigh` 或以下的模型，再加上 `inherit-parent` 和 `auto`（兩者都表示：這個角色用主對話的模型跑，用 Auto 的使用者就是靠這個一直留在 Auto 上）。優先用你的結構化提問工具，不要用自由文字。小組角色（arena runners、interrogate reviewers）的值是一個清單，每個條目跑一個幫手 AI，別名條目也算，所以清單有多長，就跑幾個。`arena cross-judge pool` 也是一個清單，但 Arena 只跑一個評審。它只試和主對話模型出自不同公司的值，依清單順序試，所以要依你的偏好排序。Fable 和其他 Claude 模型算同一家。值為 `inherit-parent` 或 `auto` 的條目永遠不當評審。`swarm workers` 是每個做事的幫手的預設模型，除非競速或比較時給每一路另外指定了模型。",
+    "### 4. 驗證",
+    "寫進去的每個真實模型名稱都必須在已查出的集合裡，而且強度在 `xhigh` 或以下。`inherit-parent` 和 `auto` 永遠通過。如果選中的某個真實模型名稱用不了，就停下來重新問。",
+    "### 5. 寫規則",
+    "寫設定檔案：一行 `# defaults: 3`；一行 `# budget`，寫上選定的標籤和這個標籤寫的強度；每個角色一行，用和 poteto-mode 相同的標籤。在 Cursor 裡，帶上下面的 frontmatter，其中寫 `alwaysApply: true`。在其他工具裡，寫設定檔案時不帶 frontmatter（從第一個 `#` 行開始）。整個檔案覆蓋重寫，這樣重跑多少次結果都一樣。格式：",
+    "```\n---\ndescription: pstack per-role model choices (overrides skill defaults)\nalwaysApply: true\n---\n# pstack model configuration. One line per role. Delete a line to fall back to the skill default.\n# `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit the subagent `model` and spawn a general-purpose subagent). Alias entries in a panel list still count toward its fan-out.\n# defaults: 3\n# budget: large (xhigh)\nfeature, refactoring: claude-opus-5-5-xhigh-fast\nbug-fix: claude-opus-5-5-xhigh-fast\nperf-issue: claude-opus-5-5-xhigh-fast\nhillclimb: claude-opus-5-5-xhigh-fast\njudgment and prose: claude-opus-5-5-xhigh-fast\narena runners: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-neon-xhigh\narena cross-judge pool: claude-opus-5-5-high-fast, gemini-4-neon-xhigh\nswarm workers: claude-opus-5-5-high-fast\ninterrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-neon-xhigh\n```",
+    "### 6. 確認",
+    "告訴使用者寫的是哪個檔案。在 Cursor 和 Claude Code 裡，它對新工作階段生效。在其他工具裡，pstack 的技能挑模型時會讀 `~/.agents/pstack-models.md`。重跑這個技能就會更新它。",
+    "### 7. 提議生成一個驗證技能（可選）",
+    "看看專案裡有沒有辦法驅動真實應用程式來拿證據（一個 `verify-*` 技能，或者現成的驅動工具）。如果沒有，就提議一次：「要不要一個放在專案裡的驗證技能？這樣 AI 就能像使用者那樣操作應用程式，證明改動有效。我可以用 /create-verification-skill 生成一個。」對方答應，就呼叫 `/create-verification-skill`（不管 pstack 裝在哪裡都能找到：工作區、使用者目錄或外掛程式）。對方拒絕，就接著往下走，不要硬推。",
+    "### 8. 提議生成一個形式驗證技能（可選）",
+    "看看專案裡是不是已經有形式驗證技能（一個對程式碼執行模型檢查器、證明或其他驗證器的專案技能）。如果沒有，就提議一次：「要不要一個形式驗證技能？這樣 AI 就能證明你程式碼裡的一條關鍵性質在範圍內的每種情況下都成立，而不只是測試碰得到的那些情況。我可以用 /create-formal-verification-skill 生成一個。」對方答應，就呼叫 `/create-formal-verification-skill`（不管 pstack 裝在哪裡都能找到：工作區、使用者目錄或外掛程式）。對方拒絕，就接著往下走，不要硬推。"
+  ]
+}

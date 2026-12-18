@@ -1,0 +1,100 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: cursor
+time: 裝好 2 分鐘，讀完 6 分鐘
+for: 平時用 Cursor，想把 pstack 用順手
+step: 1
+# 這一篇的指令都是 Cursor 的寫法，不跟著「我用的工具」換
+cmds: literal
+tldr: 裝好後按 Option+Enter 送出，/poteto-mode 每輪都生效。
+description: pstack 本來就是為 Cursor 寫的。一條指令安裝、讓 /poteto-mode 每輪都生效、用 /loop 長時間跑、幾個 AI 同時做事，以及哪些要另外裝。
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Cmd from "../../../components/Cmd.astro";
+import ToolPick from "../../../components/ToolPick.astro";
+
+## 一條指令裝好
+
+在 Cursor 的對話框裡輸入：
+
+<Cmd c="/add-plugin pstack" />
+
+從側邊欄的 Customize 裡裝也一樣。再選模型：
+
+<Cmd c="/setup-pstack" />
+
+它會問你<Term k="推理预算" text="推理預算" />（讓模型想多久），給每個<Term k="模型角色" text="模型角色" />配一個模型，寫進 `~/.cursor/rules/pstack-models.mdc`。
+
+<Callout type="tip" title="跑完 setup，開一個新對話">
+<u>這個設定只對新對話生效</u>。在舊對話裡接著做，用的還是預設模型。
+</Callout>
+
+網站上的指令預設按 Claude Code 外掛版寫，前面帶 `pstack:`，Cursor 裡不用。在這裡選 Cursor，全站的指令就會換成 Cursor 的寫法，複製就能用：
+
+<ToolPick />
+
+## 從 / 選單選 /poteto-mode
+
+先在對話框打 `/`，從選單裡選中 `/poteto-mode`，再寫任務：
+
+<Copy id="cursor-first" title="第一個任務" code="/poteto-mode 給這個指令加一個 --json 參數。原來的文字輸出要和現在逐字一樣。兩種輸出都驗證一下。" />
+
+送出時按哪個鍵，結果不一樣：
+
+- **Enter**：只管這一則訊息。聊幾輪，它就失效了。
+- **Option+Enter（Mac）或 Alt+Enter（Windows）**：<mark>變成 <Term k="Custom Mode" text="Custom Mode" />，之後每一輪都生效</mark>，直到你退出這個模式。
+
+開了 Custom Mode，後面說「do it」「continue」就夠了。
+
+做完一件事要換下一件，開頭先說「new task」。不說的話，它會把新問題當成上一件事的下一步。
+
+## 睡覺前交給它：/loop
+
+`/loop` 是 Cursor 內建的指令，讓 AI 隔一會兒醒來檢查做完沒有。要給它一個能判斷過沒過的完成條件：
+
+<Copy id="cursor-loop" title="睡前交代" code={`/poteto-mode 我去睡了。在一個新的 worktree 裡（從 <你的基礎分支> 拉出來），把所有呼叫方遷到新的解析器。
+做完的標準：舊呼叫方一個都不剩，所有解析器測試資料都通過，舊 API 刪掉。
+記決策日誌。提交之前不用問我。
+/loop until done。如果幾個小時後真的卡死了，停下來，寫清楚為什麼。`} />
+
+「做 4 小時」不算完成條件。它沒東西可檢查，你醒來只會看到 4 小時的忙碌。更完整的寫法看[放手讓它跑](/zh-hant/guide/7-overnight/)。
+
+## 幾個 AI 同時做事：各用各的地方
+
+幾個 AI 在同一個資料夾裡改程式碼，會互相覆蓋。兩種分開的辦法：
+
+- **雲端：** 在任務前面打 `/in-cloud`。每個 AI 有自己的機器和分支，不碰你的電腦。
+- **本機：** 每個任務開一個自己的 <Term k="worktree" text="worktree" />（同一個儲存庫的另一份工作目錄）。筆電上一次開幾個就夠了。
+
+<Copy id="cursor-wt" code={`/poteto-mode new task. 從 <基礎分支> 拉一個新的 worktree，在那裡把解析器的改動移植過去。`} />
+
+## 有幾樣要另外裝
+
+`/poteto-mode` 有幾步會用到 `cursor-team-kit` 外掛程式。沒裝也能跑，只是那一步做得差一點。想要全套就裝上它，裡面有：
+
+- **`deslop`**：清掉程式碼裡的「AI 味」。
+- **`control-cli`**：操作命令列程式。
+- **`control-ui`**：操作瀏覽器和網頁。
+
+另外，pstack 沒有做計畫的技能，可以配合 Cursor 內建的 Plan Mode。
+
+## 卡住了？
+
+<Q q="/poteto-mode 用了幾輪就失效了。">
+你多半是按 Enter 送出的。重新從選單選它，按 Option+Enter（Windows 是 Alt+Enter）。或者每個新任務都重新打一次 `/poteto-mode`。
+</Q>
+<Q q="改了模型設定，跑起來還是原來的模型。">
+設定只對新對話生效。開一個新對話再試。
+</Q>
+<Q q="幾個 AI 同時做事，把檔案改亂了。">
+給每個任務開自己的 worktree，或者用 `/in-cloud` 交給雲端。
+</Q>
+<Q q="開了 /loop 一晚上，什麼都沒做完。">
+完成條件要能判斷過沒過，比如「這個指令回傳 0」「這些測試全過」。「做到早上」不算。
+</Q>
+<Q q="聽說 pstack 帶了一個叫 benny 的自動化包？">
+有，預設不啟用。它會分類 Slack 裡回報的問題，把確認是 bug 的修好。要啟用，把 Cursor 指到 benny 目錄裡的 `FOR_AGENTS.md`。
+</Q>

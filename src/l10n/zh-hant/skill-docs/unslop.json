@@ -1,0 +1,61 @@
+{
+  "description": "從任何文字裡去掉一看就是 AI 寫的痕跡。",
+  "brief": {
+    "compare": [
+      {
+        "without": "寫只講感覺的句子，放進哪個專案的文件都說得通",
+        "with": "寫出機制或數字，換個專案就不成立的句子才留下"
+      },
+      {
+        "without": "寫「專家認為」，不說是哪位專家",
+        "with": "寫出具體來源，寫不出就刪掉"
+      },
+      {
+        "without": "開頭先誇或附和，結尾問「還需要別的嗎」",
+        "with": "刪掉客套和奉承，直接回答"
+      }
+    ],
+    "intro": "先按下面的套路掃一遍再改寫，意思和語氣不變。規則編號固定，供別的技能引用，刪掉的留空號。清單一行一條，從空 -ing 片語、AI 詞彙、破折號，到客套話、抽象比喻名詞和被動語態。",
+    "sections": []
+  },
+  "lessons": [
+    {
+      "quote": "Rule numbers are stable ids that other skills cite.",
+      "quoteTr": "規則編號是固定的 id，別的技能會引用它們。",
+      "title": "給每條規則編固定的號",
+      "does": "別的技能可以直接說「按第 13 條改」，增刪規則後也不會對錯號。",
+      "why": "編號固定下來，引用就短又準，不會因為清單改動而錯位。",
+      "try": "把團隊的寫作規矩編上號，審查時直接說：「這段違反了第 4 條。」"
+    },
+    {
+      "quote": "Name the actor unless it is unknown or doesn't matter.",
+      "quoteTr": "點出是誰做的，除非不知道是誰，或者是誰無關緊要。",
+      "title": "規則帶上例外",
+      "does": "它把被動句改成寫出動作是誰做的，只有不知道是誰、或是誰無關緊要時才保留被動。",
+      "why": "規則裡直接寫明例外，AI 就不會一刀切，把本該保留的被動句也硬改掉。",
+      "try": "提要求時順手寫出例外：「每段都加小標題，只有一兩句的短段除外。」"
+    },
+    {
+      "quote": "Cut a sentence that could appear unchanged in another project's docs.",
+      "quoteTr": "原封不動放進另一個專案的文件裡也說得通的句子，刪掉。",
+      "title": "用「搬到別處」來測空話",
+      "does": "放到哪個專案都成立的套話會被刪掉，留下的句子都在說這個專案自己。",
+      "why": "「空話」不好判斷，「搬過去還成立嗎」是一個馬上能做的小實驗。",
+      "try": "讓 AI 改簡介時加一句：「換成競品的名字也成立的句子，刪掉。」"
+    },
+    {
+      "quote": "One name per thing. Repeat it.",
+      "quoteTr": "一樣東西只用一個名字。重複用它。",
+      "title": "明說可以重複",
+      "does": "同一樣東西從頭到尾用同一個詞，它不會為了顯得有變化換成同義詞。",
+      "why": "「Repeat it」直接允許重複，AI 就不會把一個東西換著叫，讓讀者以為是好幾樣東西。",
+      "try": "改文案時加一句：「全文統一叫『訂單』，不要換成『單子』『購買紀錄』。」"
+    }
+  ],
+  "blocks": [
+    "# Unslop（去掉 AI 味）",
+    "編輯文字，去掉 AI 的寫作套路。先按下面的套路掃一遍，再改寫。保留原意，貼合原本想要的語氣。",
+    "規則編號是固定的 id，別的技能會引用它們。刪掉的規則會留下一個空號。",
+    "3. 不在句尾掛不添任何事實的「-ing」片語（「highlighting...」「ensuring...」）。\n5. 不寫含糊的出處（「experts believe」）。寫出來源，或者刪掉。\n7. 不用 AI 詞彙：additionally, crucial, delve, enhance, foster, landscape, pivotal, showcase, testament, underscore, vibrant。\n8. 說「is」或「has」，不說「serves as」「stands as」「boasts」「features」。\n9. 不寫「not just X, but Y」。直接說出要點。\n10. 不要硬把想法湊成三個一組。\n11. 一樣東西只用一個名字。重複用它。\n12. 不寫「from X to Y」，除非 X 和 Y 在一個真實的刻度上。\n13. 不用 em dash、en dash，不拿連字號當破折號，也不用括號代替它們。用句號或逗號。\n14. 冒號放在清單或例子前面，絕不放在句子中間當連接詞。\n15. 不要把每個專有名詞或縮寫都標成粗體。\n16. 不用粗體標籤加冒號來重複這一行的內容（「**Performance:** Performance improved...」）。以句號結尾、後面補充了新細節的粗體開頭沒問題。\n17. 標題用句子式大小寫。\n18. 不用裝飾用的 emoji。\n19. 用直引號。\n20. 不用聊天機器人用語（「I hope this helps!」「Let me know if...」）。\n22. 不用誇獎或附和開頭。直接回應。\n23. 刪掉湊字的話。「In order to」改成「to」。刪掉「it is important to note that」。\n24. 含糊的說法最多一處：「may」。\n25. 不寫空泛的結尾。寫出具體的計畫或事實。\n26. 不用抽象的比喻名詞：substrate, wedge, vector, nexus, primitive, harness, surface, scaffolding, paradigm, ratchet, north star, flywheel。用具體的詞。\n27. 說它做什麼，不說它給人什麼感覺。寫出機制或數字。原封不動放進另一個專案的文件裡也說得通的句子，刪掉。\n28. 一句話一個意思。讀者得重讀的句子，拆開。\n29. 用主動語態。點出是誰做的，除非不知道是誰，或者是誰無關緊要。\n30. 刪掉副詞，或者換一個更有力的動詞。給出數字。\n31. 用平常的詞：說「use」，不說「utilize」或「leverage」。\n32. 有字面說法的地方，不用比喻、格言、擬人化的程式碼或比喻性的動詞。\n33. 寫完整的句子，帶上冠詞和動詞。把箭頭和縮寫寫成字。"
+  ]
+}

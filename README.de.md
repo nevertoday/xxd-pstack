@@ -2,7 +2,7 @@
 
 # pstack für Einsteiger
 
-[English](./README.en.md) · [中文](./README.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Español](./README.es.md) · [Português](./README.pt.md) · [Français](./README.fr.md) · **Deutsch** · [Русский](./README.ru.md) · [العربية](./README.ar.md)
+[English](./README.en.md) · [简体中文](./README.md) · [繁體中文](./README.zh-hant.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Español](./README.es.md) · [Português](./README.pt.md) · [Français](./README.fr.md) · **Deutsch** · [Русский](./README.ru.md) · [العربية](./README.ar.md)
 
 ### Die KI sagt „behoben“. Du öffnest es. Immer noch kaputt.
 
@@ -10,14 +10,14 @@
 
 <a href="https://pstack.xiaoxiaodong.ai/de/start/1-why/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/de-1-dark.svg"><img src="assets/doors/de-1.svg" height="92" alt="Noch nie programmiert: 3 Lektionen · 20 Minuten"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/de/guide/0-what/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/de-2-dark.svg"><img src="assets/doors/de-2.svg" height="92" alt="Du programmierst: 9-Schritte-Anleitung"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/de/skills/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/de-3-dark.svg"><img src="assets/doors/de-3.svg" height="92" alt="Prompts lernen: 36 Skills zerlegt"></picture></a>
 
-<sub>Kostenlos · Open Source · 10 Sprachen</sub>
+<sub>Kostenlos · Open Source · 11 Sprachen</sub>
 
 ![Einsteigerkurs](https://img.shields.io/badge/Einsteigerkurs-3_Lektionen-8A9A8C?style=flat-square)
 ![Leitfaden](https://img.shields.io/badge/Leitfaden-9_Schritte-8A9A8C?style=flat-square)
 ![Skills](https://img.shields.io/badge/Skills-36-D7B9C8?style=flat-square)
 ![How-to](https://img.shields.io/badge/How--to-22_Anleitungen-C9A97A?style=flat-square)
 ![Wiki](https://img.shields.io/badge/Wiki-20_Eintr%C3%A4ge-9AA8C4?style=flat-square)
-![Sprachen](https://img.shields.io/badge/Sprachen-10-9AA8C4?style=flat-square)
+![Sprachen](https://img.shields.io/badge/Sprachen-11-9AA8C4?style=flat-square)
 ![Tools](https://img.shields.io/badge/Claude_Code_·_Cursor_·_Codex_·_Antigravity-✓-8A9A8C?style=flat-square)
 
 </div>
@@ -85,7 +85,7 @@ Viele installieren es, probieren es einmal aus, denken „so viel anders ist das
 - **Ihre Antworten lesen lernen**: wo du ihre Zusammenfassung des Auftrags, ihre To-do-Liste und ihre Prüfungen findest, woran du erkennst, ob sie gut gearbeitet hat, und welchen einen Satz du schickst, wenn sie abdriftet.
 - **Prompts schreiben lernen vom Profi**: Lies den vollen Text aller 36 Skills, bei jedem mit ein paar zerlegten Sätzen: was die Zeile bei der KI bewirkt, warum sie so formuliert ist und wie du sie übernimmst.
 - **Einfache Worte**: Jede Seite beginnt mit einem Satz dazu, wobei sie dir hilft, und unbekannte Begriffe erklären sich beim Darüberfahren.
-- **Weltweit lesbar**: die ganze Website gibt es in 10 Sprachen, von der ersten Lektion bis zum vollständigen Text der Skills, du kannst sie also in deiner eigenen lesen.
+- **Weltweit lesbar**: die ganze Website gibt es in 11 Sprachen, von der ersten Lektion bis zum vollständigen Text der Skills, du kannst sie also in deiner eigenen lesen.
 - **Auf dem aktuellen Stand**: geprüft mit der aktuellen pstack-Version; jeder Befehl stimmt mit dem offiziellen Repo überein.
 
 ## 🧭 So arbeitet es
@@ -171,7 +171,7 @@ Hier zahlen sich alle vorherigen Schritte aus: Nur eine KI, die **ihre eigene Ar
 - **[How-to](https://pstack.xiaoxiaodong.ai/de/howto/)**: 22 Anleitungen, je eine Aufgabe
 - **[Wiki](https://pstack.xiaoxiaodong.ai/de/wiki/)**: 20 Begriffe · ein Satz → ein Vergleich → in pstack → häufige Irrtümer; mit Tabellen der 24 Prinzipien und 22 Playbooks
 - **[FAQ](https://pstack.xiaoxiaodong.ai/de/faq/)**: Kostet das Geld? Muss ich Cursor nutzen? Pfuscht es mir im Code herum?
-- **Sprachen**: Die ganze Website · 10 Sprachen: Einsteigerlektionen, ganzer Leitfaden, Skills, How-tos, Wiki und FAQ
+- **Sprachen**: Die ganze Website · 11 Sprachen: Einsteigerlektionen, ganzer Leitfaden, Skills, How-tos, Wiki und FAQ
 
 Mit <kbd>⌘</kbd> <kbd>K</kbd> oben rechts auf jeder Seite durchsuchst du die ganze Website. Im Text markieren **Textmarker** und **dicke Unterstreichung** das Wichtigste, und gepunktet unterstrichene Begriffe zeigen beim Darüberfahren eine Erklärung in einem Satz.
 

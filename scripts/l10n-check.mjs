@@ -25,6 +25,8 @@ import { scan, sig, components, frontmatter } from "./l10n-mdx.mjs";
 
 const HAN = /[㐀-鿿豈-﫿]/g;
 const HAN_RUN = /[㐀-鿿豈-﫿]+/g;
+/** 只有简体中文才用的常见字：繁体页里出现，就是没转干净 */
+const SIMP = /[这们个为时过说还对开关设见现间问题边从进远选连运长门发东车书习买话语请读写觉观让认记许论识译该详试误课调谁资输转软较达适递钟钱错键锁队阶际难顶项顺须预领频颜风飞验应带帮库广异张强录归总惯户护报择损换据无旧显术机权条来极构标样档检历测浏满灯灵热爱状独环电监盘码确离种积稳笔简类纪约级线组细终经结给统继续维编网义联脑节获虽补装规视览计订讨访证评词询贴费赛赞载辑释针闭闲闻阅隐页顾馈马骤图国园围场处备复够头实审导层币师么乐亲仅仓价众优传伤体两严丢临举产亿仪储冲决况净击则刚创删别动务区协单卖压参双变听响员]/g;
 const KANA = /[぀-ヿ]/;
 const SHELL = new Set(["sh", "bash", "shell", "zsh", "console", "powershell", "ps1", "pwsh", "cmd", "bat", "fish"]);
 const FM_LITERAL = ["layout", "step", "slug", "lesson", "cmds"];
@@ -51,6 +53,8 @@ const zhCorpus = () => (ZH ??= [
 const JA_OK = new Set(["基本概念", "検証", "判定条件", "前提条件", "設計", "実装", "完全一致", "修正", "原因特定", "再現", "整理"]);
 function hanProblems(text, en, lang) {
   if (lang === "zh") return [];
+  // 繁体中文：不查「有汉字」，查有没有留着只有简体才用的字（英文原文里本来就有的不算）
+  if (lang === "zh-hant") return [...new Set(String(text).match(SIMP) || [])].filter((c) => !String(en).includes(c));
   const bad = [];
   for (const run of String(text).match(HAN_RUN) || []) {
     if (String(en).includes(run)) continue;
@@ -254,7 +258,7 @@ async function checkPage(R, rel) {
   }
   // 链接里的锚点：构建过（dist 里有目标页）就查目标页有没有这个 id
   for (const l of T.links) {
-    const m = l.url.match(/^\/([a-z]{2})(\/[^#]*)#(.+)$/);
+    const m = l.url.match(/^\/([a-z]{2}(?:-[a-z]+)?)(\/[^#]*)#(.+)$/);
     if (!m || m[1] !== lang) continue;
     const page = join("dist", m[1], m[2], "index.html");
     if (existsSync(page) && !readFileSync(page, "utf8").includes(`id="${m[3]}"`) && !readFileSync(page, "utf8").includes(`id="${decodeURIComponent(m[3])}"`)) R.err(at(l.line), `锚点 #${m[3]} 在 ${m[1]}${m[2]} 里找不到（标题翻译后 id 变了，用那一页标题的新 id）`);

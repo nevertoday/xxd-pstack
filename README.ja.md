@@ -2,7 +2,7 @@
 
 # pstack 入門ガイド
 
-[English](./README.en.md) · [中文](./README.md) · **日本語** · [한국어](./README.ko.md) · [Español](./README.es.md) · [Português](./README.pt.md) · [Français](./README.fr.md) · [Deutsch](./README.de.md) · [Русский](./README.ru.md) · [العربية](./README.ar.md)
+[English](./README.en.md) · [简体中文](./README.md) · [繁體中文](./README.zh-hant.md) · **日本語** · [한국어](./README.ko.md) · [Español](./README.es.md) · [Português](./README.pt.md) · [Français](./README.fr.md) · [Deutsch](./README.de.md) · [Русский](./README.ru.md) · [العربية](./README.ar.md)
 
 ### AI が「直しました」と言う。開いてみると、まだ壊れている。
 
@@ -10,14 +10,14 @@
 
 <a href="https://pstack.xiaoxiaodong.ai/ja/start/1-why/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ja-1-dark.svg"><img src="assets/doors/ja-1.svg" height="92" alt="コードは初めて: 入門 3 レッスン · 20 分"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/ja/guide/0-what/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ja-2-dark.svg"><img src="assets/doors/ja-2.svg" height="92" alt="コードを書く人: 9 ステップの完全ガイド"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/ja/skills/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/ja-3-dark.svg"><img src="assets/doors/ja-3.svg" height="92" alt="プロンプトを学ぶ: 36 スキルを分解"></picture></a>
 
-<sub>無料 · オープンソース · 10 言語</sub>
+<sub>無料 · オープンソース · 11 言語</sub>
 
 ![入門](https://img.shields.io/badge/%E5%85%A5%E9%96%80-3%E3%83%AC%E3%83%83%E3%82%B9%E3%83%B3-8A9A8C?style=flat-square)
 ![ガイド](https://img.shields.io/badge/%E3%82%AC%E3%82%A4%E3%83%89-9%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-8A9A8C?style=flat-square)
 ![スキル](https://img.shields.io/badge/%E3%82%B9%E3%82%AD%E3%83%AB-35%E5%80%8B-D7B9C8?style=flat-square)
 ![How-to](https://img.shields.io/badge/How--to-22%E6%9C%AC-C9A97A?style=flat-square)
 ![Wiki](https://img.shields.io/badge/Wiki-20%E9%A0%85%E7%9B%AE-9AA8C4?style=flat-square)
-![対応言語](https://img.shields.io/badge/%E5%AF%BE%E5%BF%9C%E8%A8%80%E8%AA%9E-10-9AA8C4?style=flat-square)
+![対応言語](https://img.shields.io/badge/%E5%AF%BE%E5%BF%9C%E8%A8%80%E8%AA%9E-11-9AA8C4?style=flat-square)
 ![ツール](https://img.shields.io/badge/Claude_Code_·_Cursor_·_Codex_·_Antigravity-✓-8A9A8C?style=flat-square)
 
 </div>
@@ -85,7 +85,7 @@ poteto は pstack を自分のために作りました。公式ドキュメン�
 - **返事の読み方がわかる**：言い直し、ToDo リスト、確認結果がどこにあるか。うまくやれたかの見分け方。脱線したときに送る一言まで。
 - **プロからプロンプトの書き方を学べる**：36 個のスキルの全文が読め、それぞれ数文を取り出して分解しています。その一文が AI に何をさせるのか、なぜその言い方なのか、どう借りればいいのか。
 - **やさしい言葉**：どのページも最初の一行で、そのページで何ができるかを伝えます。なじみのない用語は、カーソルを乗せると説明が出ます。
-- **世界中で読める**：サイト全体が 10 言語。入門レッスンからスキルの原文まで、自分の言葉で読めます。
+- **世界中で読める**：サイト全体が 11 言語。入門レッスンからスキルの原文まで、自分の言葉で読めます。
 - **いつも最新**：現在の pstack のリリースと照らし合わせて確認しています。コマンドはすべて公式リポジトリどおりです。
 
 ## 🧭 どう動くか
@@ -171,7 +171,7 @@ npx skills add backnotprop/pstack
 - **[How-to](https://pstack.xiaoxiaodong.ai/ja/howto/)**：22 本、一本につき一つのこと
 - **[Wiki](https://pstack.xiaoxiaodong.ai/ja/wiki/)**：20 の概念 · 一言で → たとえると → pstack では → よくある誤解。24 の原則と 22 のプレイブックの対照表つき
 - **[FAQ](https://pstack.xiaoxiaodong.ai/ja/faq/)**：お金はかかる？ Cursor でないとだめ？ コードを勝手に書き換えない？
-- **言語**：サイト全体 · 10 言語。入門レッスン、フルガイド、スキル、How-to、Wiki、FAQ
+- **言語**：サイト全体 · 11 言語。入門レッスン、フルガイド、スキル、How-to、Wiki、FAQ
 
 ページ右上の <kbd>⌘</kbd> <kbd>K</kbd> でサイト全体を検索できます。本文の**蛍光ペン**と**太い下線**は要点で、点線の付いた用語にカーソルを乗せると一行の説明が出ます。
 

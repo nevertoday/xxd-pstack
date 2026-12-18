@@ -339,7 +339,7 @@ def social(lang="zh"):
     hw = sum(35 if ord(c) > 0x2E80 else 14.6 for c in hl) + 10
     b.append(rect(80, 422, hw, 24, "#F2C46B", 0, extra='opacity=".55"'))
     b.append(t(84, 440, hl, 34, INK, 700))
-    b.append(t(84, 512, L("新手入门 3 课 · 完整教程 9 步 · 36 个技能 · 10 种语言", "3 beginner lessons · 9-step guide · 36 skills · 10 languages"), 20, MUTED))
+    b.append(t(84, 512, L("新手入门 3 课 · 完整教程 9 步 · 36 个技能 · 11 种语言", "3 beginner lessons · 9-step guide · 36 skills · 11 languages"), 20, MUTED))
     b.append(t(84, 560, L("pstack.xiaoxiaodong.ai", "pstack.xiaoxiaodong.ai/en"), 24, INK, 600, MONO))
     # 右边：终端卡片（hero 动画的最后一帧）
     x0, y0, ww, wh = 700, 150, 500, 340
@@ -380,6 +380,7 @@ def social(lang="zh"):
 DOORS = {
     "en": [["Never written code", "3 lessons · 20 minutes"], ["You write code", "The 9-step guide"], ["Learn to prompt", "36 skills, taken apart"]],
     "zh": [["没写过代码", "新手入门 3 课 · 20 分钟"], ["会写代码", "9 步完整教程"], ["想学写提示词", "36 个技能拆解"]],
+    "zh-hant": [["沒寫過程式", "新手入門 3 課 · 20 分鐘"], ["會寫程式", "9 步完整教學"], ["想學寫提示詞", "36 個技能拆解"]],
     "ja": [["コードは初めて", "入門 3 レッスン · 20 分"], ["コードを書く人", "9 ステップの完全ガイド"], ["プロンプトを学ぶ", "36 スキルを分解"]],
     "ko": [["코딩은 처음", "입문 3강 · 20분"], ["코드를 쓴다면", "9단계 전체 가이드"], ["프롬프트 배우기", "36개 스킬 해부"]],
     "es": [["Nunca he programado", "3 lecciones · 20 minutos"], ["Sé programar", "Guía de 9 pasos"], ["Aprender a pedir", "36 skills al detalle"]],
@@ -393,6 +394,7 @@ DOORS = {
 DOOR_TEXT_W = {
     "en": [[160, 136], [125, 105], [135, 126]],
     "zh": [[90, 137], [72, 77], [108, 85]],
+    "zh-hant": [[90, 137], [72, 77], [108, 85]],
     "ja": [[126, 137], [126, 194], [144, 150]],
     "ko": [[83, 84], [98, 127], [114, 113]],
     "es": [[187, 148], [115, 147], [142, 158]],

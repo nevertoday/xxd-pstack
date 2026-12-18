@@ -1,0 +1,94 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: codex
+time: 裝好 5 分鐘，讀完 6 分鐘
+for: 用 Codex、OpenCode、Pi 或其他支援 Agent Skills 的工具
+step: 1
+# 這一篇的指令都是 Codex 的寫法，不跟著「我用的工具」換
+cmds: literal
+tldr: 一條指令裝好，跑一次 setup 選模型，用 $poteto-mode 開工。
+description: 用 npx skills 把 pstack 裝進 Codex 和其他工具：要什麼 Node.js、裝到專案還是全域、技能和模型設定放在哪，以及工具缺功能時會怎樣。
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Cmd from "../../../components/Cmd.astro";
+import ToolPick from "../../../components/ToolPick.astro";
+
+## 一條指令安裝
+
+pstack 的每個技能是一份 `SKILL.md`，用的是通用的 <Term k="Agent Skill" text="Agent Skill" /> 格式，不用 Cursor 也能裝。在終端機裡輸入：
+
+<Cmd c="npx skills add backnotprop/pstack" />
+
+要 Node.js 22.20 或更新的版本。不確定就先跑 `node -v`。
+
+勾好技能，再選裝進哪些工具。不知道勾哪些，就全選。只要幾個，看[只裝幾個技能](/zh-hant/howto/pick-skills/)。
+
+<Callout type="tip" title="裝到所有專案">
+<p>預設只裝進目前的專案資料夾。想讓所有專案都能用，加 <code>-g</code>：</p>
+<p><Cmd c="npx skills add backnotprop/pstack -g" /></p>
+</Callout>
+
+## 看看裝到了哪裡
+
+去對應的資料夾裡，看有沒有 `poteto-mode` 這樣的子資料夾：
+
+| 工具 | 目前專案 | 所有專案（-g） |
+| --- | --- | --- |
+| Codex 等 | `.agents/skills/` | `~/.agents/skills/` |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| Pi | `.pi/skills/` | `~/.pi/agent/skills/` |
+| Cursor | `.cursor/skills/` | `~/.cursor/skills/` |
+
+Codex 還會讀 `~/.codex/skills/`。
+
+<mark>技能不會自己啟動</mark>。除了 `setup-pstack`，都要你點名才執行。
+
+## 選模型
+
+裝完先跑一次 `setup-pstack`。它會列出你能用的模型，問你<Term k="推理预算" text="推理預算" />（讓模型想多久），然後寫一個檔案：
+
+<Copy id="codex-file" title="設定檔案的位置" code="~/.agents/pstack-models.md" />
+
+技能挑模型時會自己去讀它，不用重開對話。
+
+<Callout type="warn" title="一定要跑一次 setup">
+pstack 的預設模型名是依 Cursor 寫的。你的工具裡沒有這個名字，它會換成最接近的；實在沒有，就用你目前對話的模型，並說一聲。跑一次 setup，每個角色都會換成你真的有的模型。
+</Callout>
+
+## 第一個任務
+
+Codex 裡用 `$` 加技能名來點名，例如 `$poteto-mode`。網站上的指令預設依 Claude Code 寫（`/pstack:poteto-mode`），在這裡選 Codex，全站的指令都會換成 `$` 的寫法：
+
+<ToolPick />
+
+第一個任務這樣送出：
+
+<Copy id="codex-first" title="Codex 裡用 $ 點名技能" code="$poteto-mode 給這個指令加一個 --json 參數。原來的文字輸出要和現在逐字一樣。兩種輸出都驗證一下。" />
+
+也可以說「用 poteto-mode 技能做這件事」。其他工具換成它們的寫法就行。怎麼寫好這句話，看[第一個任務](/zh-hant/guide/3-first-task/)。
+
+## 你的工具缺的，它會自己補
+
+技能裡寫的是 Cursor 的叫法，AI 會自己換算。你會注意到的幾處：
+
+- **沒有派幫手的功能**（<Term k="子代理" text="子代理" />）：本該分頭做的步驟，它一件一件排隊做，慢一些。
+- **沒有提問工具**：它在聊天裡列出帶編號的選項。
+- **沒有 `/loop`**：它用一個定時等待的指令，隔一會兒再檢查。
+- **沒有 Custom Mode**：那是 Cursor 才有的。每個新任務開頭都寫上 `poteto-mode`。
+
+`deslop`、`control-cli`、`control-ui` 是 Cursor 另一個外掛程式裡的。沒有它們，AI 會改用你手上的工具，例如 Playwright、tmux。
+
+## 卡住了？
+
+<Q q="npx skills 報錯，跑不起來。">
+先跑 `node -v`。低於 22.20 就升級 Node.js 再試。
+</Q>
+<Q q="在另一個專案裡找不到 pstack 的技能。">
+<u>預設只裝進當時所在的那個專案</u>。在新專案裡再跑一次，或者加 `-g` 裝到所有專案。
+</Q>
+<Q q="改了模型設定，好像沒生效。">
+打開 `~/.agents/pstack-models.md`，看那一行是不是你選的模型。再看這個名字在你的工具裡有沒有：沒有的話，它會換成最接近的，並在回覆裡說一聲。
+</Q>

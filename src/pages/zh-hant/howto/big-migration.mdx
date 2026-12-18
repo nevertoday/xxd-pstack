@@ -1,0 +1,110 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: big-migration
+time: 睡前寫 5 分鐘，早上看 15 分鐘
+for: 有一個又大又機械的遷移，想讓 AI 跑一晚上，第二天早上放心驗收
+step: 7
+tldr: 睡前寫清能判斷對錯的完成條件，讓它跑一夜，早上看證據驗收。
+description: 睡前交代一次大遷移：寫清目標和能判斷對錯的完成條件，在新 worktree 裡跑，記決策日誌，/loop 到做完，第二天用 /show-me-your-work 檢查。
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+
+## 先照抄一個
+
+<Copy id="mig-contract" title="睡前交代" code={`/poteto-mode 我去睡了。在一個從 <base> 拉出來的新 worktree 裡，把所有呼叫方遷到新的解析器。
+完成的標準：舊呼叫方為零，所有解析器測試案例通過，舊介面刪掉。
+記決策日誌。提交之前不用問我。
+/loop until done。如果幾個小時後真的卡死了，就停下來，把原因寫清楚。`} />
+
+英文原版：
+
+<Copy id="mig-contract-en" title="英文原版" code={`/poteto-mode im going to bed. migrate every caller to the new parser in a fresh worktree off <base>.
+done means zero old callers, all parser fixtures pass, old api deleted.
+keep a decision log. don't ask me before committing.
+/loop until done. if you're truly stuck after a few hours, stop and write up why.`} />
+
+## 每一行管什麼
+
+- **「我去睡了」**：這次別停下來問你，一直做下去。
+- **「完成的標準」**：每一輪都能跑一遍的檢查。
+- **「新 worktree」**：一個單獨的工作區（<Term k="worktree" text="worktree" />），和你開著的其他工作互不干擾。
+- **「提交之前不用問我」**：提前回答它本來會停下來問的問題。
+- **`/loop until done`**：讓它反覆回來檢查完成條件。`/loop` 是 Cursor 和 Claude Code 內建的指令，不是 pstack 的。
+- **退路**：真卡死了就停下來寫清原因，別硬撐一整夜。
+
+<Callout type="no" title="時長不是完成條件">
+「在這上面做 4 個小時」沒法檢查。給 <code>/loop</code> 一個能判斷對錯的條件。
+</Callout>
+
+## Chrome 外掛程式的例子
+
+幾十個檔案直接呼叫 `chrome.storage.sync`。你寫好了新的 `settings` 模組，想把呼叫都遷過去，再刪掉舊的 `getPref`。
+
+<Copy id="mig-ext" title="Chrome 外掛程式的例子" code={`/poteto-mode 我去睡了。在一個從 main 拉出來的新 worktree 裡，把所有直接呼叫 chrome.storage.sync 的地方遷到新的 settings 模組。
+完成的標準：
+1. grep -rn "chrome.storage.sync" src/ 只剩 settings 模組裡的那一處；
+2. npm test 全部通過；
+3. getPref 函式和它的測試已經刪掉；
+4. 用一個裝過舊版本的測試 profile 打開選項頁，所有設定讀出來和遷移前一樣，截圖給我。
+行為保持完全一致，遷移途中發現的 bug 記下來，不要順手修。
+記決策日誌。提交之前不用問我。
+/loop until done。如果真的卡死了，就停下來寫清楚原因。`} />
+
+- **四條完成標準**：一條 grep、一次測試、兩個名字還在不在、一張截圖。每條都能判斷對錯，早上你只看這四樣。
+- **「發現的 bug 不要順手修」**：遷移前後才能直接對比。
+
+## 放手之前，先確認它能自己檢查
+
+<mark>讓它整晚自己跑，前提是它能自己檢查自己的工作。</mark>不然它只會更快地堆出沒人查過的程式碼。四條都滿足再放手：
+
+1. **你做過一次。** 親手做過，或看著 AI 做過，知道做好是什麼樣。
+2. **工具它都有。** 你會用的<Term k="验证技能" text="驗證技能" />、profiler、日誌。
+3. **每一步都會自證。** 不達標時它能停下來。
+4. **常犯的錯已經補上。** 你讀過它的對話紀錄，把反覆出的錯做成了檢查。
+
+沒滿足的話，就開著它跑，你在旁邊看。
+
+## 早上起來看哪裡
+
+<Copy id="mig-audit" title="早上審查" code="/show-me-your-work 告訴我你昨晚做了什麼" />
+
+**先讀回覆最後的 Attention（需要注意）。** 用另一家公司模型的幫手 AI 會先讀一遍日誌。Attention 列出值得細看的地方，比如證據弱的決定。順著它指的那幾行去查就行。
+
+<Term k="决策日志" text="決策日誌" />預設在工作目錄的 `decisions.tsv`，不提交進儲存庫。每行一個決定，帶理由和證據。
+
+只想快速知道進度？在跑任務的那個對話裡打 `/ketchup`。它只看不改，告訴你變了什麼、有哪些事等你拍板。
+
+## 想中途停下
+
+要闔上電腦或重啟編輯器，就明確說「暫停」或「我要下線了」。它會把沒提交的改動提交成一個 `wip:` 提交，再寫一份續做筆記。之後開一個新對話讓它接手，它會從筆記接著做。
+
+「繼續」「keep going」不會讓它暫停。
+
+## 一晚上不止一件事
+
+手上是一串不相干的改動，有兩種<Term k="剧本" text="劇本" />：
+
+- **Autopilot-stack：不合併。** 早上你看到驗證過的 PR，自己決定合不合。
+- **Autopilot-full：會合併。** 每個 PR 要另一個幫手驗證過才合。
+
+要跑好幾天的大專案沒有專門的劇本。`/poteto-mode` 會轉給 `/figure-it-out`，給它現場設計一套做法。
+
+拿不準就選 Autopilot-stack，合併前還有你這一關。
+
+## 卡住了？
+
+<Q q="早上它說「做完了」，我不確定。">
+別信總結，看證據。把完成條件裡的檢查自己再跑一遍，比如那條 grep 和那次測試。再讀 <code>/show-me-your-work</code> 回覆裡的 Attention。
+</Q>
+<Q q="它半夜停下來問我問題，白等了一晚。">
+交代裡缺了提前給的許可。下次寫上「我去睡了」和「提交之前不用問我」。
+</Q>
+<Q q="它把完成條件改寬鬆了，然後宣布完成。">
+它不該這樣做。回它：「完成條件不變，原來的四條逐條跑給我看。」
+</Q>
+<Q q="我說了「繼續」，它卻做了個暫停提交。">
+不應該發生。回它一句：「我沒讓你暫停，接著做。」
+</Q>

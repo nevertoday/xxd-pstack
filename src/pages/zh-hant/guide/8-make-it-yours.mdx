@@ -1,0 +1,85 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 8
+need: 用 pstack 做過幾個真實任務
+tldr: 用原則名一句話糾正它；同一個錯出現兩次，就用 /correct 從儲存庫裡堵住。
+description: 用原則名一句話糾偏；/reflect 記下一次的教訓；/correct 堵住反覆出的錯；/no-prose 清掉沒用的說明；/automate-me 做出你自己的模式；改技能先評測。
+---
+import Callout from "../../../components/Callout.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Term from "../../../components/Term.astro";
+import Copy from "../../../components/Copy.astro";
+import Q from "../../../components/Q.astro";
+import Fig from "../../../components/Fig.astro";
+
+## 從小處開始
+
+第一天不需要很多技能。<mark><strong>正常寫提示詞，看它在哪裡出錯。同一個錯出現第二次，再加一個技能或檢查。</strong></mark>
+
+## 一句話糾正它：說原則名
+
+pstack 有 24 條<Term k="原则" text="原則" />，每條都有英文名。比如「先刪再加」叫 `subtract before you add`。這是 pstack 認識的名字，原樣打出來它就懂。
+
+- **編譯通過就說成功了**：「拿真實結果證明」。回 `apply prove it works. 跑一遍真實的匯入流程，給我看寫進去的紀錄。`
+- **出錯之後補個判斷，就說修好了**：「找真正的原因」。回 `fix root causes. 找到它第一次出錯的地方。`
+- **同一個修法失敗兩次還在試**：「質疑前提」。回 `attack the premise. 把這幾次修復共同的前提寫下來，直接驗證它。`
+- **想在三個舊轉接器上再加一個**：「先刪再加」。回 `subtract before you add. 先刪掉過時的轉接器，再設計剩下的。`
+
+它應該說出這條原則改了哪個決定。全部原則見 [24 條原則](/zh-hant/wiki/principles/)，更多句子見[跑偏了，一句話拉回來](/zh-hant/howto/steer/)。
+
+## 這次走了彎路：/reflect
+
+<Copy id="reflect" code="/reflect 這次太慢了。把學到的記下來，下次別再重複。" />
+
+**你會得到**：一份改進建議，分成「採納」「拒絕」「待定」。<strong>你批准了它才改技能。</strong> 只批准會改變以後做法的那些。
+
+## 同一個錯一再出現：/correct
+
+<Copy id="correct" code="/correct AI 老是繞過 repository 層，直接呼叫資料庫用戶端" />
+
+**你會得到**：它翻最近的提交和審查意見，把錯歸成幾類，每類一個提交。它會挑最牢的辦法堵住：
+
+<Fig id="g8-guard" />
+
+只打 `/correct` 不帶參數，它會自己從歷史裡找。
+
+`/reflect` 改的是技能，`/correct` 改的是你的儲存庫。
+
+## 寫給 AI 的說明越堆越長：/no-prose
+
+<Copy id="no-prose" code="/no-prose CLAUDE.md 和 .claude/ 下的規則" />
+
+**你會得到**：它把每條說明分成三類。重複程式碼的直接刪；能寫成檢查的改成 lint 或測試，確認會報錯後刪掉原文；剩下的做對照試驗，沒幫上忙的也刪掉。最後給你看刪之前和刪之後各有多長。
+
+`/correct` 從反覆出的錯入手，`/no-prose` 從現有的說明檔案入手。
+
+## 做一套你自己的模式：/automate-me
+
+<Copy id="automate" code="/automate-me" />
+
+**你會得到**：它讀你在這個專案裡的對話，找出你的習慣，跟你確認後寫一個 `<你的名字>-mode` 技能，開 PR 給你審。
+
+習慣變了就再跑一次：「/automate-me 用上次改動之後的所有紀錄更新我的模式技能。」
+
+## 改技能之前，先評測
+
+<Copy id="eval" code="/poteto-mode 更新審查技能，讓它能發現漏掉的資料庫遷移，並對這個改動做一次評測。" />
+
+**你會得到**：它先寫下怎麼算改好了。改過的技能和沒改的原版做同一批任務，做題的 AI 不知道自己在被測。能用指令判斷的就用指令判，判不了的交給另一家公司的模型盲評。最後它給出結論：採用、刪減，還是放棄。每份結果你也自己看一遍。
+
+<Callout type="warn" title="別在任務中途改技能">
+技能表現不好，先記下來，之後單獨開一個 PR 去修。夾在功能改動裡，審的人看不見。
+</Callout>
+
+想看別人用下來的心得和踩過的坑，看[用過的人怎麼說](/zh-hant/howto/field-notes/)。
+
+## 卡住了？
+
+<Q q="/automate-me 說找不到足夠的紀錄。">
+<p>它只讀目前專案的對話。先在這裡正常用一段時間再跑。</p>
+</Q>
+<Q q="我想自己從頭寫一個技能。">
+<p>說 <code>/poteto-mode 寫一個技能，用來驗證這個儲存庫裡的資料庫遷移</code>。它會檢查格式和連結，再開 PR。</p>
+</Q>
+
+<Checkpoint id="s8" items={["我記住了兩三個最常用的原則名，比如 prove it works、fix root causes", "同一個錯出現第二次，我會用 /correct 堵住它", "改技能放在單獨的 PR 裡，並且先評測"]} />

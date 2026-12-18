@@ -1,0 +1,96 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: steer
+time: 一句話的事
+for: AI 做著做著跑偏了，想把它拉回來，又不想寫一大段
+step: 8
+tldr: 它跑偏時回一句：說出你要什麼，帶上 pstack 認識的原則名，再要它貼出真實結果。
+description: 一句話把跑偏的 AI 拉回來：原則名、/bro、/unslop、new task；「它在做什麼 → 你回哪句」的對照；怎麼看出它真的照做了。
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Fig from "../../../components/Fig.astro";
+
+## 先照抄一個
+
+它說「完成了」，其實只是編譯通過。你回：
+
+<Copy id="s-prove" code="apply prove it works. 跑真實的匯入流程，把寫進去的紀錄給我看。" />
+
+`prove it works` 的意思是「證明它真的能用」。這是 pstack 的一條<Term k="原则" text="原則" />（一條寫好的做事規矩）的名字。`/poteto-mode` 開工前讀過所有原則，所以原樣打出這個名字，它就知道是哪一條。
+
+後半句用中文寫這次要什麼。<mark>一個名字比一段話指得更準。</mark>不用背，跑偏時回來查這頁。
+
+<Fig id="h-steer" />
+
+## 另外三種拉法
+
+**它做了你沒讓它做的事**，重申目標：
+
+<Copy id="s-goal" code="我說的目標是重現。我沒讓你修。" />
+
+**回覆看不懂，或者 AI 味太重：**
+
+<Copy id="s-bro" code="/bro" />
+
+<Copy id="s-unslop" code="/unslop that, no emdashes" />
+
+`/bro` 把上一條用大白話重說。`/unslop that` 去掉剛才那段的 AI 味，`no emdashes` 是「不要破折號」。
+
+**換了一件事**，先說 new task：
+
+<Copy id="s-new" code="/poteto-mode new task. 查一下為什麼登出之後快取還在。先別改任何程式碼。" />
+
+不說的話，它會把新問題當成上一件事的下一步。
+
+## 它在做什麼，你回哪句
+
+先寫意思，再寫要原樣打的名字：
+
+- **build 過了就說完成** → 證明它真的能用：`apply prove it works.` 跑真實指令，給我看真實輸出。
+- **在出問題之後的地方加個 if 就說修好了** → 找真正的原因：`fix root causes.` 找到它第一次出錯的地方。
+- **在三個舊轉接器上再疊一個新的** → 先刪再加：`subtract before you add.` 先刪掉過時的。
+- **同一個檢查修了幾次還不過** → 質疑前提：`attack the premise.` 寫下這幾次共同的假設，先測它。
+- **幾十處一樣的改動在一處處手改** → 做個工具：`build the lever.` 寫個腳本來改，我要能重跑。
+- **遷移時給舊介面留相容層** → 遷完就刪：`migrate callers then delete legacy apis.`
+- **測試在檢查內部呼叫了哪個函式** → 測行為：`test behavior not implementation.` 檢查使用者能看到的結果。
+- **一件能撤回的小事也停下來問你** → 別等我：`never block on the human.` 先做，做完給我看。
+- **第一個設計就直接開寫** → 多試幾種：`exhaust the design space.` 先做兩三個原型比一比。
+
+全部 24 條看[原則](/zh-hant/wiki/principles/)。
+
+## 它要說出改了哪個決定
+
+光念名字不算數。用了哪條原則，它要說出因此改了什麼。
+
+<Copy id="s-good" title="像樣的回覆" code="按 subtract before you add，先刪掉了兩個已經沒人呼叫的轉接器，新的那個就不用再相容它們，介面少了一半。" />
+
+<Copy id="s-bad" title="只念了名字" code="已遵循 prove it works 原則，功能正常。" />
+
+第二種只有名字，沒有決定，也沒有證據。追一句：
+
+<Copy id="s-push" code="你說用了 prove it works。具體是哪個指令、哪個輸出證明的？貼出來。" />
+
+## 同一個毛病又出現了
+
+在聊天裡糾正，只管這一次。第二次出現，就用 `/correct` 改儲存庫本身：
+
+<Copy id="s-correct" code="/correct AI 老是繞過 repository 層直接呼叫資料庫用戶端。" />
+
+它會加一條檢查、型別或測試，讓以後的 AI 想犯都犯不了。更多做法看[用熟以後](/zh-hant/guide/8-make-it-yours/)。
+
+## 卡住了？
+
+<Q q="我說了原則名，它好像沒反應。">
+按 Enter 發的 `/poteto-mode`，幾輪之後就失效了。重新打一次，或者在 Cursor 裡用 Option+Enter（Windows 是 Alt+Enter）讓它一直生效。
+</Q>
+<Q q="原則名記不住怎麼辦？">
+不用背。直接用中文說你要什麼也行，比如「別在後面加判斷，找到真正的原因」。原則名只是更短、更準。
+</Q>
+<Q q="拉回來了，過一會兒又跑偏。">
+先看是不是換了事沒說 `new task`。同一個毛病反覆出現，就用 `/correct`。
+</Q>
+<Q q="它只讀了程式碼，就說沒問題了。">
+回它：「be empirical. 跑一遍，給我看實際的輸出。」empirical 意思是「拿實際結果說話」，是普通英文，不是 pstack 的原則名。作者說，在提示詞裡加上這個詞有點像作弊碼（<a href="https://x.com/poteto/status/2127183911050690606">原貼文</a>）。也可以寫 prove empirically。
+</Q>

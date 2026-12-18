@@ -1,0 +1,93 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: field-notes
+time: 讀 8 分鐘
+for: 已經用過幾次，想看看別人怎麼用、踩過什麼坑
+step: 8
+tldr: 從十幾篇別人的實測、作者的演講和對談裡挑出的用法：每條都能照抄，附出處。
+description: 別人用 pstack 的心得：幾個人不約而同說到的事；故意弄壞測試、按方面分頭驗證、找方案的共同遺漏、壞毛病先記帳；別人踩過的坑；值得看的文章、影片和演講。
+---
+import Callout from "../../../components/Callout.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+
+這頁是別人的經驗，不是 pstack 的說明書。我們讀了十幾篇實測、作者的演講和對談，挑出現在還能用的。每條後面都有出處，想看原文可以點進去。
+
+## 先照抄一個
+
+AI 給你加了個新測試，說「測試通過」。你回：
+
+<Copy id="fn-break" code="新加的這個測試，先把功能故意改壞，跑一次，確認它會失敗。再改回來跑一次。兩次的輸出都貼給我。" />
+
+一個從沒失敗過的測試，可能根本不會失敗。有人這樣一試，就發現 AI 寫的測試怎麼改都是綠的。出自 [productize.life 的實測](https://productize.life/blog/pstack-skills/en)。
+
+## 幾個人不約而同說到的
+
+- **小改動別開 `/poteto-mode`。** 有人拿同一個小應用程式比過：不用它半小時，用了一小時，但用了的那份更紮實（[Rob Shocks 的對比](https://the-agent-daily.org/agentnews-experimental/deep-dives/pstack-is-agent-overkill-use-it-anyway)）。改文案、調樣式，直接說就行。
+- **先讓一個 AI 靠得住，再開很多個。** 作者的說法是先往深裡用，再往寬裡鋪。驗證沒做好就並行，只會更快地產出要返工的程式碼（[How I Use Cursor](https://x.com/poteto/article/2058975157503570132)）。
+- **技能是建議，不是鎖。** AI 可能漏讀、跳步。真要攔住的事，交給權限設定和檢查腳本（[productize.life](https://productize.life/blog/pstack-skills/en)、[justmao](https://justmao.com/en/posts/pstack-install-routing/)）。
+- **同一個錯第二次出現，就改成檢查。** 作者團隊把 AI 老犯的錯寫成 lint 規則，而不是往規則檔案裡再加一句話（[作者的演講](https://www.youtube.com/watch?v=O_zcc6Xl12g)）。本站的做法在[用熟以後](/zh-hant/guide/8-make-it-yours/)。
+- **錢大多花在驗證上，這是對的。** 作者說自己大部分 token 都用在驗證上（同一場演講）。省錢先從別的地方省。
+
+## 值得抄的用法
+
+**交接分四項，沒查的不算通過。** 有人在 Claude Code 裡做完一個表單，每次都按這四項交接（[五里墩茶社](https://www.bilibili.com/video/BV1LLWY6yEch/)）：
+
+<Copy id="fn-handoff" code="做完按四項交給我：改了什麼；驗證了什麼；證據在哪（指令輸出、截圖路徑）；哪些沒查。沒查的單獨列出來，不要寫成通過。" />
+
+**驗證按方面分頭查。** 不按功能拆，按「看哪方面」拆，每個幫手 AI 管一方面（[五里墩茶社](https://www.bilibili.com/video/BV1WGsi6MEJm/)）：
+
+<Copy id="fn-swarm" code="/swarm 分三路驗證這個表單：一路走完整的填寫和送出，一路只用鍵盤操作，一路在 375px 寬的螢幕上看。每一路寫清楚查了什麼、用什麼查的。最後你自己再把送出那一步跑一遍。" />
+
+**幾個方案比完，再找共同的遺漏。** 幾份方案都沒想到的地方，評分時最容易漏掉（[五里墩茶社](https://www.bilibili.com/video/BV1xfsM6wE39/)）：
+
+<Copy id="fn-gap" code="這幾個方案有沒有都沒考慮到的情況？列出來，再說哪一個補起來最容易。" />
+
+**動手前，先看公開介面。** 有人修一個線上 bug，讓 `/architect` 寫實作之前先停下來（[azukiazusa](https://azukiazusa.dev/en/blog/pstack-agent-skills/)）：
+
+<Copy id="fn-api" code="/architect 標籤頁偶爾報 500，先找到真正的原因。寫實作之前停下，把新加或改動的公開函式給我看，我確認了再寫。" />
+
+**壞毛病先記帳，攢幾天一起看。** 作者讓 AI 發現問題先別修，記進一個檔案。過幾天一起看，找它們共同的原因（[和 Matt Pocock 的對談](https://www.youtube.com/watch?v=MN9dGgmLyso)）：
+
+<Copy id="fn-ledger" code="以後你看到元件裡有直接請求介面的寫法，先別改，追加到 docs/bad-patterns.md：哪個檔案、哪一行、什麼樣。我每週看一次。" />
+
+**第一份手做，剩下的交給腳本。** 作者遷移樣式時，先自己遷好一個元件，再讓 AI 寫腳本遷剩下的，並且每天只遷一小塊（[Loops You Can Trust](https://x.com/poteto/article/2069824386283319343)）。`build the lever` 是 pstack 認識的原則名，意思是「做個工具來做」：
+
+<Copy id="fn-lever" code="apply build the lever. Button 我已經手動遷好了，照它寫一個腳本遷剩下的元件，再寫一個檢查：遷移前後淺色、深色截圖要一樣。一次只遷一個元件。" />
+
+## 別人踩過的坑
+
+- **一週的額度，一天就用完了。** `/setup-pstack` 的預算只管每一步「想多久」，不管總共花多少。小事別加 `/poteto-mode`，其他省錢辦法看[控制花費](/zh-hant/howto/cost/)。
+- **「幾個模型評過」，其實是同一個。** 在 Claude Code 裡，Gemini 那個席位會換成目前對話的模型（[productize.life](https://productize.life/blog/pstack-skills/en)）。想知道真相，就問它：
+
+<Copy id="fn-who" code="剛才每個評審是哪個模型跑的？逐個列出來。" />
+
+- **待辦一長串，原來的目標找不到了。** 一次只交代一件事。換事先說 `new task`，跑偏了看[一句話拉回來](/zh-hant/howto/steer/)。
+
+<Callout type="warn" title="網路上的數字和指令，很多是舊版的">
+pstack 更新很快。文章裡的「23 套劇本」「51 個技能」、`/orchestrate`、`unlimited` 預算、`with checkpoint`，<u>現在都沒有了</u>。指令以本站為準，本站核對到 0.15.51。
+</Callout>
+
+## 想多看一點
+
+- **[All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g)**：作者 2026 年 11 月的演講，英文，16 分鐘。最新也最短，講力氣先花在哪。
+- **[Matt Pocock 和作者的對談](https://www.youtube.com/watch?v=MN9dGgmLyso)**：英文直播，65 分鐘。作者一天裡怎麼安排 AI，夜裡放手、早上看提交紀錄。
+- **[Loops You Can Trust](https://x.com/poteto/article/2069824386283319343)**：作者的長文，講為什麼先驗證，和一次大遷移的教訓。
+- **[作者的「先從驗證開始」](https://x.com/poteto/status/2109436202554372476)**：一則貼文。還沒給專案配驗證技能的，先讀這則。
+- **[productize.life 的實測](https://productize.life/blog/pstack-skills/en)**：英文。最老實的一篇，寫了哪些有用、哪些沒用。
+- **[What is poteto-mode](https://flaviocopes.com/poteto-mode/)**：Flavio Copes，英文。提示詞的例子寫得最清楚。
+- **[azukiazusa 的修 bug 實錄](https://azukiazusa.dev/en/blog/pstack-agent-skills/)**：英文。一個線上 bug 從報錯到修好的全過程。
+- **[五里墩茶社的實測影片](https://www.bilibili.com/video/BV1LLWY6yEch/)**：中文，B 站。在 Claude Code 裡實測，也說清了哪些沒測到。
+- **[跟著土豆姐學 AI 編程，11 個值得收藏的 Agent 實戰技巧](https://x.com/meow2149/status/2131425675798270280)**：meow 整理，中文。作者在 X 上 11 條心得的轉述，本站用到的幾條都附了原貼文。
+
+## 卡住了？
+
+<Q q="文章裡的指令，我這裡打不出來。">
+<p>多半是舊版的指令，現在改名或刪掉了。先按<a href="/zh-hant/howto/update-remove/">更新、檢視、解除安裝</a>升到最新，再問 <code>/poteto-help</code>，它會告訴你現在該用哪個。</p>
+</Q>
+<Q q="作者說一個月幾千個 PR，我也能做到嗎？">
+<p>那是作者自己報的數字。作者在演講裡說，花了大約半年先把驗證搭好，才敢讓 AI 這樣跑。先從一個任務、一個能自己檢查的 AI 開始。</p>
+</Q>
+<Q q="我也寫了一篇使用心得。">
+<p>歡迎到<a href="https://github.com/nevertoday/xxd-pstack/issues">本站的 GitHub</a> 提給我們。只要是現在還成立的用法，我們會補進這頁，並註明出處。</p>
+</Q>

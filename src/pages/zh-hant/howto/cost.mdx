@@ -1,0 +1,89 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: cost
+time: 讀 5 分鐘，改設定 5 分鐘
+for: 覺得 pstack 太費 token、想省點錢
+step: 2
+tldr: 小事直接說；大事讓主對話用強模型、寫程式用便宜模型，或者降一檔預算。
+description: pstack 的錢花在哪；小事別開 /poteto-mode；主對話用強模型、寫程式用便宜模型；三檔預算；縮小審查小組；auto 和 inherit-parent 是什麼意思。
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Cmd from "../../../components/Cmd.astro";
+import Fig from "../../../components/Fig.astro";
+
+## 錢花在哪了
+
+同一件事，用 `/poteto-mode` 做要多花不少 <Term k="token" text="token" />（AI 的額度）。多在三處：
+
+- **派出去的幫手 AI。** 讀程式碼、寫程式碼會分給幾個<Term k="子代理" text="子代理" />，每個都單獨花錢。
+- **審查小組。** `arena`、`interrogate` 會讓幾個模型各做一遍。預設三個，就是三份錢。
+- **想得久。** 預設檔位 `xhigh`，想得越久越貴。
+
+這些錢換來的是檢查和第二意見。下面幾招少花一點，又不丟掉它們。
+
+## 小事別開 /poteto-mode
+
+改錯別字、調顏色、加一行日誌，一眼能看出對不對，直接說就行。
+
+- **只想問怎麼做**：用 `/poteto-help`。它只回答，不動手。
+- **沒看懂程式碼**：先問 `/how`，比改錯了再重做便宜。
+
+## 主對話用強的，寫程式用便宜的
+
+<mark>你直接對話的主對話用強模型；寫程式的那幾個角色換成便宜的模型。</mark>
+
+主對話要讀懂你、審改動，省了容易出錯。寫程式的幫手拿到的是說清楚的工作，便宜模型也做得好。
+
+跑 `/setup-pstack`，到最後「確認角色」時，把 `feature, refactoring`、`bug-fix`、`perf-issue` 這幾行換成更便宜的模型。
+
+<Fig id="h-cost" />
+
+## 降一檔預算
+
+<Cmd c="/setup-pstack" />
+
+它會給你三檔：
+
+| 預算 | 檔位 | 說明 |
+| --- | --- | --- |
+| `large` | `xhigh` | 就是預設 |
+| `medium` | `high` | 便宜一點 |
+| `small` | `medium` | 最省 |
+
+預算只改「想多久」，不換模型。你自己改過的角色會保留。<u>選完要開一個新對話</u>，才會生效。
+
+<Callout type="tip" title="它本來就會看工作定檔位">
+預算只是起點。例行雜務它會降兩檔以上，所以就算在 `large`，簡單的工作也不按最高價算。沒有哪個角色會超過 `xhigh`。
+</Callout>
+
+## 審查小組少派一個
+
+`arena runners`、`interrogate reviewers` 這兩行，列了幾個模型就派幾個幫手。預設三個：
+
+<Copy id="cost-panel-before" title="預設：每組三個" code={`arena runners: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-neon-xhigh
+interrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-neon-xhigh`} />
+
+刪掉一個，就少一份錢，也少了一個模型的眼光。fable 最貴，刪它省得最多。也可以每次臨時說：
+
+<Copy id="cost-arena" code="/arena 這個命名問題不大，2 個方案就夠了。" />
+
+## auto 和 inherit-parent：跟著主對話走
+
+給角色填 `auto` 或 `inherit-parent`，意思一樣：不指定模型，跟主對話用同一個。`auto` 不是一個叫 auto 的模型。
+
+主對話便宜，這些角色就跟著便宜。Claude Code 裡，審查小組的 gemini 座位預設就是它。
+
+## 卡住了？
+
+<Q q="改成 small 以後，結果明顯變差了。">
+先試 `medium`。或者保留 `large`，只把寫程式的角色換成便宜模型。判斷出錯的代價，通常比省下的錢大。
+</Q>
+<Q q="我手動改了設定檔裡的模型名，它說用不了。">
+名字可能拼錯了，或者你沒有權限。它會退回預設模型，並說一聲。想換模型，重跑 `/setup-pstack`，從列出的裡面選。
+</Q>
+<Q q="改了預算，花費沒變。">
+新設定只對新對話生效，開一個新對話再看。用 Codex 這類工具的，確認 `~/.agents/pstack-models.md` 真的寫出來了。
+</Q>

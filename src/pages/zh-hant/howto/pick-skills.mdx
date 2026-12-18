@@ -1,0 +1,74 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: pick-skills
+time: 讀 4 分鐘
+for: 用 npx skills 安裝，不想全裝，只想挑幾個
+step: 1
+tldr: 用 /poteto-mode 就全裝；只要一兩個功能，照這頁挑，帶上要一起裝的。
+description: pstack 有的技能單獨就能用，有的要和別的一起裝。哪些能單獨裝、哪些要帶上誰、幾組常用搭配，以及在 npx skills 清單裡怎麼挑。
+---
+import Q from "../../../components/Q.astro";
+import Cmd from "../../../components/Cmd.astro";
+
+## 要用 /poteto-mode，就全裝
+
+`/poteto-mode` 會用到幾乎所有技能。<mark><strong>打算用它，就全裝</strong></mark>。只想要一兩個功能，再照下面挑。
+
+用 Cursor 外掛程式或 Claude Code 外掛商店裝的，本來就是全套，這頁可以略過。
+
+## 單獨裝就能用的 19 個
+
+裝一個，就能用一個：
+
+- **看懂和講清楚**：`how`（程式碼怎麼運作）、`why`（當初為什麼這樣）、`bro`（用大白話重說）、`in-your-own-words`（先複述你的目標）。
+- **寫文字**：`unslop`（去掉 AI 腔）、`sharpen`（把提示詞改得更準）、`reframe`（教你行家的說法，再重寫你的描述）。
+- **寫程式碼**：`tdd`（先寫會失敗的測試）、`typescript-best-practices`（守住型別規矩）、`statechart`（畫出檢查過的狀態圖）。
+- **多個 AI 一起**：`arena`（同一題做幾份挑最好）、`swarm`（切成幾塊分頭做）、`interrogate`（幾個模型挑毛病）。
+- **核對和記錄**：`benchmark-checklist`（核對效能數字）、`show-me-your-work`（記決策日誌）、`correct`（從根上堵住重複的錯）。
+- **其他**：`figure-it-out`（現場設計做法）、`reflect`（把學到的變成修改建議）、`automate-me`（總結出你自己的技能）。
+
+## 這些要帶上別的
+
+少裝了箭頭右邊的，跑到那一步會找不到：
+
+- `teach` → 還要 `how`、`why`
+- `technical-writing` → 還要 `unslop`
+- `architect` → 還要 `arena`
+- `blast-radius` → 還要 `arena`、`how`、`why`、`unslop`
+- `create-verification-skill` → 還要 `maintain-verification-skill`
+- `create-formal-verification-skill` → 還要 `maintain-formal-verification-skill`、`statechart`
+- `no-prose` → 還要 `poteto-mode`、`principle-encode-lessons-in-structure`
+- `ketchup` → 還要 `bro`；`ketchup-video` → 還要 `ketchup`、`bro`
+- `poteto-help` → 還要你想問的那些技能
+
+## 幾組常用搭配
+
+- **只想看懂程式碼**：`how`、`why`、`teach`
+- **去掉文字的 AI 腔**：`unslop`、`bro`
+- **改程式碼前先定設計**：`architect`、`arena`、`how`
+- **讓 AI 自己驗證你的應用程式**：`create-verification-skill`、`maintain-verification-skill`
+
+作者平時用的，是 `/poteto-mode` 把它們串起來。想要完整體驗，就全選。
+
+## 在清單裡怎麼挑
+
+在終端機裡執行：
+
+<Cmd c="npx skills add backnotprop/pstack" />
+
+輸入技能名就能篩出來。勾上要的，包括「還要」的那些，再選裝進哪些工具。漏了就再跑一次補上。各工具的細節看[在 Codex 和其他工具裡用](/zh-hant/howto/codex/)。
+
+## 卡住了？
+
+<Q q="只裝了 teach，跑起來缺東西。">
+`teach` 要靠 `how` 和 `why`。再跑一次 `npx skills add backnotprop/pstack`，把這兩個也勾上。
+</Q>
+<Q q="只裝了幾個，能用 /poteto-mode 嗎？">
+不建議。它要讀所有原則技能（`principle-*`），還會呼叫大部分其他技能，缺一個就有一步做不全。
+</Q>
+<Q q="recall、no-comments、setup-pstack 這幾個要帶什麼？">
+`recall` 帶上 `why`、`unslop`；`no-comments` 帶上 `how`、`why`、`architect`。`setup-pstack` 不依賴別的，想選模型就裝它。
+</Q>
+<Q q="原則技能（principle-*）要單獨挑嗎？">
+裝 `poteto-mode` 時要全裝。平時不用打它們，糾偏時說名字就行，見<a href="/zh-hant/howto/steer/">跑偏了，一句話拉回來</a>。
+</Q>

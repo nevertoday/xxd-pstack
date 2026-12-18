@@ -1,0 +1,96 @@
+---
+layout: ../../../layouts/Lesson.astro
+tldr: "在 Claude Code 裡輸入兩行，選「給你自己裝」，5 分鐘裝好。"
+lesson: 2
+# 這一課專講 Claude Code 外掛版，指令就照這個寫法顯示，不跟著「我用的工具」換
+cmds: literal
+description: 在 Claude Code 裡輸入兩行，選「給你自己裝」，看到 /pstack:poteto-mode 就裝好了。每一步你應該看到什麼，不對怎麼辦。
+---
+import Callout from "../../../components/Callout.astro";
+import Cmd from "../../../components/Cmd.astro";
+import Q from "../../../components/Q.astro";
+import Fig from "../../../components/Fig.astro";
+import ToolPick from "../../../components/ToolPick.astro";
+
+像平時一樣打開 Claude Code，在你和 AI 聊天的那個輸入框裡操作。下面一共三步。
+
+<Fig id="l2-install" />
+
+## 第一步：告訴它去哪裡找 pstack
+
+複製這一行，貼進輸入框，按 Enter：
+
+<Cmd c="/plugin marketplace add cursor/plugins" />
+
+這一行把 Cursor 的「外掛商店」加進來。pstack 放在這個商店裡，Claude Code 也能從這裡裝。
+
+<Callout type="ok">
+螢幕上出現 `Successfully added marketplace: cursor-plugins`，意思是「商店加入成功」。
+</Callout>
+
+## 第二步：裝上 pstack
+
+再複製這一行，按 Enter：
+
+<Cmd c="/plugin install pstack@cursor-plugins" />
+
+螢幕上會出現 pstack 的介紹，下面有三個選項，問你裝給誰用。
+
+按方向鍵 ↑ ↓ 選第一個 **Install for you**（給你自己裝，在哪個資料夾都能用），按 Enter。
+
+<Callout type="ok">
+最後一行寫著 `Plugin is now active.`，意思是「外掛程式已經可以用了」。如果寫的是 `Run /reload-plugins to apply`，就照它說的，輸入 `/reload-plugins` 按 Enter。
+</Callout>
+
+## 第三步：確認裝好了
+
+在輸入框裡打 `/pstack:`，**先別按 Enter**。
+
+<Callout type="ok">
+跳出一串以 `pstack:` 開頭的指令，其中有 `/pstack:poteto-mode`。看到它，就裝好了。按 Esc 收起清單。
+</Callout>
+
+## 以後指令前面都加 pstack:
+
+用外掛程式裝的，pstack 的指令都掛在 `pstack:` 下面：要打 `/pstack:poteto-mode`，只打 `/poteto-mode` 它不認。這是 Claude Code 給所有外掛程式定的規矩，免得兩個外掛程式的指令撞名。
+
+不用特意記。網站上的指令預設就是這個寫法，複製過去就能用。用的不是 Claude Code，在這裡換一下，全站的指令會跟著變：
+
+<ToolPick />
+
+別的都不用設定，裝好就能用。
+
+## 不對怎麼辦
+
+<Q q="輸入 /plugin 以後，提示找不到這個指令。">
+
+你的 Claude Code 版本太舊了，先更新一下：
+
+1. 輸入 `/exit`，按 Enter，退出 Claude Code。
+2. 在同一個視窗裡輸入 `claude update`，按 Enter，等它更新完。
+3. 輸入 `claude`，按 Enter，重新打開，從第一步再來。
+
+
+</Q>
+<Q q="第二步提示找不到 pstack。">
+<p>多半是第一步沒成功。把第一步那一行再輸入一次，看到 `Successfully added marketplace` 以後再做第二步。</p>
+</Q>
+<Q q="打 /pstack: 什麼都沒跳出來。">
+
+先重新打開一次：輸入 `/exit` 退出，再輸入 `claude`，然後再打一次 `/pstack:`。
+
+還是沒有的話，輸入 `/plugin`，按 Tab 切到 Installed（已安裝）那一頁。看看 pstack 在不在、是不是開著的。
+
+
+</Q>
+<Q q="我用的是 Cursor，不是 Claude Code。">
+<p>在 Cursor 的對話框裡輸入 `/add-plugin pstack` 就裝好了。Cursor 裡的指令前面不加 `pstack:`：在上面「我用的工具」裡選 Cursor，下一課的指令就會換成 Cursor 的寫法。</p>
+</Q>
+
+## 以後不想用了
+
+在輸入框裡輸入這一行，按 Enter，pstack 就解除安裝了：
+
+<Cmd c="/plugin uninstall pstack@cursor-plugins" />
+
+再輸入 `/reload-plugins` 按 Enter（或者重新打開 Claude Code），`/pstack:` 開頭的指令就沒了。想以後再裝，從第二步重新來。只想暫停一陣，把上面的 `uninstall` 換成 `disable`；要用時換成 `enable`。

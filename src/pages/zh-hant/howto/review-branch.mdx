@@ -1,0 +1,90 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: review-branch
+time: 一次審查十幾分鐘到半小時
+for: 分支寫完了，想在提交前讓別的模型挑毛病，又不想被雞毛蒜皮淹沒
+step: 6
+tldr: 提交前打 /interrogate：幾個模型試著弄壞改動，只留真跑出來的問題。
+description: 提交前用 /interrogate 讓幾個模型試著弄壞改動，只留下跑得出來的問題；小改動用 /blast-radius，再用 /no-comments 和 /unslop 清理，PR 開了以後交給 Babysit 盯到可以合併。
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Fig from "../../../components/Fig.astro";
+
+## 先照抄一個
+
+<Copy id="rv-int" title="審查整個分支" code="/interrogate 整個分支，挑剔一點。先別改任何東西。不是真 bug、不是行為倒退的小毛病不要報。" />
+
+- **「先別改任何東西」**：它只看不改。
+- **「小毛病不要報」**：命名、風格這類意見提前濾掉。
+
+寫程式碼的 AI 很難看出自己的毛病。所以換幾個模型來挑：<mark><strong>它們專門去把改動弄壞，每個問題都要真跑出來才算數。</strong></mark>用的是你在 `/setup-pstack` 裡配的模型。
+
+<Fig id="h-review" />
+
+## 發出去以後看哪裡
+
+它只報告，不改你的程式碼。報告分三塊：
+
+- **Intent**：它理解的這次改動想做什麼。理解錯了，後面都不用看。
+- **Findings**：複核通過的問題。每條都帶指令和輸出，它自己重跑過。
+- **Dropped**：被丟掉的，和丟掉的理由。
+
+<Callout type="warn" title="Dropped 也掃一眼">
+被丟掉只說明沒能用一次執行證明，不一定不是問題。你覺得哪條被冤枉了，可以讓它補一個重現。
+</Callout>
+
+## 只改了幾行，還是不放心：/blast-radius
+
+它不列一長串「可能的風險」。它找出這個改動安全靠的是哪一個事實，再寫一段真程式碼去證明。證明不了的，標「unproven」。
+
+例如你在 Chrome 外掛程式裡，把收藏從 `chrome.storage.sync` 挪到了 `chrome.storage.local`。擔心舊使用者升級後收藏沒了：
+
+<Copy id="rv-blast" title="Chrome 外掛程式的例子" code={`/blast-radius 這個分支把收藏從 chrome.storage.sync 挪到了 chrome.storage.local。
+我最擔心的是：舊使用者升級以後，原來存在 sync 裡的收藏還在不在。
+找出這個改動安全靠的是哪個事實，寫一段腳本真跑一遍證明它，把輸出貼給我。`} />
+
+好的結果：關鍵事實是「升級後第一次啟動，會把舊收藏搬到 local」。再寫個腳本：放三條假收藏，模擬升級，看 local 裡是不是正好三條。
+
+它只交回「經分析，此改動是安全的」？回它：「把那個事實證明到能跑的程度。」
+
+## 提交前清理註解和文字
+
+- **`/no-comments`**：刪掉多餘的註解。只留授權標頭、公開介面的說明、程式碼表達不了的外部連結、被外部相依套件逼出來的寫法。
+- **`/unslop`**：去掉 PR 說明和提交訊息裡的 AI 腔。可以加你的規矩，例如 `/unslop PR 說明，不要用破折號`。
+
+<Callout type="no" title="/deslop 不在 pstack 裡">
+pstack 文件裡常出現的 <code>/deslop</code> 來自 Cursor 的另一個外掛套件。沒裝的話，直接說：「刪掉描述程式碼在做什麼的註解、沒有依據的防禦判斷、已經用不上的相容程式碼、和這次任務無關的改動。」
+</Callout>
+
+## PR 開了以後：交給 Babysit
+
+<Term k="PR" text="PR" /> 一開，檢查會失敗、有人留言、主分支往前走。這些交給它盯：
+
+<Copy id="rv-babysit" title="盯到可以合併" code="/poteto-mode babysit 這個 PR，把它弄綠。" />
+
+它先處理衝突，再處理留言，最後處理檢查。只想知道現在什麼情況，就問：「/poteto-mode 看一下 PR 123，還有什麼沒處理的？」
+
+<Callout type="warn" title="全綠了它也不會合併">
+它停在「可以合併」。要合併，你得明確說「land the stack」或「合併吧」。
+</Callout>
+
+## 卡住了？
+
+<Q q="/interrogate 說「no verified findings」，是它偷懶了嗎？">
+這是正常結果。看一眼 Dropped。你有具體的懷疑，就說出來，讓它針對那一點去試。
+</Q>
+<Q q="我覺得被丟掉的某一條是真問題。">
+回它：「Dropped 裡第二個對手說的那條，寫一個重現給我看。」跑出來了，就是真問題。
+</Q>
+<Q q="Babysit 全綠了，怎麼還不合併？">
+這是故意的。說「land the stack」或「合併吧」，它會先讓沒寫過程式碼的幫手逐一驗證 PR，再從最底下開始合併。
+</Q>
+<Q q="每次都要讓幾個 AI 互相審嗎？">
+不用。作者認為互相挑毛病的審查多半浪費 <Term k="token" text="token" />，不如花在重現、測試和<Term k="形式化验证" text="形式驗證" />上。作者還說會讓 pstack 少用 <code>/interrogate</code>（<a href="https://x.com/poteto/status/2117437607940681849">原貼文</a>）。0.15.51 裡它還在，而且只留重跑得出來的問題。專案還沒有<a href="/zh-hant/howto/verify-app/">驗證技能</a>的話，先配一個。
+</Q>
+<Q q="/no-comments 把我想留的註解刪了。">
+它只留講「我們改不了的東西」的註解。覺得刪錯了，告訴它這條註解在講哪個外部限制，讓它重新判斷。
+</Q>

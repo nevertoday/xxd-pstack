@@ -1,0 +1,88 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: which-skill
+time: 查一下 2 分鐘
+for: 有件事要做，不知道該打哪個指令
+step: 3
+tldr: 拿不準就用 /poteto-mode；想要更多或更少把關時，才點名別的技能。
+description: 拿不準時預設用 /poteto-mode；「我想… → 用這個」的清單；問 /poteto-help；幾對容易混的技能；一件事值得做多少設計；別在提示詞裡排技能順序。
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Cmd from "../../../components/Cmd.astro";
+
+## 拿不準就用 /poteto-mode
+
+<mark>拿不準的時候，答案幾乎都是 `/poteto-mode`</mark>。你說目標和怎麼算做完，它挑一種做法（<Term k="剧本" text="劇本" />），需要時自己呼叫 `/how`、`/architect` 這些技能。
+
+想要的比它給的**更多或更少**時，才直接點名一個技能。比如只想看懂程式碼、不想它動手，用 `/how`。
+
+除了 `/setup-pstack`，所有技能都要你親手打出來才執行。
+
+## 我想… → 用這個
+
+- **弄明白程式碼**：現在怎麼運作 `/how`；當初為什麼這樣 `/why`；徹底講透 `/teach`
+- **開工前對齊**：確認它聽懂了 `/in-your-own-words`；把提示詞改準 `/sharpen`；說不清要做的東西叫什麼 `/reframe`
+- **找回進度**：跨對話找 `/recall`；這個對話裡變了什麼 `/ketchup`
+- **定設計**：先定結構 `/architect`；同一題要幾份方案 `/arena`；很多份分頭查 `/swarm`
+- **檢查**：幾個模型挑毛病 `/interrogate`；還會弄壞哪裡 `/blast-radius`；先寫失敗的測試 `/tdd`；核對效能數字 `/benchmark-checklist`；讓 AI 自己操作你的應用程式 `/create-verification-skill`
+- **寫字**：去 AI 腔 `/unslop`；寫文件和 PR 說明 `/technical-writing`；用人話重說 `/bro`
+- **大事和長任務**：很大的事 `/figure-it-out`；留決策紀錄 `/show-me-your-work`；同一個錯別再犯 `/correct`；給 AI 的說明越寫越長 `/no-prose`
+- **設定**：選模型、調預算 `/setup-pstack`；做你自己的模式 `/automate-me`
+
+每個技能的說明和例句看[技能速查](/zh-hant/skills/)。從想法一路走到需求、設計和計畫，看[動手之前](/zh-hant/howto/plan/)。
+
+## 還拿不準：問 /poteto-help
+
+<Cmd c="/poteto-help 我想審一下這個分支，該用哪個技能？" />
+
+它會回答你，給你一段能直接發送的提示詞，並附上出處。它**不會開始動手**，發不發由你定。
+
+<Callout type="warn" title="說「幫我做」它就真做了">
+你對它說「用 pstack 修這個 bug」這種要動手的話，它會直接按 `/poteto-mode` 的規矩去做。
+</Callout>
+
+## 幾對容易混的
+
+- **`/arena` 和 `/swarm`**：`/arena` 是同一道題做幾遍，挑最好的，再把別的好點子嫁接進來。`/swarm` 是一堆工作分頭做，最後合成一份報告。
+- **`/how`、`/why`、`/teach`**：`/how` 講程式碼在做什麼，`/why` 講為什麼這樣做，`/teach` 跑完一個或兩個，再給你講透。
+- **`/interrogate` 和 `/blast-radius`**：前者審改動本身，後者找改動之外會被弄壞的地方。
+- **`/recall` 和 `/ketchup`**：前者跨多個對話找進度，後者只講這個對話裡的變化。
+- **`/architect`**：定完設計會直接開寫。想先看設計，就說「先給我看設計，我同意了再寫」。
+
+## 一件事要做多少設計
+
+大多數改動都不用。按大小往上加：
+
+- **寫完了，心裡沒底**：只用 `/interrogate`。
+- **一個獨立的小決定**（命名、格式、演算法）：直接 `/arena`。
+- **改動跨過函式邊界**：`/architect`。
+- **跑一下就知道的問題**（版面配置、時機）：做個原型，別爭論。
+- **有爭議、改起來很貴**：先 `/architect`，上線前再 `/interrogate`。
+- **橫跨好幾個 PR**：設計定了，再寫計畫。
+
+`/poteto-mode` 自己就按這個梯子走。
+
+## 別在提示詞裡排技能順序
+
+<Copy id="ws-bad" title="別這麼寫" code="/poteto-mode 先用 /how，然後 /architect，然後 /arena，最後 /interrogate，幫我加一個匯出功能。" />
+
+它已經排好了順序，你再排一遍，容易打亂或漏掉步驟。說目標和要求就行：
+
+<Copy id="ws-good" title="這麼寫" code="/poteto-mode 加一個匯出 CSV 的功能。原來的 JSON 匯出要和現在逐字一樣。兩種都驗證一下。" />
+
+只有想改掉某個預設選擇時，才點名技能。比如「這次 /arena 來 5 個方案」。
+
+## 卡住了？
+
+<Q q="我打了 /how，它沒接著去修。">
+這是對的。`/how` 只講清楚，不動程式碼。看懂了，再用 `/poteto-mode` 說你要它做什麼。
+</Q>
+<Q q="清單裡找不到我想做的事。">
+直接交給 `/poteto-mode`。沒有現成做法時，它會轉給 `/figure-it-out` 現場設計一套。
+</Q>
+<Q q="斜線選單裡有個 /orchestrate，是 pstack 的嗎？">
+不是，選單裡那個是別的外掛程式的。pstack 裡要跑好幾天的大專案，交給 `/poteto-mode`，它會轉給 `/figure-it-out`。
+</Q>

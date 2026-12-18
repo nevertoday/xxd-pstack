@@ -1,0 +1,64 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 0
+need: 什麼都不用，先讀
+tldr: 知道 pstack 能幫你什麼、要付出什麼，以及開始前要準備哪四樣東西。
+description: pstack 是什麼、改掉 AI 寫程式碼的哪些毛病、要付出什麼代價、開始前要準備什麼。
+---
+import Callout from "../../../components/Callout.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Term from "../../../components/Term.astro";
+import Fig from "../../../components/Fig.astro";
+
+<Callout type="tip" title="不會寫程式？">
+這套完整教學是給會寫程式的人看的，會用到 Git、PR 這些詞。沒寫過程式的話，先看[新手入門的三課](/zh-hant/start/1-why/)，20 分鐘就能用起來。
+</Callout>
+
+## pstack 是什麼
+
+pstack 是一包<Term k="技能" text="技能" />，裝進你已經在用的 AI 程式開發工具裡，例如 Claude Code、Cursor 或 Codex。
+
+裝上以後，AI 寫程式碼會按資深工程師的規矩來：<mark><strong>先搞懂，再動手，改完自己檢查。</strong></mark>
+
+模型還是那個模型。變的是它做事的順序和標準。
+
+<Fig id="g0-layers" />
+
+## 它改掉哪些毛病
+
+- **沒讀懂就改。** 改在看著對、其實不對的地方。
+- **只治表面。** 在顯示的地方去掉重複資料，產生重複的 bug 還在。
+- **沒試過就說做完了。** 它說「應該沒問題了」，你一跑還是壞的。
+- **越改越多。** 加一堆用不上的程式碼，下一個 bug 就藏在裡面。
+
+## 你只要記住一個指令
+
+平時只打 `/poteto-mode`。你說目標，它安排剩下的。它背後還有這些，先不用學：
+
+- **22 套<Term k="剧本" text="劇本" />**：修 bug、加功能、重構……每類任務一套做法。
+- **36 個技能**：例如 `/how` 講清程式碼，`/bro` 翻成大白話。見[技能速查](/zh-hant/skills/)。
+- **24 條<Term k="原则" text="原則" />**：例如「先刪再加」「證明它能用」。
+- **2 個幫手 AI**：一個被派出去做事時也守同樣的規矩，一個專門審註解。
+
+## 用了有什麼好處
+
+- **改動更小，改完都試過。** 能刪就刪；收尾時跑真指令、點真介面。
+- **能放心同時開幾個 AI。** 每個都守同一套規矩，各用各的工作目錄。
+- **同樣的錯不犯第二次。** 用 `/correct` 從根上堵住。
+
+<Callout type="warn" title="代價：更慢、更費錢">
+它會多派幫手 AI、讓幾個模型互相檢查，所以更慢、更費 token。小改動不用它。省錢見[控制花費](/zh-hant/howto/cost/)。
+</Callout>
+
+## 開始前準備四樣東西
+
+- **一個 AI 程式開發工具**：Claude Code、Cursor、Codex、Antigravity 任選一個（OpenCode、Pi 也行）。它要能改你的程式碼、能執行指令。<u>只能聊天的網頁版 AI 不行</u>。
+- **能用的模型**：工具的付費訂閱，或者 API。
+- **一個放在 Git 裡的真實專案**：大部分劇本會建 <Term k="worktree" text="worktree" />、開 <Term k="PR" text="PR" />。還沒用 Git 的，先 `git init` 提交一次。
+- **Node.js 22.20 以上**：只有用 `npx skills` 安裝才需要。
+
+<Callout type="tip">
+本站用的是 [backnotprop/pstack](https://github.com/backnotprop/pstack) 鏡像：每天和官方版同步，Claude Code、Codex 也能用。用法一樣。
+</Callout>
+
+<Checkpoint id="s0" items={["我知道 pstack 是裝進 AI 程式開發工具裡的一包技能，不是新模型", "我知道平時只要打 <code>/poteto-mode</code> 一個指令", "我手上有 Claude Code、Cursor、Codex 或 Antigravity 裡的一個，還有一個想用它來改的專案"]} />

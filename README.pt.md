@@ -2,7 +2,7 @@
 
 # Guia de pstack para iniciantes
 
-[English](./README.en.md) · [中文](./README.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Español](./README.es.md) · **Português** · [Français](./README.fr.md) · [Deutsch](./README.de.md) · [Русский](./README.ru.md) · [العربية](./README.ar.md)
+[English](./README.en.md) · [简体中文](./README.md) · [繁體中文](./README.zh-hant.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Español](./README.es.md) · **Português** · [Français](./README.fr.md) · [Deutsch](./README.de.md) · [Русский](./README.ru.md) · [العربية](./README.ar.md)
 
 ### A IA diz "corrigido". Você abre. Continua quebrado.
 
@@ -10,14 +10,14 @@ O [pstack](https://github.com/backnotprop/pstack) faz a IA testar o próprio tra
 
 <a href="https://pstack.xiaoxiaodong.ai/pt/start/1-why/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/pt-1-dark.svg"><img src="assets/doors/pt-1.svg" height="92" alt="Nunca programei: 3 lições · 20 minutos"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/pt/guide/0-what/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/pt-2-dark.svg"><img src="assets/doors/pt-2.svg" height="92" alt="Sei programar: Guia de 9 passos"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/pt/skills/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/pt-3-dark.svg"><img src="assets/doors/pt-3.svg" height="92" alt="Aprender a pedir: 36 skills em detalhe"></picture></a>
 
-<sub>Grátis · código aberto · 10 idiomas</sub>
+<sub>Grátis · código aberto · 11 idiomas</sub>
 
 ![Para iniciantes](https://img.shields.io/badge/Para_iniciantes-3_li%C3%A7%C3%B5es-8A9A8C?style=flat-square)
 ![Guia](https://img.shields.io/badge/Guia-9_passos-8A9A8C?style=flat-square)
 ![Skills](https://img.shields.io/badge/Skills-36-D7B9C8?style=flat-square)
 ![How-to](https://img.shields.io/badge/How--to-22_guias-C9A97A?style=flat-square)
 ![Wiki](https://img.shields.io/badge/Wiki-20_verbetes-9AA8C4?style=flat-square)
-![Idiomas](https://img.shields.io/badge/Idiomas-10-9AA8C4?style=flat-square)
+![Idiomas](https://img.shields.io/badge/Idiomas-11-9AA8C4?style=flat-square)
 ![Ferramentas](https://img.shields.io/badge/Claude_Code_·_Cursor_·_Codex_·_Antigravity-✓-8A9A8C?style=flat-square)
 
 </div>
@@ -85,7 +85,7 @@ Muita gente instala, testa uma vez, acha que "não muda tanta coisa assim" e des
 - **Aprenda a ler as respostas**: onde achar a reformulação do pedido, a lista de tarefas e as verificações, como saber se ela trabalhou bem e que frase mandar quando ela sair do rumo.
 - **Aprenda a escrever prompts com um especialista**: leia o texto completo das 36 skills, com algumas frases de cada uma destrinchadas: o que a linha faz a IA fazer, por que foi escrita assim e como aproveitar a ideia.
 - **Linguagem simples**: cada página começa com uma linha dizendo no que ela ajuda, e os termos desconhecidos se explicam quando você passa o mouse.
-- **Para ler em qualquer lugar do mundo**: o site inteiro está em 10 idiomas, da primeira lição ao texto completo das skills, então você pode ler no seu.
+- **Para ler em qualquer lugar do mundo**: o site inteiro está em 11 idiomas, da primeira lição ao texto completo das skills, então você pode ler no seu.
 - **Sempre atualizado**: conferido com a versão atual do pstack; todos os comandos batem com o repositório oficial.
 
 ## 🧭 Como ele trabalha
@@ -171,7 +171,7 @@ Também há [Prompts para copiar e colar](https://pstack.xiaoxiaodong.ai/pt/howt
 - **[How-to](https://pstack.xiaoxiaodong.ai/pt/howto/)**: 22 guias, uma tarefa cada
 - **[Wiki](https://pstack.xiaoxiaodong.ai/pt/wiki/)**: 20 conceitos · uma frase → uma analogia → no pstack → equívocos comuns; inclui tabelas dos 24 princípios e dos 22 playbooks
 - **[Perguntas frequentes](https://pstack.xiaoxiaodong.ai/pt/faq/)**: Custa dinheiro? Preciso usar o Cursor? Ele vai bagunçar meu código?
-- **Idiomas**: O site inteiro · 10 idiomas: lições para iniciantes, guia completo, skills, how-tos, wiki e perguntas frequentes
+- **Idiomas**: O site inteiro · 11 idiomas: lições para iniciantes, guia completo, skills, how-tos, wiki e perguntas frequentes
 
 Aperte <kbd>⌘</kbd> <kbd>K</kbd> no canto superior direito de qualquer página para buscar no site inteiro. No texto, o **marca-texto** e o **sublinhado grosso** indicam o essencial, e termos com sublinhado pontilhado mostram uma explicação de uma linha ao passar o mouse.
 

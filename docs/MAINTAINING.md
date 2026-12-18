@@ -12,6 +12,7 @@
   - 强调：每页最多一处 `<mark>`（这页最要紧的一句），`<u>` 只给照做会失败的坑；英文页放在对应的那句上。
 - **另外 8 种语言（日、韩、西、葡、法、德、俄、阿）**：2026-11-21 起都是全站：完整教程、How-to、技能（含技能原文）、Wiki、常见问题都有本语言版。
   - 怎么翻：由 Gemini 4 Hydrogen XHigh（`agy -p … --model gemini-4-hydrogen-xhigh`；Neon 在 2026-12 已从 agy 下架）按 `docs/l10n/STYLE.md`（翻译要求）、`docs/l10n/DECISIONS.md`（全站定下的规矩，比如 `new task`、`land the stack`、`Attention`、禁用词表、剧本名保持英文）和 `docs/l10n/glossary/<语言>.md`（术语表）从英文翻。翻完先过 `node scripts/l10n.mjs check`，再请一位审读者对照英文通读，按「当前原文 → 改成」的清单回给翻译改，改完再查一遍。
+  - **繁体中文（`zh-hant`，网址 `/zh-hant/`）** 2026-12-18 加的，也是全站。它和另外 8 种不一样：**从简体中文原文转**，不是从英文翻；英文只当结构的参照（键、组件、标题层级要和英文版一样）。用词按台湾的说法（軟體、檔案、資料夾、預設、程式碼、指令、迴圈、相依套件），规矩在 `docs/l10n/briefs/2026-12-zh-hant.md`，术语表在 `docs/l10n/glossary/zh-hant.md`。Gemini 4 Hydrogen XHigh 逐个文件转，两位 Claude 审读（页面、数据）对照简体原文通读后直接改。`l10n check` 对它不查「有汉字」，查有没有留着只有简体才用的字。`<Term k>` 的键仍是简体（它是键）。改了中文页，同一次提交里把繁体也改了。语言菜单里原来的「中文」改叫「简体中文」。README 也有一份 `README.zh-hant.md`，三扇门的图是 `assets/doors/zh-hant-*.svg`。
   - 英文改了以后：`node scripts/l10n.mjs export`，按 `git diff src/l10n/en` 和改过的 `src/pages/en/` 重翻对应的那几处，同一次提交里 8 种一起改。
   - 语言清单在 `nav.js` 的 `LANGS`。`full: true` 是全站语言：导航、搜索、上一步 / 下一步、Wiki 和技能链接都指向 `/<语言>/…`。没有 `full` 的，构建后 `scripts/l10n-dist.mjs` 把 `dist/<语言>/` 里首页和新手入门以外的页面删掉，所以翻好的页面可以先提交，线上不变。
   - 想先看看一种语言打开后的样子，不用改 `LANGS`：`L10N_FULL=ja npm run build`（几种用逗号隔开）。
@@ -32,8 +33,8 @@
   - `ui.json` 里的 `partial` 是还没打开全站时用的几句（「更多（英文）」「常见问题（英文）」这类）；打开以后用的是 `site`、`home`、`feedback`、`contact` 里对应的那几句。
   - 改了中文 / 英文的新手入门或首页，同一次提交里把已经有的 8 种也改了；`node scripts/check-i18n.mjs` 还能用，等于 `l10n.mjs check`。
   - 阿拉伯语从右往左（`dir="rtl"`）：样式里新写的左右一律用逻辑属性（`margin-inline-start`、`inset-inline-end`），代码和命令保持从左往右。
-- 本项目面向全球读者，不只是中文读者：网站有中文和英文，README 有 10 种语言（`README.md` 中文，`README.<lang>.md` 其他）。非中文版用 `assets/en/` 的英文插画（同一个 `build_assets.py` 生成）。
-- 改 README 时 10 种语言一起改，每种都按当地读者的说法写（不是逐字翻译）；结构、链接、徽章保持一致。不要把项目说成「中文教程」。
+- 本项目面向全球读者，不只是中文读者：网站有中文和英文，README 有 11 种语言（`README.md` 中文，`README.<lang>.md` 其他）。非中文版用 `assets/en/` 的英文插画（同一个 `build_assets.py` 生成）。
+- 改 README 时 11 种语言一起改，每种都按当地读者的说法写（不是逐字翻译）；结构、链接、徽章保持一致。不要把项目说成「中文教程」。
 
 ```bash
 npm install

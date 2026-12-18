@@ -1,0 +1,91 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 6
+need: 一個做完的改動；最好有 GitHub 儲存庫
+tldr: 讓 AI 拿出你能自己檢查的證據，再讓它開 PR、修到能合併，依驗證結果合併。
+description: 先寫明怎麼算做完，依改動要證據，讓 AI 能自己在應用程式裡驗證，再開 PR、修到能合併、依驗證結果合併。
+---
+import Callout from "../../../components/Callout.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Term from "../../../components/Term.astro";
+import Copy from "../../../components/Copy.astro";
+import Q from "../../../components/Q.astro";
+import Fig from "../../../components/Fig.astro";
+
+<Fig id="g6-ship" />
+
+## 第一句就寫明怎麼算做完
+
+<Copy id="done" code="/poteto-mode 給這個指令加 JSON 輸出。文字輸出要和原來逐字一樣，JSON 要能被解析，兩種都在範例專案上跑一遍。把證據給我看。" />
+
+回覆裡應該有真實的指令和輸出。跑不了的，它會寫「說不準」。
+
+<mark><strong>「能編譯」不算證據。</strong></mark>依改動要證據：
+
+| 改了什麼 | 要什麼證據 |
+| --- | --- |
+| 命令列 | 跑一遍真實指令 |
+| 介面 | 在執行中的應用程式裡走一遍 |
+| 解析器、資料遷移 | 重放一份存好的輸入 |
+| 效能 | 前後兩次量測對比 |
+| 儲存 | 把寫進去的值讀出來 |
+
+## 讓 AI 自己在應用程式裡驗證
+
+AI 沒法自己操作你的應用程式時，先跑：
+
+<Copy id="cvs" code="/create-verification-skill" />
+
+**你會得到**：一個 `/verify-<你的應用名>` <Term k="验证技能" text="驗證技能" />。它主要讀你的程式碼，交給你之前會自己試跑一遍。<u>試跑沒通過，就別用它生成的東西。</u>
+
+之後這樣要證據：
+
+<Copy id="use-vs" code="/poteto-mode 做批次歸檔功能。用 /verify-<你的應用名> 驗證，給我螢幕錄影和截圖當證據。" />
+
+把驗證技能提交進儲存庫，用 `/maintain-verification-skill` 定期複查（最好每天）。它會生成什麼、怎麼檢查、作者自己怎麼用，看[幫專案配一個驗證技能](/zh-hant/howto/verify-app/)。
+
+## 開 PR
+
+<Term k="PR" text="PR" /> 是一組交給別人審核、再合併的改動。
+
+<Copy id="pr" code="/poteto-mode 開 PR。小而有序的提交，證據寫進說明裡。" />
+
+**你會得到**：它在一個 <Term k="worktree" text="worktree" /> 裡整理出幾個小提交，最後給你 PR 連結。
+
+## 修到能合併：盯 PR（babysit）
+
+<Copy id="babysit" code="/poteto-mode babysit 這個 PR，把它弄綠。" />
+
+**你會得到**：它依序處理衝突、審查意見、CI（每次推送後自動跑的檢查）。真問題就修，沒道理的就回覆理由。
+
+<strong>它停在「可以合併」，不會替你合併。</strong>
+
+## 合併：land the stack
+
+stack 指一串疊在一起的 PR。
+
+<Copy id="ship" code="/poteto-mode land the stack." />
+
+**你會得到**：每個 PR 由一個沒寫過它的 AI 再驗一遍。它從最底下開始，只合併連著通過的幾個，並告訴你卡在哪。
+
+<Callout type="tip" title="用 Claude Code 的話">
+開 PR 要用 `gh`，先在本機登入 GitHub：`gh auth login`。
+</Callout>
+
+## 卡住了？
+
+<Q q="它說「已完成」，但沒貼任何證據。">
+<p>回它：「apply prove it works. 給我看真實的輸出，不是建置日誌。」prove it works 意思是「拿真實結果證明能用」，是 pstack 認識的原則名。</p>
+</Q>
+<Q q="測出了提速，怎麼確認是真的？">
+<Copy id="bench" code="/benchmark-checklist 這個匯出提速寫進 PR 之前先核對一下" />
+<p>它會問 7 個問題。結論只有四種：更快、更慢、沒有可量測的差別、說不準。</p>
+</Q>
+<Q q="小改動，但我不放心。">
+<p>用 <code>/blast-radius</code>。它會找出「這個改動為什麼安全」，再跑程式碼證明。</p>
+</Q>
+<Q q="有些情況測試碰不到，比如兩次重試撞在一起。">
+<p>用<Term k="形式化验证" text="形式驗證" />：<code>/create-formal-verification-skill 任務租約和重試邏輯。同一個任務絕不能同時跑兩次。</code>什麼時候值得用、反例怎麼讀，看<a href="/zh-hant/howto/formal-verify/">測試碰不到的 bug：形式驗證</a>。</p>
+</Q>
+
+<Checkpoint id="s6" items={["我的提示詞裡寫明了「怎麼算做完」和「想看什麼證據」", "我知道沒證據的「已完成」不能信", "我知道盯 PR（babysit）不會合併，合併要我說 land the stack"]} />

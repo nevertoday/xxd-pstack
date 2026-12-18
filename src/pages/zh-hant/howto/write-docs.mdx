@@ -1,0 +1,87 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: write-docs
+time: 一份 README 一次對話
+for: 要寫 README、使用文件或 PR 說明，不想交出一份一看就是 AI 寫的東西
+step: 5
+tldr: 先分好文件類型再寫，照著跑通每一步，最後用 /unslop 去掉 AI 腔。
+description: 用 /technical-writing 先選文件類型再動筆，用 /sharpen 把請求磨準，共享程式碼先寫教學，最後用 /unslop 去掉 AI 腔。
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+
+## 先照抄一個
+
+<Copy id="doc-tw" title="寫一份 README" code="/technical-writing 給這個 Node CLI 寫 README。先告訴我每一塊該是哪種文件類型，我確認了再寫。" />
+
+AI 寫的 README 常常什麼都有一點：安裝、理念、參數表攪在一起。新手和來查參數的人都得跳著讀。
+
+`/technical-writing` 的第一條規矩是：<mark><strong>一份文件只做一種事。</strong></mark>它會把每一塊分成下面四種之一：
+
+- **教學**：跟著做一遍，每一步都看到結果。
+- **操作指南**：解決一個具體問題的步驟。
+- **講解**：為什麼這樣設計，有哪些取捨。
+- **參考**：參數、選項、錯誤碼，只寫事實。
+
+一份 README 要好幾種，就拆成幾塊，互相連結。
+
+## Node CLI 的例子
+
+一個把 Markdown 筆記批次匯出成 HTML 的 CLI，要寫 README 發到 GitHub：
+
+<Copy id="doc-cli" title="Node CLI 的例子" code={`/technical-writing 給這個 CLI 寫 README。
+安裝和第一次匯出寫成教學：每一步告訴讀者應該看到什麼輸出。
+所有參數單獨放一節參考，從 --help 的真實輸出裡整理，不要自己編參數。
+寫完以後，在一個空目錄裡照著教學從頭跑一遍，每條指令都要跑通，把終端機輸出貼給我。
+最後 /unslop 一遍，不要用破折號，不要用「強大」「輕鬆」。`} />
+
+- **「在空目錄裡照著跑一遍」**：最有用的一句。寫得通不通順可以爭，指令跑不跑得通沒法爭。
+- **「從 --help 的真實輸出裡整理」**：參考只寫事實，事實從程式碼裡來。
+- **「最後 /unslop」**：去掉 AI 腔，再加上你自己不想看到的詞。
+
+## 發出去以後看哪裡
+
+**開頭：它怎麼分的類型。** 它把理念塞進了上手部分，就馬上糾正。
+
+**最後：終端機輸出。** 哪一步跑不通，就是教學漏寫了一步。
+
+## 寫完去掉 AI 腔：/unslop
+
+<Copy id="doc-unslop" code="/unslop README 的改動，不要用破折號" />
+
+它內建的規則針對英文的 AI 腔，比如濫用破折號、湊三個排比、空洞的結尾。寫中文時，把你在意的詞寫進規矩，比如「不要用賦能、無縫、一站式」。
+
+## 要給別人呼叫的程式碼：先寫教學
+
+做一個別的程式碼會用的套件或介面，可以先寫文件、再寫程式碼：
+
+<Copy id="doc-readme-first" title="先寫教學" code="/poteto-mode 先寫一份教學，講我會怎麼用這個新的 config 套件。然後 /teach 我：為什麼它比現在這個好。" />
+
+先寫教學，它就得站在用的人那邊想：第一步寫什麼、會看到什麼。這份教學也成了目標，寫程式碼時拿它對照。
+
+## 不確定問對了沒有：/sharpen
+
+<Copy id="doc-sharpen" code="/sharpen 給新的計費服務寫一份上手文件。" />
+
+它不寫文件，只把你的請求改寫得更準。比如這個領域的高手會多做什麼、從什麼材料入手、拿什麼證明結果是對的。你讀一遍改寫，覺得對，再發出去。
+
+<Callout type="tip" title="PR 說明也是文件">
+開 <Term k="PR" text="PR" /> 時，它也用 <code>/technical-writing</code> 寫說明，再過一遍 <code>/unslop</code>。說明是給審閱者的一分鐘簡報，沒內容的節直接刪掉。
+</Callout>
+
+## 卡住了？
+
+<Q q="寫出來的 README 還是什麼都有一點。">
+回它：「按 technical-writing 的分法拆開：上手部分只留教學，參數表移到參考那一節，設計理念單獨一節講解。不要混在一起。」
+</Q>
+<Q q="/unslop 過了，中文還是有 AI 味。">
+把你看著彆扭的詞句列出來，加在指令後面。比如「/unslop 這一段，不要用破折號，不要用『賦能』『無縫』，一句話不超過 30 個字」。規矩越具體，它改得越準。
+</Q>
+<Q q="/sharpen 沒幫我寫文件。">
+它本來就只改寫請求。把改寫後的請求發給 <code>/poteto-mode</code> 或 <code>/technical-writing</code>。
+</Q>
+<Q q="PR 說明寫得太長。">
+回它：「PR 說明是一分鐘簡報。每節一到三句，詳細資料放進連結的檔案裡。」
+</Q>

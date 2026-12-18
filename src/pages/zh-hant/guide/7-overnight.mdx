@@ -1,0 +1,82 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 7
+need: "已經能自己驗證的 AI（第 6 步的驗證技能）"
+tldr: "睡前交代清楚，讓 AI 自己跑一晚上大任務；早上先看它標出的「Attention」（需要注意）。"
+description: "把一個大任務交給 AI 跑一晚上：先確認它信得過，睡前寫清楚交代，早上看決策日誌，不用重讀整夜對話。"
+---
+import Callout from "../../../components/Callout.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Term from "../../../components/Term.astro";
+import Copy from "../../../components/Copy.astro";
+import Q from "../../../components/Q.astro";
+import Fig from "../../../components/Fig.astro";
+
+## 先確認它信得過
+
+放手之前，這四條都要成立：
+
+1. **你知道「好」長什麼樣**：自己做過一次，或看它做過一次。
+2. **它有你會用的工具**：驗證技能、日誌。
+3. **每一步都能證明自己**：達不到標準會停下。
+4. **反覆出的錯已補上檢查**：你讀過幾次對話紀錄。
+
+<mark>四條都滿足之前，就在你看著的時候跑。</mark>
+
+## 睡前寫一份交代
+
+<Copy id="contract" title="睡前交代" code={`/poteto-mode 我要去睡了。在一個從 main 新開的 worktree 裡，把所有呼叫方遷到新的解析器。
+完成的標準：舊的呼叫方一個都不剩，所有解析器測試資料都通過，舊介面已刪除。
+記決策日誌。提交之前不用問我。
+/loop until done。如果卡了幾個小時真的走不下去，就停下來寫清楚為什麼。`} />
+
+每一句的用處：
+
+- **我要去睡了**：一直做，別再問我。
+- **完成的標準**：每一輪都拿來檢查。
+- **新開的 <Term k="worktree" text="worktree" />**：另一份工作目錄，不碰你手上的。
+- **提交之前不用問我**：不會卡著等你點頭。
+- **/loop until done**：反覆檢查做完沒有（Cursor 和 Claude Code 內建）。
+- **卡住就停下寫原因**：停下比瞎忙八小時好。
+
+<Callout type="no" title="「做 4 個小時」不是完成標準">
+時長沒法檢查。給它一個能判斷過或不過的標準。
+</Callout>
+
+## 它一晚上在做什麼
+
+<Fig id="g7-night" />
+
+## 早上：先看「Attention」
+
+<Copy id="audit" code="/show-me-your-work 把你昨晚做的事給我講一遍" />
+
+**你會得到**：一份總結。交回之前，另一家公司的模型會讀一遍日誌，在最後寫「Attention」（需要注意）。<strong>先讀這一部分，再去看它指的那幾行。</strong>
+
+日誌存在 `decisions.tsv`（幾個任務共用一個目錄時，在 `.audit/<任務名>.tsv`），預設只留在本機。
+
+只想知道進展：在那個對話裡打 `/ketchup`，它會說變了什麼、哪些事等你拍板。
+
+## 一晚上要做好幾件事
+
+<Copy id="autopilot" code="/poteto-mode 自動駕駛這五個改動，但別合併。我早上自己來合。" />
+
+| 你手上的 | 用哪種做法 | 早上看到 |
+| --- | --- | --- |
+| 一堆不相干的 PR | Autopilot-full | 驗過的已合併 |
+| 同上，想自己合 | Autopilot-stack | 一排驗好的 PR |
+| 要好幾天的大專案 | 轉給 `/figure-it-out` | 按階段推進，有決策日誌 |
+
+## 卡住了？
+
+<Q q="我不敢讓它自己提交。">
+<p>刪掉「提交之前不用問我」，或者用 Autopilot-stack，只做到驗證完。</p>
+</Q>
+<Q q="早上發現它一直在原地打轉。">
+<p>多半是完成標準不夠硬。用 <code>/reflect</code> 記下教訓，用 <code>/correct</code> 把反覆出的錯變成檢查。</p>
+</Q>
+<Q q="我想中途讓它停下。">
+<p>跟它說「暫停」或「我要下線了」。它會收好目前這一步，寫一份續接說明，新對話能接著做。</p>
+</Q>
+
+<Checkpoint id="s7" items={["我知道放手之前要滿足那四條", "我能寫出一份帶完成標準、worktree、決策日誌和停下條件的睡前交代", "早上我先讀「Attention」那一部分"]} />

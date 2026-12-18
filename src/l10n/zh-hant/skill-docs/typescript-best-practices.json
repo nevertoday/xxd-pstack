@@ -1,0 +1,61 @@
+{
+  "description": "TypeScript 的最佳寫法。讀或改任何 .ts 或 .tsx 檔案時使用。",
+  "brief": {
+    "compare": [
+      {
+        "without": "用 `as` 把型別硬轉過去，先讓編譯通過",
+        "with": "在資料進來的地方先驗證，驗證過了才轉型別"
+      },
+      {
+        "without": "用一堆可選欄位拼出幾種情況",
+        "with": "給每種情況加 `kind` 標記，不可能的組合寫不出來"
+      },
+      {
+        "without": "外部資料直接標成 `any`",
+        "with": "外部資料標成 `unknown`，用專案的 schema 函式庫解析"
+      }
+    ],
+    "intro": "先套用 type-system-discipline 原則，再給一張 16 條規則的表，從用 `kind` 區分情況、外部資料用 `unknown`，到測試少 mock、發布的程式碼不留 `console.log`。例子放在 `references/patterns.md`。",
+    "sections": []
+  },
+  "lessons": [
+    {
+      "quote": "Apply the **type-system-discipline** principle skill first.",
+      "quoteTr": "先套用 **type-system-discipline** 這個原則技能。",
+      "title": "先指向總原則再給細則",
+      "does": "它先按通用的型別原則想清楚，再用下面的 TypeScript 寫法落到程式碼裡，表裡沒寫到的情況也有章可循。",
+      "why": "細則總有列不全的時候；開頭一句指向背後的總原則，AI 遇到表外的情況就知道該往哪個方向判斷。",
+      "try": "給一串具體要求前先說總目標：「總原則是讓老人一眼看懂；下面幾條只是例子：字大、少按鈕、不用英文。」"
+    },
+    {
+      "quote": "Discriminant switch > `in` operator > `typeof`/`instanceof` > user-defined type guard > `as`.",
+      "quoteTr": "按標記 switch > `in` 運算子 > `typeof`/`instanceof` > 自訂型別守衛 > `as`。",
+      "title": "用一行排好先後",
+      "does": "要判斷資料是哪種型別時，它從最可靠的寫法開始用，`as` 只當最後一招。",
+      "why": "一串「>」把好幾種做法排成一條隊，AI 一眼就知道先試哪個、哪個是下策，不用逐個解釋。",
+      "try": "有幾種做法時直接排個序：「先查官方文件 > 再看 GitHub issue > 最後才看部落格。」"
+    },
+    {
+      "quote": "A lying guard is worse than `as` because the bug hides behind a name that says it's safe.",
+      "quoteTr": "一個撒謊的守衛比 `as` 更糟，因為 bug 藏在一個說它很安全的名字後面。",
+      "title": "點破看似更好的做法",
+      "does": "它寫的 `isX` 函式會真的檢查每個欄位，不會寫一個名字好聽、其實什麼都不查的空殼。",
+      "why": "AI 以為「換個正式的寫法」就算改進；直接說明這種寫法為什麼更危險，就擋住了表面合規。",
+      "try": "遇到容易走形式的地方先點破：「加了 try/catch 卻什麼都不處理，比不加更糟，因為錯誤被藏起來了。」"
+    },
+    {
+      "quote": "Skip on hot paths (per-frame render, tokenizers, parsers).",
+      "quoteTr": "熱點路徑上不用（每影格渲染、分詞器、解析器）。",
+      "title": "規則後面緊跟例外",
+      "does": "它平時用物件傳參，但在每影格都要跑的程式碼裡不會為了守規矩把效能拖慢。",
+      "why": "例外和規則寫在同一格，還給了具體場景，AI 就不會死守規則，也不會把例外擴大到別處。",
+      "try": "立規矩時順手寫上例外：「回覆都用中文；但錯誤訊息和指令原樣保留英文。」"
+    }
+  ],
+  "blocks": [
+    "# TypeScript best practices（TypeScript 最佳寫法）",
+    "先套用 **type-system-discipline** 這個原則技能。",
+    "| 規則 | 要點 |\n|------|---------|\n| 可辨識聯合 | 用一個 `kind` 字面值做標記來表示幾種變體，讓不可能的狀態根本寫不出來。不要用一袋可選欄位。 |\n| 品牌型別 | 用 `& { readonly __brand: \"X\" }` 給基本型別打上品牌，讓它們沒法被混用。在邊界上驗證一次。品牌只能來自一個真正做了驗證的型別守衛（`input is AgentId`），絕不能來自 `as`。 |\n| 用結構來建模 | 把型別的形狀搭成非法的值根本造不出來。非空用 `[T, ...T[]]`，偶數長度用 `[T, T][]`，範圍用 `start` 加 `duration`。不是靠執行時期檢查，也不是指望精化型別。 |\n| 最簡單的完備型別 | 只要對它的每個操作都能處理所有情況，就保持 `T[]`。只有在寬鬆的型別逼你用 `!`、型別斷言，或者拋出一個「不應該發生」的錯誤時，才收緊成 `NonEmpty<T>`。 |\n| 用 `unknown` 不用 `any` | 外來資料一律是 `unknown`。 |\n| 先用 schema 再寫守衛 | 手寫逐個屬性檢查的型別守衛之前，先用儲存庫裡的執行時期 schema 函式庫，從 schema 推出型別，例如 `z.infer`。 |\n| 不用 `as` 斷言 | 每個 `as` 都是一個等著發生的執行時期崩潰。只在驗證之後才斷言。 |\n| 收窄型別的優先順序 | 按標記 switch > `in` 運算子 > `typeof`/`instanceof` > 自訂型別守衛 > `as`。 |\n| 型別守衛 | 必須真的驗證它聲稱的事。一個撒謊的守衛比 `as` 更糟，因為 bug 藏在一個說它很安全的名字後面。命名為 `isX` 或 `hasX`。 |\n| 窮盡檢查 | 在 default 分支裡直接寫 `const _exhaustive: never = x;`，這樣新加一種變體時編譯器會報錯。 |\n| 用 `satisfies` 不用 `as` | 驗證值，同時不把字面值型別放寬。 |\n| 在邊界上驗證 | 在資料進來的地方解析，轉成一個有名字的領域型別。`Record<string, unknown>`（不管怎麼寫）到這次解析就為止。進來之後就信任型別。見 **boundary-discipline** 原則技能。 |\n| 從已有定義推導型別 | 宣告新 interface 之前，先用 `Pick`/`Omit`/`Parameters`/`ReturnType`/`Awaited`/`typeof`。 |\n| 用物件傳參 | 傳一個物件，不按位置傳參，這樣參數順序一看就懂。熱點路徑上不用（每影格渲染、分詞器、解析器）。 |\n| 真實的測試 | 能跑的就別模擬。優先用框架真實的測試基礎設施，並帶上洩漏 / 資源釋放檢查；介面要在跑起來的建置裡驗證。只模擬本機跑不起來的東西。 |\n| 結構化的執行紀錄 | 優先用結構化日誌記錄診斷訊息，上下文要足夠，光憑一個 id 就能偵錯。上線的程式碼裡不留 `console.log`。 |",
+    "範例：`references/patterns.md`。"
+  ]
+}

@@ -2,7 +2,7 @@
 
 # Guide pstack pour débutants
 
-[English](./README.en.md) · [中文](./README.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Español](./README.es.md) · [Português](./README.pt.md) · **Français** · [Deutsch](./README.de.md) · [Русский](./README.ru.md) · [العربية](./README.ar.md)
+[English](./README.en.md) · [简体中文](./README.md) · [繁體中文](./README.zh-hant.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Español](./README.es.md) · [Português](./README.pt.md) · **Français** · [Deutsch](./README.de.md) · [Русский](./README.ru.md) · [العربية](./README.ar.md)
 
 ### L'IA dit « corrigé ». Vous ouvrez. Toujours cassé.
 
@@ -10,14 +10,14 @@
 
 <a href="https://pstack.xiaoxiaodong.ai/fr/start/1-why/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/fr-1-dark.svg"><img src="assets/doors/fr-1.svg" height="92" alt="Jamais codé ?: 3 leçons · 20 minutes"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/fr/guide/0-what/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/fr-2-dark.svg"><img src="assets/doors/fr-2.svg" height="92" alt="Vous codez: Guide en 9 étapes"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/fr/skills/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/fr-3-dark.svg"><img src="assets/doors/fr-3.svg" height="92" alt="Écrire de bons prompts: 36 skills décortiqués"></picture></a>
 
-<sub>Gratuit · open source · 10 langues</sub>
+<sub>Gratuit · open source · 11 langues</sub>
 
 ![Parcours débutant](https://img.shields.io/badge/Parcours_d%C3%A9butant-3_le%C3%A7ons-8A9A8C?style=flat-square)
 ![Guide](https://img.shields.io/badge/Guide-9_%C3%A9tapes-8A9A8C?style=flat-square)
 ![Skills](https://img.shields.io/badge/Skills-36-D7B9C8?style=flat-square)
 ![How-to](https://img.shields.io/badge/How--to-22_fiches-C9A97A?style=flat-square)
 ![Wiki](https://img.shields.io/badge/Wiki-20_entr%C3%A9es-9AA8C4?style=flat-square)
-![Langues](https://img.shields.io/badge/Langues-10-9AA8C4?style=flat-square)
+![Langues](https://img.shields.io/badge/Langues-11-9AA8C4?style=flat-square)
 ![Outils](https://img.shields.io/badge/Claude_Code_·_Cursor_·_Codex_·_Antigravity-✓-8A9A8C?style=flat-square)
 
 </div>
@@ -85,7 +85,7 @@ Beaucoup l'installent, l'essaient une fois, se disent « ça ne change pas grand
 - **Apprenez à lire ses réponses** : où trouver sa reformulation, sa liste de tâches et ses vérifications, comment savoir si elle a bien travaillé, et quelle phrase envoyer quand elle dérape.
 - **Apprenez à écrire des prompts auprès d'un expert** : lisez le texte intégral des 36 skills, avec quelques phrases de chacune décortiquées : ce que la ligne fait faire à l'IA, pourquoi elle est formulée ainsi et comment la reprendre.
 - **Des mots simples** : chaque page commence par une ligne qui dit ce qu'elle vous aide à faire, et les termes inconnus s'expliquent au survol.
-- **Lisible partout dans le monde** : tout le site existe en 10 langues, de la première leçon au texte complet des skills, pour le lire dans la vôtre.
+- **Lisible partout dans le monde** : tout le site existe en 11 langues, de la première leçon au texte complet des skills, pour le lire dans la vôtre.
 - **Tenu à jour** : vérifié sur la version actuelle de pstack ; chaque commande correspond au dépôt officiel.
 
 ## 🧭 Comment il travaille
@@ -171,7 +171,7 @@ C'est ici que toutes les étapes précédentes paient : seule une IA **capable d
 - **[How-to](https://pstack.xiaoxiaodong.ai/fr/howto/)**: 22 fiches, une tâche chacune
 - **[Wiki](https://pstack.xiaoxiaodong.ai/fr/wiki/)**: 20 notions · une phrase → une analogie → dans pstack → idées reçues ; avec les tableaux des 24 principes et des 22 playbooks
 - **[FAQ](https://pstack.xiaoxiaodong.ai/fr/faq/)**: C'est payant ? Faut-il utiliser Cursor ? Va-t-il abîmer mon code ?
-- **Langues** : Tout le site · 10 langues : leçons pour débutants, guide complet, skills, how-to, wiki et FAQ
+- **Langues** : Tout le site · 11 langues : leçons pour débutants, guide complet, skills, how-to, wiki et FAQ
 
 Appuyez sur <kbd>⌘</kbd> <kbd>K</kbd> en haut à droite de n'importe quelle page pour chercher dans tout le site. Dans le texte, le **surligneur** et le **soulignement épais** marquent l'essentiel, et les termes soulignés en pointillés affichent une explication d'une ligne au survol.
 

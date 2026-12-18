@@ -2,7 +2,7 @@
 
 # pstack 新手教程
 
-[English](./README.en.md) · **中文** · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Español](./README.es.md) · [Português](./README.pt.md) · [Français](./README.fr.md) · [Deutsch](./README.de.md) · [Русский](./README.ru.md) · [العربية](./README.ar.md)
+[English](./README.en.md) · **简体中文** · [繁體中文](./README.zh-hant.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Español](./README.es.md) · [Português](./README.pt.md) · [Français](./README.fr.md) · [Deutsch](./README.de.md) · [Русский](./README.ru.md) · [العربية](./README.ar.md)
 
 ### AI 说「修好了」，你一打开，还是坏的。
 
@@ -10,7 +10,7 @@
 
 <a href="https://pstack.xiaoxiaodong.ai/start/1-why/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/zh-1-dark.svg"><img src="assets/doors/zh-1.svg" height="92" alt="没写过代码: 新手入门 3 课 · 20 分钟"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/guide/0-what/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/zh-2-dark.svg"><img src="assets/doors/zh-2.svg" height="92" alt="会写代码: 9 步完整教程"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/skills/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/zh-3-dark.svg"><img src="assets/doors/zh-3.svg" height="92" alt="想学写提示词: 36 个技能拆解"></picture></a>
 
-<sub>免费 · 开源 · 10 种语言</sub>
+<sub>免费 · 开源 · 11 种语言</sub>
 
 ![新手入门](https://img.shields.io/badge/新手入门-3_课-8A9A8C?style=flat-square)
 ![完整教程](https://img.shields.io/badge/完整教程-9_步-8A9A8C?style=flat-square)
@@ -85,7 +85,7 @@ pstack 是 poteto 写给自己用的。官方文档默认你已经是资深工�
 - **教你看懂回复**：它的复述、待办清单、检查结果在哪，怎么判断它做得对不对，跑偏时回哪一句。
 - **从高手的提示词里学写法**：36 个技能都能读原文，每个还挑了几句拆开讲：这句让 AI 做了什么、为什么这样写、你写提示词时怎么借用。
 - **说人话**：每页标题下有一句话，告诉你这页能帮你做成什么；生词悬停就有解释。
-- **全球都能读**：整个网站都有 10 种语言，从第一课到技能原文，都能用母语读。
+- **全球都能读**：整个网站都有 11 种语言，从第一课到技能原文，都能用母语读。
 - **跟着 pstack 更新**：内容核对到 pstack 当前版本，每个命令都对照过官方仓库。
 
 ## 🧭 它是怎么干活的
@@ -171,7 +171,7 @@ npx skills add backnotprop/pstack
 - **[How-to](https://pstack.xiaoxiaodong.ai/howto/)**：22 篇，一篇只讲一件事
 - **[Wiki](https://pstack.xiaoxiaodong.ai/wiki/)**：20 个概念 · 一句话 → 打个比方 → 在 pstack 里 → 常见误区；含 24 条原则和 22 套剧本对照表
 - **[常见问题](https://pstack.xiaoxiaodong.ai/faq/)**：要钱吗？必须用 Cursor 吗？会不会乱改我的代码？
-- **语言**：全站 10 种语言：新手入门、完整教程、技能、How-to、Wiki、常见问题
+- **语言**：全站 11 种语言：新手入门、完整教程、技能、How-to、Wiki、常见问题
 
 页面右上角 <kbd>⌘</kbd> <kbd>K</kbd> 全站搜索，正文里**荧光笔**和**粗下划线**标的是重点，带虚线的词悬停就有一句话解释。
 

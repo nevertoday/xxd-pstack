@@ -1,0 +1,110 @@
+{
+  "description": "帶使用者走一遍 pstack 的設定、/poteto-mode 的用法，以及怎麼為一件任務挑技能、劇本或原則。輸入 /poteto-help，後面跟上你的問題。",
+  "brief": {
+    "compare": [
+      {
+        "without": "你問怎麼用，它直接開工花掉 token",
+        "with": "回答問題，再給一段提示詞，發不發由你決定"
+      },
+      {
+        "without": "憑印象回答，說不出出處",
+        "with": "先讀要引用的那個檔案，再附上它在 GitHub 上的公開連結"
+      },
+      {
+        "without": "給你一串技能，讓你自己排順序",
+        "with": "預設推薦 `/poteto-mode`，你要多做或少做某件事時才點名單個技能"
+      }
+    ],
+    "intro": "開頭說它只回答 pstack 的問題，給提示詞和出處連結，真要動手的請求就轉到 `/poteto-mode` 去做。",
+    "sections": [
+      "看不出你要什麼就出一道五選一的題，順便查你有沒有跑過 `/setup-pstack`。",
+      "給出三步：裝外掛程式，跑 `/setup-pstack`，用 `/poteto-mode` 開個真任務，再講怎麼少花 token。",
+      "教你寫開頭的提示詞：說目標和怎麼算做完，不列技能，再講怎麼讓它每輪都開著。",
+      "用一張表把你想做的事對到具體技能，再分清 `/how` 和 `/why` 這類容易混的。",
+      "說明 playbook 沒有斜線指令，在 `/poteto-mode` 裡說「babysit this pr」這類話就能點名。",
+      "一張症狀對照表，例如模式幾輪後失效、平行的 AI 互相覆蓋，每條配一個修法。",
+      "指向 `/automate-me`、`/reflect` 和寫技能的 playbook，技能出了錯就單獨開一個 PR 修。",
+      "回覆先給答案，最多一段範例提示詞，再附出處連結。你沒要全部清單就寫短。"
+    ]
+  },
+  "lessons": [
+    {
+      "quote": "The user asked how, and a pstack run spends real tokens, so let them send the prompt.",
+      "quoteTr": "使用者問的是怎麼做，而跑一次 pstack 要花真金白銀的 token，所以讓使用者自己去發那段提示詞。",
+      "title": "禁令後面附上理由",
+      "does": "你問「怎麼用」時，它只給你一段提示詞，不會自作主張開始動手、花你的錢。",
+      "why": "帶上理由（問的是怎麼做、跑一次要花錢），AI 碰到邊緣情況也能自己判斷，而不是死記一條禁令。",
+      "try": "不想讓 AI 動手時寫：「先別改程式碼，只說打算怎麼改；我還要和同事確認一下。」"
+    },
+    {
+      "quote": "ask one multiple-choice question with these options, then answer only the section they pick",
+      "quoteTr": "就問一道選擇題，給出下面這些選項，然後只回答對方選的那一節",
+      "title": "拿不準就出選擇題",
+      "does": "它看不出你要什麼時，會給你一道選擇題，而不是猜著答一大篇。",
+      "why": "選擇題幾秒就能答完，AI 也只需要回答你選中的那一部分。",
+      "try": "加一句：「拿不準我要哪種，就問我：A 簡短版，B 詳細版，C 帶程式碼版。」"
+    },
+    {
+      "quote": "Check the state that changes the answer, and mention it only when it does",
+      "quoteTr": "檢查那些會改變答案的狀態，只在它確實改變答案時才提",
+      "title": "只在改變答案時才提",
+      "does": "它只在你沒做設定、而這又正好影響答案時才提醒你，不會每次都嘮叨。",
+      "why": "「只在它改變答案時才提」給提醒裝了一個開關，AI 就不會把所有檢查結果都倒給你。",
+      "try": "讓 AI 排行程時寫：「天氣會影響行程時再提天氣，否則別提。」"
+    },
+    {
+      "quote": "Lead with the answer. Give at most one example prompt in a code block",
+      "quoteTr": "先給答案。最多給一個範例提示詞，放在程式碼區塊裡",
+      "title": "定好開頭和數量上限",
+      "does": "回答第一句就是答案，最多附一段範例提示詞，沒有長長的鋪陳。",
+      "why": "規定開頭說什麼、最多給幾個，就直接定住了回覆的形狀，比「簡潔點」具體得多。",
+      "try": "提問時加一句：「第一句直接給結論，例子最多一個。」"
+    }
+  ],
+  "blocks": [
+    "# Poteto help（pstack 使用幫助）",
+    "回答使用者關於 pstack 的問題，給對方一段可以直接發出去的提示詞，並附上答案出自哪個檔案的連結。如果是求助類的問題，不要開始動手。使用者問的是怎麼做，而跑一次 pstack 要花真金白銀的 token，所以讓使用者自己去發那段提示詞。",
+    "要求動手做事的訊息，例如「用 pstack 修一下這個 bug」，不算求助問題。讀 [`poteto-mode`](../poteto-mode/SKILL.md)，按它的方式把事做了，並提一次：用 Custom Mode 可以讓它一直開著。",
+    "這個檔案把問題對應到存有答案的技能和指南頁面。細節以那些檔案為準。引用之前，先讀你要指過去的那個檔案；它和這份對照表說法不一致時，信它。這裡的連結指向已安裝的外掛程式，使用者可能打不開，所以給使用者那個檔案的公開版本：`https://github.com/cursor/plugins/blob/main/pstack/` 後面接上它的路徑。",
+    "## 弄清對方需要什麼",
+    "從訊息和前面聊過的內容推斷對方需要什麼。點名了具體情況的，例如「哪個技能能審 PR？」，直接去對應的那一節。如果還是不清楚對方需要什麼，就問一道選擇題，給出下面這些選項，然後只回答對方選的那一節：",
+    "- 完成設定\n- 用 `/poteto-mode` 開始一個任務\n- 為某種情況挑一個技能\n- 修好一次跑偏的執行\n- 把 pstack 改成自己的",
+    "檢查那些會改變答案的狀態，只在它確實改變答案時才提：",
+    "- 沒有 pstack 設定檔案（Cursor 裡是 `~/.cursor/rules/pstack-models.mdc`，Claude Code 裡是 `~/.claude/rules/pstack-models.md`，其他工具裡是 `~/.agents/pstack-models.md`），說明這位使用者還沒跑過 `/setup-pstack`，所以每個角色都用預設模型。\n- 專案裡沒有 `verify-*` 技能或其他驅動應用程式的工具，說明 AI 沒有寫好腳本的辦法去操作應用程式。問題是關於怎麼證明改動有效時，提一下 `/create-verification-skill`。\n- 專案裡沒有形式驗證技能，說明除了測試碰得到的部分，沒有任何性質被檢查過。問題是關於競態、不變式或其他測試很少碰到的情況時，提一下 `/create-formal-verification-skill`。如果已經有一個，而且它涵蓋的程式碼在它記錄的最後同步提交之後改過，那麼問題涉及那部分程式碼時，提一下 `/maintain-formal-verification-skill`。",
+    "如果模型規則不存在、而這又有影響，就問使用者想不想現在給每個角色選模型、定一個推理預算。有影響的情況是：使用者是新手，問題和設定或費用有關，或者答案取決於跑的是哪些模型。每個對話最多問一次。如果對方需要什麼也不清楚，就把兩個問題一起問。給出兩個選擇：",
+    "- 現在：給對方 `/setup-pstack` 讓對方輸入，同時也回答對方的問題。\n- 以後：回答對方的問題，再加一行說明：在對方執行 `/setup-pstack` 之前，每個角色都用預設模型。",
+    "## 完成設定",
+    "1. 在對話裡用 `/add-plugin pstack` 安裝，或者從側邊欄的 Customize 裡裝。不在 Cursor 裡的話，執行 `npx skills add backnotprop/pstack`，然後挑選技能。\n2. 執行 [`/setup-pstack`](../setup-pstack/SKILL.md)。它會問推理預算，給每個角色對應一個模型，然後寫一條規則。這條規則對新對話生效。接著它會各提議一次，為專案生成一個驗證技能和一個形式驗證技能，除非專案裡已經有了。\n3. 用 `/poteto-mode`、一個目標和一個能判斷通過或失敗的檢查，開始一個真實任務。",
+    "在使用者呼叫某個技能之前，光安裝什麼都不會改變。只有 `/setup-pstack` 會因為使用者說的話而自動載入。[README](../../README.md) 和 [指南第 1 頁](../../docs/guide/01-setup.md) 裡有細節。按 [`references/prompting.md`](references/prompting.md)，提議和對方一起斟酌第一條提示詞。",
+    "如果擔心的是費用，就說清 token 花在哪裡、怎麼少花。pstack 會在幫手 AI 和審查小組上多花 token。重跑 `/setup-pstack`，選一個更小的預算或更便宜的模型。設成 `auto` 或 `inherit-parent` 的角色會用對話本身的模型跑；如果對話用的是 Auto 或更便宜的模型，就能省 token。小組清單短一些，派出的幫手 AI 就少一些，每個項目一個。把 `/poteto-mode` 留給需要嚴謹的工作。",
+    "pstack 是為 Cursor 打造的，也能裝進 Claude Code：先 `/plugin marketplace add cursor/plugins`，再 `/plugin install pstack@cursor-plugins`。在那裡，每個指令都要加 `pstack:` 前綴，例如 `/pstack:poteto-mode`。[Claude Code 配接說明](../../docs/harness/claude-code.md) 把 Cursor 裡的名字對應過去；需要 Cursor 獨有功能（例如 Bugbot 或 Automations）的步驟會略過，並留一行說明。",
+    "這個鏡像版的技能也能透過 `npx skills add backnotprop/pstack` 用在其他工具裡（Claude Code、Codex、Pi、OpenCode 等）。[`poteto-mode`](../poteto-mode/SKILL.md) 的「Harness」一節，把 Cursor 的幫手 AI、提問、對話紀錄和設定路徑，對應到各個工具自己的版本。Custom Modes 和 `/loop` 是 Cursor 的功能。",
+    "## 用 `/poteto-mode` 開始一個任務",
+    "`/poteto-mode` 會給任務挑一個劇本，把劇本的步驟抄進待辦清單，再在步驟需要時執行其他技能。好的提示詞說清目標，以及怎麼判斷做完了。它不列技能，因為手寫的步驟順序往往會漏掉或打亂劇本本來會保留的步驟。幫人斟酌提示詞之前，先讀 [`references/prompting.md`](references/prompting.md)。[指南第 2 頁](../../docs/guide/02-poteto-mode.md) 裡有例子。",
+    "`/poteto-mode` 會不會一直開著，取決於使用者怎麼啟動它：",
+    "- 在 `/poteto-mode` 上按 Enter，技能只附在這一則訊息上。隨著對話往下走，它的作用會慢慢變弱。\n- 在 Mac 上按 Option+Enter、在 Windows 上按 Alt+Enter，或者在技能項目裡點 Use as Mode，會把它變成一個 Custom Mode。在使用者退出這個模式之前，它每一輪都留在前面聊過的內容裡；閒聊的輪次裡它不介入。\n- Cursor 的文件寫著 Custom Modes 可以在 Agents Window 和 CLI 裡用。在其他地方，每個新任務都用 `/poteto-mode` 開頭。",
+    "聊到這個話題時，附上 [Cursor 的技能文件](https://cursor.com/docs/skills) 連結。對話進行到一半時說「new task」，模式就會重新挑一個劇本。`/poteto-mode` 派幫手 AI 去做劇本步驟時，已經在用 `poteto-agent`。想讓你自己派的幫手 AI 也有同樣的風格，就用 `subagent_type: \"poteto-agent\"` 來派。",
+    "## 挑一個技能",
+    "預設的答案是 `/poteto-mode`，它會在步驟需要時執行大部分其他技能。當使用者想要的某樣東西比劇本給的多一點或少一點時，直接點名一個技能。推薦之前先讀那個技能，並給一個範例提示詞。",
+    "| 使用者想要 | 技能 |\n|---|---|\n| 嚴謹地做任何不簡單的任務 | [`/poteto-mode`](../poteto-mode/SKILL.md) |\n| 在 AI 動手之前，確認它理解了使用者的目標和問題 | [`/in-your-own-words`](../in-your-own-words/SKILL.md) |\n| 發出提示詞之前，把它改得更深而不是更大：頂尖行家會補充什麼、行家用的原始材料和方法，以及一個外部檢查。它只交回提示詞，不做任務 | [`/sharpen`](../sharpen/SKILL.md) |\n| 學會行家怎麼稱呼自己在做的東西，包括從相鄰領域借來的詞，每個引用的出處都核對過，再用這些詞重寫自己的描述 | [`/reframe`](../reframe/SKILL.md) |\n| 知道程式碼現在怎麼運作，或者新程式碼該放在哪裡 | [`/how`](../how/SKILL.md) |\n| 知道程式碼為什麼是這個樣子，或者某個數字是從哪來的 | [`/why`](../why/SKILL.md) |\n| 聽人用大白話講懂一處改動或一個子系統 | [`/teach`](../teach/SKILL.md) |\n| 追上自己最近在某個話題上做過的事 | [`/recall`](../recall/SKILL.md) |\n| 追上這個對話裡自從自己上一則訊息以來變了什麼：用大白話和小圖，等自己拍板的每件事都列出來，光看回覆就能做決定 | [`/ketchup`](../ketchup/SKILL.md) |\n| 像 `/ketchup` 那樣追上進度，但做成一段帶字幕的投影片短片，等拍板的事以文字放在影片下面 | [`/ketchup-video`](../ketchup-video/SKILL.md) |\n| 知道一個小 diff 在它自身之外可能弄壞什麼 | [`/blast-radius`](../blast-radius/SKILL.md) |\n| 寫跨函式邊界的程式碼之前，先定好型別和模組結構 | [`/architect`](../architect/SKILL.md) |\n| 同一份說明拿到幾份嘗試，合併成最好的一份 | [`/arena`](../arena/SKILL.md) |\n| 以雲端幫手 AI 的方式，分塊平行檢查，或者讓幾個幫手競速 | [`/swarm`](../swarm/SKILL.md) |\n| 讓不同的模型審一個 diff，並試著把它弄壞 | [`/interrogate`](../interrogate/SKILL.md) |\n| 有便宜的本機測試時，先寫測試再修 bug | [`/tdd`](../tdd/SKILL.md) |\n| 對 `.ts` 或 `.tsx` 的工作套用 TypeScript 規則 | [`/typescript-best-practices`](../typescript-best-practices/SKILL.md) |\n| 審查之前去掉註解，由一個沒寫這些註解的審閱者來做 | [`/no-comments`](../no-comments/SKILL.md) |\n| 清掉文字裡的 AI 腔 | [`/unslop`](../unslop/SKILL.md) |\n| 按標準寫文件、RFC、README、PR 說明或提交訊息 | [`/technical-writing`](../technical-writing/SKILL.md) |\n| 用大白話再聽一遍上一則回覆 | [`/bro`](../bro/SKILL.md) |\n| 給 AI 一個寫好腳本的辦法去操作應用程式、證明行為 | [`/create-verification-skill`](../create-verification-skill/SKILL.md) |\n| 讓驗證技能和它的功能地圖重新和應用程式對上 | [`/maintain-verification-skill`](../maintain-verification-skill/SKILL.md) |\n| 對競態、不變式或其他測試很少碰到的性質做形式驗證 | [`/create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |\n| 被涵蓋的程式碼改了之後，讓形式驗證重新對上，並弄清一次失敗是驗證跟程式碼脫節了，還是真有 bug | [`/maintain-formal-verification-skill`](../maintain-formal-verification-skill/SKILL.md) |\n| 把一個 TLA+ 模型或一份 Lean 4 證明畫成 Mermaid 圖，附上走到每處違反規則或每個沒證完的缺口的最短路徑 | [`/statechart`](../statechart/SKILL.md) |\n| 報告或依據一個效能數字行動之前，先核對一遍 | [`/benchmark-checklist`](../benchmark-checklist/SKILL.md) |\n| 跑一個很大或橫跨很多地方的改動，或者一個要離開一陣、回來再審的改動 | [`/figure-it-out`](../figure-it-out/SKILL.md) |\n| 執行過程中記一份決策日誌，事後回頭看 | [`/show-me-your-work`](../show-me-your-work/SKILL.md) |\n| 給每個角色選模型，定一個推理預算 | [`/setup-pstack`](../setup-pstack/SKILL.md) |\n| 把自己的工作習慣變成一個個人模式技能 | [`/automate-me`](../automate-me/SKILL.md) |\n| 把一件做完的任務教會的東西，變成對技能的修改 | [`/reflect`](../reflect/SKILL.md) |\n| 別讓 AI 在這個儲存庫裡一再犯同樣的錯 | [`/correct`](../correct/SKILL.md) |\n| 審查寫給 AI 看的文字，把能強制執行的規則換成程式碼和檢查，剩下的用盲測消融來刪減 | [`/no-prose`](../no-prose/SKILL.md) |\n| 做一個頁面，上面的按鈕能透過 webhook 喚醒 Grok Bot | [`/make-bot-ui`](../make-bot-ui/SKILL.md) |\n| 在 pstack 裡找到路 | `/poteto-help` |",
+    "如果這個目錄旁邊有某個技能目錄不在表裡，就讀它的 frontmatter，按它的描述來對應。`principle-*` 目錄放在下面的原則部分裡講。",
+    "容易混的幾組：",
+    "- `/how` 解釋程式碼在做什麼。`/why` 解釋背後的原因。`/teach` 執行其中一個或兩個，再用大白話講出結果。\n- `/arena` 給每個幫手同一份說明，然後合併最好的部分。`/swarm` 把工作切成幾塊或進行競速，交回一份報告。\n- `/interrogate` 審 diff 本身。`/blast-radius` 找 diff 之外的破壞，並證明讓這個改動安全的那一個事實。\n- `/recall` 跨最近的幾個對話，重建前面聊過的內容。`/ketchup` 只管這個對話裡、從使用者上一則訊息以來的部分。接著某一個具體的對話或分支繼續做，用的是 Session pickup 劇本。\n- `/figure-it-out` 設計一次嚴謹的執行。Autonomous run 劇本把一個任務一直推到完成條件。\n- `/correct` 從 AI 反覆犯的錯出發，把修法寫進結構裡。`/no-prose` 由上而下審查現有的文件、規則和技能，刪掉沒通過盲測消融的文字。",
+    "不在 pstack 裡的：",
+    "- `/deslop`、`control-cli` 和 `control-ui` 在 `cursor-team-kit` 外掛程式裡。\n- `/loop` 和 `/create-skill` 是 Cursor 內建的。\n- pstack 沒有 `/orchestrate` 技能。如果斜線選單裡出現了 `/orchestrate`，那是別的外掛程式提供的。",
+    "## 劇本和原則",
+    "劇本是 `/poteto-mode` 裡面的步驟清單，不是技能，所以沒有斜線指令。在 `/poteto-mode` 裡，描述任務就會挑中一個劇本，下面這些說法能直接點名一個：",
+    "- 「babysit this pr」或「check on pr 123」會執行 Babysit。它把 PR 推到可以合併的狀態，然後停在那裡。除非使用者要求合併（merge、land 或 ship），否則它不合併。\n- 「land the stack」會執行 Shipping。\n- 「take over this branch」會執行 Session pickup。\n- 「pause safely」會執行 Pause safely。\n- 「full autopilot on this queue」會執行 Autopilot-full。「autopilot, don't merge」會執行 Autopilot-stack。\n- 「run the eval playbook」會執行 Eval。",
+    "不開 `/poteto-mode` 時，「babysit this pr」這類說法可能會啟動 Cursor 自己做同一件事的技能。[`poteto-mode`](../poteto-mode/SKILL.md) 的「Playbooks」一節列出了每個劇本。[指南第 6 頁](../../docs/guide/06-verify-and-ship.md) 講了怎麼開 PR、盯 PR 和合併 PR。",
+    "pstack 沒有做計畫的技能。Cursor 的 Plan Mode 可以和它一起用。對於跨好幾個階段或一串疊起來的 PR 的工作，讓 `/poteto-mode` 出一份計畫，就會執行 [Multi-phase plan 劇本](../poteto-mode/playbooks/multi-phase-plan.md)，它只寫計畫，不去實作。如果是設計上的問題，Prototype 劇本或 `/architect` 會先在程式碼裡把它定下來。",
+    "原則是只有一條規則的技能，`/poteto-mode` 會讀它們，並在回覆裡引用。使用者很少直接呼叫原則，而是用原則的名字來引導，例如「用上 prove it works，把真實輸出給我看」。輸入 `/principle-<name>` 仍然可以依需求載入一個。[指南第 8 頁](../../docs/guide/08-principles.md) 列出了它們。",
+    "## 修好一次跑偏的執行",
+    "| 症狀 | 解決辦法 |\n|---|---|\n| 幾輪之後模式就不起作用了 | 它是用 Enter 啟動的。改成以 Custom Mode 啟動，或者每個任務都用 `/poteto-mode` 開頭。 |\n| 一個問題被當成了上一個任務的下一步 | 說「new task」，或者說這一輪不需要這個模式。 |\n| 換了模型卻沒效果 | `/setup-pstack` 寫的規則對新對話生效。開一個新對話。 |\n| 跑起來比預想的貴 | 見「完成設定」下面講費用的那一段。 |\n| 某個技能沒有自己載入 | 只有 `/setup-pstack` 會因為使用者說的話而自動載入。其他技能在使用者輸入它們、或者 `/poteto-mode` 執行它們時才載入，而它並不會執行每一個技能。 |\n| 幾個平行的 AI 互相覆蓋了對方的改動 | 給每個 AI 各自的 worktree，或者把它們當雲端幫手 AI 來跑，每個都有自己的機器。 |\n| 一次整夜的執行動了不少，卻什麼都沒做完 | `/loop` 需要一個能判斷通過或失敗的檢查，而不是一段時間長度。見 [指南第 7 頁](../../docs/guide/07-overnight.md)。 |\n| 回覆看到建置變綠就說成功了 | 要真實的指令、流程、存下來的值或效能分析結果。這就是 prove-it-works 原則。 |",
+    "如果一次執行跑偏了，[`references/prompting.md`](references/prompting.md) 裡有一句話就能糾偏的提示。[指南第 10 頁](../../docs/guide/10-recipes-and-pitfalls.md) 有更多坑，以及值得照抄的做法。",
+    "## 把 pstack 改成自己的",
+    "- [`/automate-me`](../automate-me/SKILL.md) 根據使用者自己的歷史紀錄，起草一個個人模式技能，和 `/poteto-mode` 搭配使用。\n- 一次工作階段之後用 [`/reflect`](../reflect/SKILL.md)，它會把這次的教訓變成技能修改，由使用者批准。\n- `/poteto-mode write a skill for <workflow>` 會執行寫技能的劇本。eval 劇本會對一次技能修改做盲測。\n- 某個技能表現不對，就單獨開一個 PR 去修，不要在它出錯的那個功能開發裡順手修。",
+    "[指南第 9 頁](../../docs/guide/09-make-it-yours.md) 對這幾樣都有講。",
+    "## 回覆",
+    "先給答案。最多給一個範例提示詞，放在程式碼區塊裡；有合適的，就從 [`references/recipes.md`](references/recipes.md) 改編，然後附上那個檔案的連結。保持簡短，除非使用者要的是整張地圖。"
+  ]
+}

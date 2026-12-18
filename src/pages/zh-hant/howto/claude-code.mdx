@@ -1,0 +1,209 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: claude-code
+time: 裝好 5 分鐘，讀完 10 分鐘
+for: 平時用 Claude Code，想在裡面用 pstack
+step: 1
+tldr: "兩條指令裝好，指令前加 pstack:，依「均衡」方案配模型，再開一個新對話。"
+description: "在 Claude Code 裡裝 pstack、指令前加 pstack: 前綴、三套現成的模型設定怎麼選，以及被略過的 Cursor 功能和自動更新。"
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Tabs from "../../../components/Tabs.astro";
+import Cmd from "../../../components/Cmd.astro";
+import ToolPick from "../../../components/ToolPick.astro";
+
+## 先裝上
+
+在 Claude Code 的對話框裡，依序輸入這兩條：
+
+<Copy id="cc-plugin" title="從外掛商店裝" code={`/plugin marketplace add cursor/plugins
+/plugin install pstack@cursor-plugins`} />
+
+裝的是全套，`/poteto-mode` 要的東西都在。拿不準就用這個。
+
+**想自己挑技能**，在終端機裡（不是對話框裡）輸入：
+
+<Cmd c="npx skills add backnotprop/pstack" />
+
+勾好技能，工具選 Claude Code，技能會放進 `.claude/skills/`。怎麼挑看[只裝幾個技能](/zh-hant/howto/pick-skills/)。
+
+## 指令前面加 pstack:
+
+用外掛商店裝的，指令都掛在外掛程式名稱下面。`!/poteto-mode` 它不認，要打成：
+
+<Cmd c="!/pstack:poteto-mode" />
+
+其他指令也一樣，例如 `!/pstack:how`。這是 Claude Code 給外掛程式定的規矩，免得兩個外掛程式的指令撞名。用 `npx skills` 裝的沒有這個前綴。
+
+網站上的指令預設就依外掛版寫，複製就能用。用 `npx skills` 裝的，在這裡選「npx 裝的」：
+
+<ToolPick />
+
+<Callout type="warn" title="技能不會自己跳出來">
+除了 `setup-pstack`，每個技能都要你親手打出來才會執行。你說「幫我修個 bug」，它不會自己啟用 `/pstack:poteto-mode`。
+</Callout>
+
+## 選模型，然後開新對話
+
+裝完先跑一次：
+
+<Cmd c="/pstack:setup-pstack" />
+
+它會問你<Term k="推理预算" text="推理預算" />（讓模型想多久），再給每個<Term k="模型角色" text="模型角色" />配一個模型。最後寫出一個檔案：`~/.claude/rules/pstack-models.md`。
+
+Claude Code 每次開新對話，都會讀這個資料夾裡的 `.md` 檔案。所以<mark>跑完 setup，退出重開一個對話再開始工作</mark>。目前對話用的還是舊設定。
+
+模型寫成「名字 + 檔位」，例如 `opus xhigh`。名字只有 `opus`、`sonnet`、`haiku`、`fable`。這些行放在這一個檔案裡就行，不要抄進 `CLAUDE.md`。
+
+## 怎麼配最好
+
+**大多數人選「均衡」就行**：對話用 opus，寫程式碼交給 sonnet。
+
+為什麼？兩樣東西決定用什麼模型：
+
+- **對話模型**：你用 `/model` 選的那個，就是你直接對話的 AI。它負責挑做法、分派工作、審每一份改動。
+- **設定檔裡的每一行**：派出去做事的幫手 AI（<Term k="子代理" text="子代理" />）各用什麼模型。
+
+pstack 預設寫程式碼、做判斷都用 opus 5.5。審查小組是 fable、opus、gemini 各一個。Claude Code 用不了 gemini，那個座位變成 `inherit-parent`，意思是跟著對話模型走。
+
+所以什麼都不改，幾乎所有工作都是 opus 做的，花費最高。均衡方案把寫程式碼換成 sonnet，價錢減半。審查的第三個座位也換成 sonnet，三個座位是三個不同的模型。
+
+價錢是 2026 年 10 月的 API 標價，每百萬 <Term k="token" text="token" />。用訂閱的話，貴的型號額度用得快：
+
+| 型號 | 輸入 / 輸出 | 適合 |
+| --- | --- | --- |
+| fable | $10 / $50 | 最強，預設只坐審查席 |
+| opus | $4 / $20 | 對話、做判斷、寫文字 |
+| sonnet | $2 / $10 | 寫程式碼、審查的一個座位 |
+| haiku | $0.1 / $0.5 | 不建議用 |
+
+haiku 不建議用：檢查結果用 `swarm workers` 那一行的模型，換成最便宜的，檢查也會變弱。
+
+### 三套方案
+
+<Tabs id="cc-plans" label="選一套方案" items={[["balanced", "均衡（推薦）"], ["cheap", "省錢"], ["max", "不計成本"]]}>
+<div slot="balanced">
+
+**對話用 opus，寫程式碼和檢查交給 sonnet，審查三個座位：fable、opus、sonnet。**
+
+對話要讀懂你、審改動，給 opus。寫程式碼的幫手拿到的是說清楚了的工作，sonnet 做得了。做判斷、寫文字的還是 opus。
+
+<Copy id="cc-plan-balanced" title="~/.claude/rules/pstack-models.md（均衡）" code={`# pstack model configuration. One line per role. Delete a line to fall back to the skill default.
+# defaults: 3
+# budget: large (xhigh)
+feature, refactoring: sonnet xhigh
+bug-fix: sonnet xhigh
+perf-issue: sonnet xhigh
+hillclimb: sonnet xhigh
+judgment and prose: opus xhigh
+arena runners: fable high, opus high, sonnet high
+arena cross-judge pool: opus high, inherit-parent
+swarm workers: sonnet high
+interrogate reviewers: fable high, opus high, sonnet high`} />
+
+</div>
+<div slot="cheap">
+
+**對話用 sonnet，寫程式碼的行填 `inherit-parent`，預算選 medium。**
+
+`inherit-parent` 跟著對話變成 sonnet，做判斷的還是 opus。medium 把每個角色降一檔：xhigh 變 high，審查的 high 變 medium。審查小組去掉 fable，只留兩個座位。複雜的工作先用 `/model` 換回 opus 再開始。
+
+<Copy id="cc-plan-cheap" title="~/.claude/rules/pstack-models.md（省錢）" code={`# pstack model configuration. One line per role. Delete a line to fall back to the skill default.
+# defaults: 3
+# budget: medium (high)
+feature, refactoring: inherit-parent
+bug-fix: inherit-parent
+perf-issue: inherit-parent
+hillclimb: inherit-parent
+judgment and prose: opus high
+arena runners: opus medium, inherit-parent
+arena cross-judge pool: opus medium, inherit-parent
+swarm workers: inherit-parent
+interrogate reviewers: opus medium, inherit-parent`} />
+
+</div>
+<div slot="max">
+
+**對話用 opus，寫程式碼、做判斷、檢查都給 opus，審查三個座位開到 xhigh。**
+
+fable 為什麼不拿去做判斷？pstack 規定，審查小組之外，fable 只在你點名、或者 opus 同一件事連著兩次沒做成時才用。某件事想讓它上，在提示詞裡說「這次用 fable」。fable 的標價是 opus 的 2.5 倍。帳號用不了 fable 的，setup 裡選不到它。
+
+<Copy id="cc-plan-max" title="~/.claude/rules/pstack-models.md（不計成本）" code={`# pstack model configuration. One line per role. Delete a line to fall back to the skill default.
+# defaults: 3
+# budget: large (xhigh)
+feature, refactoring: opus xhigh
+bug-fix: opus xhigh
+perf-issue: opus xhigh
+hillclimb: opus xhigh
+judgment and prose: opus xhigh
+arena runners: fable xhigh, opus xhigh, sonnet xhigh
+arena cross-judge pool: opus high, inherit-parent
+swarm workers: opus xhigh
+interrogate reviewers: fable xhigh, opus xhigh, sonnet xhigh`} />
+
+</div>
+</Tabs>
+
+預算最高就是 large：pstack 裡沒有哪個角色會超過 xhigh。檔案裡 `# defaults: 3` 那一行要留著，沒有它，pstack 會當成舊版寫的檔案，提醒你重跑 setup。
+
+### 怎麼寫進去
+
+1. 用 `/model` 選好對話模型。
+2. 跑 `/pstack:setup-pstack`，預算依方案選。
+3. 它問要不要改角色時，把上面的檔案貼給它，讓它照著寫。
+4. 退出，開一個新對話。
+
+## 看到 Skipped in Claude Code
+
+Cursor 的排程任務、Bugbot 審查機器人、雲端代理，Claude Code 都沒有。用到它們的步驟會被略過，回覆裡留一行，然後接著做：
+
+<Copy id="cc-skip" title="你會看到這樣一行" code="Skipped in Claude Code: <哪一步>. <為什麼略過>." />
+
+開 <Term k="PR" text="PR" /> 不受影響，它會改用 `gh pr create`。`/loop` 這裡也有。如果它說留了佔位符（例如缺一個連結），看一眼缺什麼，需要就自己補上。
+
+## 打開自動更新
+
+Claude Code 預設不更新第三方外掛程式。打開自動更新：
+
+1. 在對話框輸入 `/plugin`。
+2. 打開 **marketplaces** 分頁。
+3. 選取 `cursor-plugins`。
+4. 選 **enable auto-update**。
+
+想手動更新，在終端機裡執行：
+
+<Cmd c="claude plugin update pstack@cursor-plugins" />
+
+更新後預設模型變了，舊的設定檔還會用舊模型。處理辦法看[更新、檢視、解除安裝](/zh-hant/howto/update-remove/)。
+
+## 解除安裝或暫停
+
+在對話框裡輸入：
+
+<Cmd c="/plugin uninstall pstack@cursor-plugins" />
+
+再輸入 `/reload-plugins`，或者重開 Claude Code。只想暫停一陣，把 `uninstall` 換成 `disable`，要用時換成 `enable`。跑過 setup 的，解除安裝完把 `~/.claude/rules/pstack-models.md` 也刪掉，不然每個新對話還會讀它。
+
+## 卡住了？
+
+<Q q="打了指令沒反應，選單裡也找不到。">
+從外掛商店裝的，要打 `!/pstack:poteto-mode`，不帶 `pstack:` 它不認。先輸入 `/pstack:`，選單會只列出 pstack 的指令。
+</Q>
+<Q q="跑完 setup，換的模型沒生效。">
+設定檔只在新對話開始時讀。退出重開一個對話。還不行，就打開 `~/.claude/rules/pstack-models.md`，看那一行是不是你選的模型。
+</Q>
+<Q q="回覆說 /arena 略過了評審，或者沒找到別家的審閱者。">
+有幾步要求「另一家」的模型來審，例如 `/arena` 的評審。Claude 的模型（包括 fable）都算同一家，所以它會略過評審、自己挑，並說一聲。`arena cross-judge pool` 那一行在這裡幾乎用不上。想要別家的眼光，把要緊的審查拿到 Codex 或 Cursor 裡再跑一次 `/interrogate`。
+</Q>
+<Q q="技能裡寫的是 Cursor 的叫法，要我自己換嗎？">
+不用，外掛程式裡帶了對照說明（`docs/harness/claude-code.md`），AI 自己換算。例如 `.cursor/rules/` 改讀 `CLAUDE.md`（沒有就讀 `AGENTS.md`），雲端代理改成本機的 <Term k="worktree" text="worktree" />。
+</Q>
+<Q q="AI 說 Skill 工具呼叫不了 pstack 的技能，壞了嗎？">
+沒壞。在 Claude Code 裡，大部分 pstack 技能本來就呼叫不了。AI 會直接讀那個技能的 `SKILL.md` 照著做。你照常打指令就行。
+</Q>
+<Q q="放它跑了一晚上，早上發現停在權限確認上。">
+放手之前，先放行常用指令：git、gh、測試和建置指令。Claude Code 內建的 `/fewer-permission-prompts` 會找出你常用的只看不改的指令，寫進專案的 `.claude/settings.json`。會改東西的指令，放不放你自己定。
+</Q>

@@ -1,0 +1,91 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: update-remove
+time: 讀 4 分鐘
+for: 想更新 pstack、看看裝了什麼，或者把它移除
+step: 1
+tldr: 按當初的裝法找到更新和解除安裝指令；更新後重跑一次 /setup-pstack，解除安裝後把設定檔也刪掉。
+description: 按你當初的裝法，找到檢視、更新、解除安裝的指令。重點是一個坑：更新後預設模型變了，舊的設定檔還寫著舊模型。
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Cmd from "../../../components/Cmd.astro";
+import Tabs from "../../../components/Tabs.astro";
+
+## 按裝法找指令
+
+按你當初輸入的指令選：
+
+- `npx skills add` → skills 命令列
+- `/plugin install` → Claude Code 外掛程式
+- `/add-plugin` → Cursor 外掛程式
+- `agy plugin install` → Antigravity 外掛程式
+
+記不清的話：指令要帶 `pstack:` 前綴的，是 Claude Code 外掛程式。
+
+<Tabs id="ur" items={[["skills","skills 命令列"],["cc","Claude Code 外掛程式"],["cursor","Cursor 外掛程式"],["agy","Antigravity 外掛程式"]]}>
+<div slot="skills">
+<p>在終端機裡執行（不是在 AI 對話框裡）：</p>
+<p><Cmd c="npx skills list" /> 看裝了哪些技能。</p>
+<p><Cmd c="npx skills check" /> 檢查有沒有新版本。</p>
+<p><Cmd c="npx skills update" /> 更新到最新。</p>
+<p><Cmd c="npx skills remove" /> 解除安裝技能。</p>
+<p>不加 <code>-g</code> 裝的，只在當時那個專案裡。</p>
+</div>
+<div slot="cc">
+<p>第三方外掛程式預設不自動更新。手動更新一次（在終端機裡執行）：</p>
+<p><Cmd c="claude plugin update pstack@cursor-plugins" /></p>
+<p>想自動更新：輸入 <code>/plugin</code>，打開 <strong>marketplaces</strong> 分頁，選取 <code>cursor-plugins</code>，再選 <strong>enable auto-update</strong>。</p>
+<p>下面幾條在 Claude Code 的對話框裡輸入：</p>
+<p><Cmd c="/plugin list" /> 看裝了哪些外掛程式、有沒有開啟。</p>
+<p><Cmd c="/plugin uninstall pstack@cursor-plugins" /> 解除安裝。</p>
+<p><Cmd c="/plugin disable pstack@cursor-plugins" /> 只是暫停，以後用 <code>/plugin enable pstack@cursor-plugins</code> 再打開。</p>
+<p>解除安裝、暫停以後輸入 <code>/reload-plugins</code>，或者重開 Claude Code。裝的時候加的外掛商店也想刪：<code>/plugin marketplace remove cursor-plugins</code>。注意，它會把從這個商店裝的其他外掛程式一起移除。</p>
+</div>
+<div slot="cursor">
+<p>在側邊欄的 Customize 裡管理。pstack 沒寫 Cursor 外掛程式的更新步驟，以 Cursor 的介面為準。</p>
+</div>
+<div slot="agy">
+<p>在終端機裡執行：</p>
+<p><Cmd c="agy plugin install https://github.com/backnotprop/pstack" /> 更新：再裝一次，會替換舊的。</p>
+<p><Cmd c="agy plugin list" /> 看裝了哪些外掛程式、有沒有開啟。</p>
+<p><Cmd c="agy plugin uninstall pstack" /> 解除安裝。</p>
+<p><Cmd c="agy plugin disable pstack" /> 只是暫停，以後用 <code>agy plugin enable pstack</code> 再打開。</p>
+</div>
+</Tabs>
+
+## 更新以後：重跑一次 setup
+
+`/setup-pstack` 會把每個<Term k="模型角色" text="模型角色" />的模型一行一行寫進設定檔。新版本換了預設模型，你的檔案裡寫的還是舊的。<mark>技能讀到這一行，就照舊用舊模型</mark>。
+
+<Cmd c="/setup-pstack" />
+
+它認得出舊的預設值，會換成新的，並告訴你換了哪些。你特意選的模型會保留。設定檔是舊版寫的，`/poteto-mode` 每個對話會提醒你一次。
+
+它認不出的舊值，先打開設定檔刪掉那一行（或者刪掉整個檔案），再跑。
+
+| 工具 | 設定檔 |
+| --- | --- |
+| Cursor | `~/.cursor/rules/pstack-models.mdc` |
+| Claude Code | `~/.claude/rules/pstack-models.md` |
+| Codex、Antigravity 等 | `~/.agents/pstack-models.md` |
+
+<Callout type="ok" title="放心重跑">
+重跑 `/setup-pstack`，你特意改過的角色會保留。改完開一個新對話，才會生效。
+</Callout>
+
+## 解除安裝以後：把設定檔也刪掉
+
+解除安裝不會刪設定檔。Claude Code 每個新對話都會讀它，白佔地方。徹底不用了，把上面表裡那個檔案也刪掉。
+
+生成過的<Term k="验证技能" text="驗證技能" />（`verify-你的應用` 這類資料夾）屬於你的專案，不會跟著移除。
+
+## 卡住了？
+
+<Q q="更新完了，用的還是舊模型。">
+多半是舊設定檔。重跑 `/setup-pstack`，還不行就刪掉那個角色的行，再開一個新對話。
+</Q>
+<Q q="npx skills list 裡看不到 pstack 的技能。">
+確認你在當初安裝的專案資料夾裡執行。裝在專案裡的和用 `-g` 裝的，不在同一個地方。
+</Q>

@@ -1,0 +1,103 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 1
+need: Claude Code、Cursor、Codex 或 Antigravity 之一；用 npx 安裝的話要 Node.js 22.20+
+tldr: 用一兩條指令裝好 pstack，再傳一句話確認它能用。
+description: 一條指令把 pstack 裝進 Claude Code、Cursor、Codex 或 Antigravity，再用一句話確認裝好了。
+---
+import Callout from "../../../components/Callout.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Tabs from "../../../components/Tabs.astro";
+import Copy from "../../../components/Copy.astro";
+import Q from "../../../components/Q.astro";
+import ToolPick from "../../../components/ToolPick.astro";
+
+## 依你的工具安裝
+
+<div data-sk-keep>
+<Tabs id="install" label="選擇你的工具" items={[["cc", "Claude Code"], ["cursor", "Cursor"], ["agy", "Antigravity"], ["other", "Codex 和其他"]]}>
+<div slot="cc">
+
+在 Claude Code 的對話框裡，依序送出這兩條：
+
+<Copy id="cc-1" title="第一條：加入外掛商店" code="/plugin marketplace add cursor/plugins" />
+<Copy id="cc-2" title="第二條：安裝 pstack" code="/plugin install pstack@cursor-plugins" />
+
+裝好以後，<mark><strong>指令都掛在 `pstack:` 下面</strong></mark>：要打 `/pstack:poteto-mode`，只打 `/poteto-mode` 不認。這是 Claude Code 給外掛程式定的規矩，免得兩個外掛程式的指令撞名。
+
+它預設**不自動更新**。想打開：輸入 `/plugin`，打開「marketplaces」分頁，選 `cursor-plugins`，再選「enable auto-update」。
+
+不想打前綴，也可以用「Codex 和其他」裡的 `npx skills` 裝。
+
+</div>
+<div slot="cursor">
+
+在 Cursor 的對話框裡送出：
+
+<Copy id="cursor-1" code="/add-plugin pstack" />
+
+指令就是原樣的 `/poteto-mode`、`/how`，不用加前綴。
+
+可選：再裝 `cursor-team-kit` 外掛程式，pstack 有幾處會用到。不裝也行。
+
+</div>
+<div slot="agy">
+
+在終端機裡執行：
+
+<Copy id="agy-1" lang="bash" title="安裝 pstack 外掛程式" code="agy plugin install https://github.com/backnotprop/pstack" />
+
+和 Claude Code 外掛版一樣，<strong>指令都掛在 `pstack:` 下面</strong>：要打 `/pstack:poteto-mode`。
+
+模型怎麼選、和 Cursor 有哪些不一樣，看[在 Antigravity 裡用](/zh-hant/howto/antigravity/)。
+
+</div>
+<div slot="other">
+
+在**你的專案目錄**裡打開終端機，執行：
+
+<Copy id="npx-1" lang="bash" title="裝進目前專案" code="npx skills add backnotprop/pstack" />
+
+它會列出所有技能。**第一次用，全選**，再選要裝進哪些工具。以後想精簡，見[只裝幾個技能](/zh-hant/howto/pick-skills/)。
+
+想讓所有專案都能用，加 `-g`：
+
+<Copy id="npx-2" lang="bash" title="裝到全域" code="npx skills add backnotprop/pstack -g" />
+
+需要 Node.js 22.20 以上。不確定就先執行 `node -v` 看看。
+
+</div>
+</Tabs>
+</div>
+
+裝好以後，在這裡選你用的工具。全站的指令，包括複製按鈕複製出來的，都會換成那個工具的寫法：
+
+<ToolPick />
+
+## 裝完測一下
+
+開一個**新的**對話，送出：
+
+<Copy id="test" title="測試一下" code="/poteto-help pstack 裡新手最該先學哪個技能？用一兩句話回答。" />
+
+回答裡提到 poteto-mode，就是裝好了。`/poteto-help` 只回答問題，不會開始動手。
+
+<Callout type="ok">
+在對話框裡輸入 `/`，彈出的選單裡能找到 `poteto-mode`（Claude Code、Antigravity 的外掛版是 `pstack:poteto-mode`）。
+</Callout>
+
+## 卡住了？
+
+<Q q="輸入 / 之後找不到 poteto-mode。">
+<p>先開一個新對話。還找不到：Claude Code、Antigravity 的外掛版搜尋 <code>pstack:</code>；用 <code>npx skills</code> 裝的，確認工具是在<strong>裝的那個專案目錄</strong>裡打開的，或者加 <code>-g</code> 重裝到全域。</p>
+</Q>
+<Q q="npx skills 報錯說 Node 版本太低。">
+<p>它要 Node.js 22.20 以上。到 <a href="https://nodejs.org">nodejs.org</a> 裝一個新的 LTS 版本，再執行一次。</p>
+</Q>
+<Q q="外掛版和 npx 版能一起裝嗎？">
+<p>不要。同一個技能有兩份容易搞混，選一種就好。</p>
+</Q>
+
+以後要更新或移除，看[更新、檢視、解除安裝](/zh-hant/howto/update-remove/)。
+
+<Checkpoint id="s1" items={["pstack 已經裝進我的工具裡", "新對話裡輸入 / 能看到 poteto-mode（或 pstack:poteto-mode）", "/poteto-help 回答了我的問題"]} />

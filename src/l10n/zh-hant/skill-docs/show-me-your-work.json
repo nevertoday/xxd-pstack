@@ -1,0 +1,96 @@
+{
+  "description": "為長時間執行或沒人看著的工作，留下一份可以審查的決定紀錄：一個 TSV 日誌，每個決定一行（做了什麼、為什麼、證據、結果）。預設只放在本機；審查的人需要靠這份紀錄才能信任結果時，就把它提交。用於 /show-me-your-work、自主執行或分好幾個階段的執行，或者有人離開、回來再審查的工作。",
+  "brief": {
+    "compare": [
+      {
+        "without": "用一大段話當證據",
+        "with": "每個決定記一行 TSV，證據寫提交編號、PR 或檔案位置"
+      },
+      {
+        "without": "自己檢查自己做的事",
+        "with": "請另一家廠商的模型審紀錄，回覆末尾列出 Attention（需要注意）"
+      },
+      {
+        "without": "日誌寫了什麼就信什麼",
+        "with": "交差前對照對話紀錄逐行核對，漏記的補上新行"
+      }
+    ],
+    "intro": "開頭只有一句：全程只留一份日誌。",
+    "sections": [
+      "一個 TSV 檔案，每個決定一行，六欄：時間、階段、決定、原因、證據、結果，附一份範例。",
+      "用 `scripts/log.sh` 追加一行，用大白話寫，只記分岔、完成、撤回這類關鍵點，新一輪先記 `start` 行。",
+      "日誌預設放在工作目錄的 `decisions.tsv`，不進 git，只有審閱者需要時才提交。",
+      "只追加不改寫，錯的決定用新行蓋過，證據優先用已提交腳本跑出來的結果。",
+      "交差前讀這次對話紀錄，逐行核對日誌和證據，漏記的補上，錯的加新行更正。",
+      "找另一家廠商模型的幫手 AI 審日誌和對話紀錄，回覆末尾寫 Attention，先寫審閱模型名。",
+      "告訴讀者怎麼看：從上往下讀，順著證據點開抽查，用 `column` 在終端機排成表格。",
+      "其他技能要留紀錄時直接引用它，由它定格式，不再重寫各欄。"
+    ]
+  },
+  "lessons": [
+    {
+      "quote": "Evidence is a pointer, not prose.",
+      "quoteTr": "證據是一個指向，不是一段文字。",
+      "title": "要證據的位置，不要描述",
+      "does": "每條紀錄都附一個你能點開核對的提交、檔案或截圖，而不是一段「我檢查過了」。",
+      "why": "規定了證據長什麼樣，AI 就沒法用一段漂亮話代替證明。",
+      "try": "要 AI 交代結論時加一句：「每個結論後面附上檔案名稱和行號，不用解釋為什麼對。」"
+    },
+    {
+      "quote": "A wrong call gets a new row that supersedes it.",
+      "quoteTr": "判斷錯了，就加一行新的取代它。",
+      "title": "禁止時給出替代做法",
+      "does": "發現之前記錯了，它在下面補一行更正，舊的那行原樣留著，你能看到它改過主意。",
+      "why": "光說「不許改歷史」，AI 會卡住或偷偷改；告訴它該怎麼做，它就有路可走。",
+      "try": "禁止一件事時，順手說替代做法：「不要刪舊條目；過時的就在下面加一條『作廢，見第 5 條』。」"
+    },
+    {
+      "quote": "Correct the log, not the story.",
+      "quoteTr": "改正日誌，不改故事。",
+      "title": "把規矩壓成一句短對比",
+      "does": "核對時發現不對，它補一行說清實際發生了什麼，而不是回頭把經過改得好看。",
+      "why": "「改這個，不改那個」短到一讀就記住，長任務做到最後 AI 也不容易忘。",
+      "try": "把最要緊的規矩寫成一句短對比：「修 bug，不修錯誤訊息。」"
+    },
+    {
+      "quote": "\"No flags\" is a valid value.",
+      "quoteTr": "「No flags」是可以寫的值",
+      "title": "說明「沒有」也算答案",
+      "does": "審查沒發現問題時，它直接寫「No flags」，不會為了顯得有用硬湊幾條。",
+      "why": "先說清楚空答案也合格，AI 就不必為了交差去編問題。",
+      "try": "讓 AI 挑毛病時補一句：「沒發現風險就寫『沒有』，不用湊。」"
+    }
+  ],
+  "blocks": [
+    "# Show me your work（把你做的事擺出來）",
+    "只記一份日誌，以它為準。",
+    "## 格式",
+    "一個 TSV 檔案，每個決定一行。每一格都只佔一行。證據是一個指向，不是一段文字。",
+    "複製 `references/decision-log-template.tsv`（就是表頭那一行），開始一份乾淨的日誌。各欄是：",
+    "- **ts.** ISO8601 時間戳記。\n- **phase.** 所在的階段或工作線。\n- **decision.** 選了什麼、做了什麼，一行寫完。\n- **why.** 用大白話寫的理由。如果是某條原則促成的，就直白地說出來，不要貼一個行話標籤。\n- **evidence.** 能證明它的連結或路徑：提交 SHA、PR 編號、`file:line`，或者一個產出檔案、追蹤紀錄或截圖的路徑。絕不是一段話。\n- **result.** 結果，或判斷條件的狀態：`tests green`、`reverted`、`pixel-diff 0`、`INCONCLUSIVE`、`open`。",
+    "下面是一個例子，寫得很口語，審查的人掃一眼就能讀懂。",
+    "```\nts\tphase\tdecision\twhy\tevidence\tresult\n2026-05-24T09:02:00Z\tframe\tcounted the work first, about 100 components and roughly 75 hours\twanted to know the size before starting a long run\tcommit 3a9f1c2\tfound 5 things to sort out before starting\n2026-05-24T09:40:00Z\tharness\ttook screenshots of the old version before changing anything\tso we can compare old against new and catch any visual change\tscripts/snapshot.sh, baseline/\tsaved 120 reference screenshots\n2026-05-24T11:15:00Z\twidget\tmoved the widget styles over without changing how it looks\tkeep the change small and the result identical\tcommit 7c21e0a, pixel-diff 0\tlooks identical, tests pass\n2026-05-24T12:30:00Z\twidget\tthrew out a helper's work because its screenshots were blank\tchecked the real files instead of trusting its summary\tworktree reset\treverted, tightened the instructions for next time\n```",
+    "## 記一行",
+    "每一條都照你跟隊友講自己做了什麼的樣子來寫。大白話，具體的動作，不要 AI 腔，不要抽象的行話（**unslop** 技能對日誌文字同樣適用）。",
+    "用輔助腳本 `scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>`。它會自動填上 `ts`，第一次用時寫表頭，去掉零散的 Tab 字元和換行，並給任何以 `=`、`+`、`-` 或 `@` 開頭的格子前面加一個單引號。直接用 `printf` 追加一行也行，但如果格子內容來自產生的文字或使用者提供的文字，也要留意這幾個字元。",
+    "記決定點和檢查點，不是每個動作都記：選了哪條岔路，完成了一個單元並附上它的驗證結果，轉向或撤回並附上起因，發現了一個卡住的地方，修好了一道關卡。迴圈執行時，每一輪一行。瑣碎的、不言自明的不記。",
+    "一次執行，就是一個 AI 的一次對話，包括它後面的輪次，以及對它的任何總結。一次接手、換上來的另一個 AI，或者一個新的對話，都開始一次新的執行。一次執行往一份已經有行的日誌裡追加時，它的第一行的 phase 是 `start`；在另一次執行的 `start` 行之後，它的第一行也是這樣。所以一次執行在後面的輪次回到日誌時，要先讀日誌的最後幾行，看在這期間有沒有別的執行寫過。`start` 行寫出它前面那些不是這次執行寫的行的 `ts` 範圍，它的 evidence 寫明這次執行是誰，例如它的 agent id。phase `start` 不用在別的地方。",
+    "## 放在哪",
+    "預設情況下，日誌是一個工作時用的檔案，不提交。放在工作目錄的 `decisions.tsv`；幾項工作同時進行時，放在 `.audit/<task-slug>.tsv`。不要放進 git。",
+    "只有當工作大到審查的人需要這份紀錄才能信任結果時，才提交它。",
+    "## 規則",
+    "- 只追加。判斷錯了，就加一行新的取代它。絕不編輯或刪除歷史。\n- 證據優先用已提交的腳本產出的，不用手工做的一次性東西（**encode-lessons-in-structure** 原則技能）。",
+    "## 拿對話紀錄核對日誌",
+    "執行結束、交回之前，檢查日誌有沒有說實話。從目前工作區的工作階段目錄裡讀這次執行的對話紀錄：在 Cursor 裡，是系統提示裡寫的 `agent-transcripts/` 目錄。在 Claude Code 裡，是 `~/.claude/projects/<slug>/`（工作區路徑裡每個不是字母或數字的字元都換成「-」）。在 Pi 裡，是 `~/.pi/agent/sessions/--<slug>--/`。在 Codex 裡，是 `~/.codex/sessions/` 下第一行的 `payload.cwd` 等於工作區路徑的那個檔案。不要用萬用字元掃遍所有專案的目錄。那會讀到無關的私人聊天。把這次執行寫的各行和實際發生的事逐條對照。每一段從這次執行的某個 `start` 行開始（如果日誌是這次執行建立的，就從第一行開始），到另一次執行的下一個 `start` 行結束：",
+    "- 檢查每一行都對應一個真實的決定或動作。\n- 檢查每一行的證據都能打開，並且確實顯示了這一行說的內容。\n- 影響了工作走向、卻沒記下來的岔路、轉向或放棄的做法，就是一個缺口。把它補上。",
+    "改正日誌，不改故事。核對時絕不編輯或刪除任何一行，哪怕是編出來的一行。如果某一行記的既不是真實的決定，也不是真實的動作，或者它說的內容或證據是錯的，就加一行新的取代它，寫上實際發生了什麼，再附一個能打開的指向。這次核對不檢查這次執行那幾段以外的行。如果這次執行自己的工作表明其中某一行是錯的，就像對待任何判斷錯誤一樣，加一行取代它。",
+    "## 換一個模型來審查這份紀錄",
+    "交回之前，派一個幫手 AI，用另一家廠商的模型，不用做事的那個模型。自己審自己代替不了它。這個幫手 AI 讀審查紀錄和這次執行的對話紀錄，然後標出使用者應該注意的地方。不是把工作重做一遍，而是掃一遍有什麼不夠好或有風險。每個幫手 AI 的推理強度按任務來選，參照 **poteto-mode** 技能的 Subagents 一節。",
+    "- 證據薄弱或沒有證據的決定。\n- 略過了的驗證步驟，或者聲稱做了、但對話紀錄裡找不到證明的驗證。\n- 事後看有風險的選擇（太早、範圍越擴越大、只掩蓋了表面症狀）。\n- 使用者隨便掃一眼就會漏掉的缺口。",
+    "凡是留下了紀錄的執行，每則回覆都以一個「Attention」小節結尾。先單獨一行寫審查者的模型（`reviewed by <model>`），再列出每一處標記，指向具體的行或時刻。「No flags」是可以寫的值，模型名卻不能這樣省掉。",
+    "## 審查這份紀錄",
+    "從上讀到下，順著證據的指向去看，抽查。GitHub 會把提交的 TSV 顯示成表格。`column -s$'\\t' -t decisions.tsv` 能在終端機裡把它顯示成表格。",
+    "## 和別的技能搭配",
+    "別的技能把它們的審查紀錄交給這裡，不自己另搞一套。按名字引用它，讓它來管格式。不要把各欄再寫一遍。"
+  ]
+}

@@ -10,14 +10,14 @@
 
 <a href="https://pstack.xiaoxiaodong.ai/en/start/1-why/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/en-1-dark.svg"><img src="assets/doors/en-1.svg" height="92" alt="Never written code: 3 lessons · 20 minutes"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/en/guide/0-what/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/en-2-dark.svg"><img src="assets/doors/en-2.svg" height="92" alt="You write code: The 9-step guide"></picture></a> <a href="https://pstack.xiaoxiaodong.ai/en/skills/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/doors/en-3-dark.svg"><img src="assets/doors/en-3.svg" height="92" alt="Learn to prompt: 36 skills, taken apart"></picture></a>
 
-<sub>Free · open source · 10 languages</sub>
+<sub>Free · open source · 11 languages</sub>
 
 ![Beginner track](https://img.shields.io/badge/Beginner_track-3_lessons-8A9A8C?style=flat-square)
 ![Guide](https://img.shields.io/badge/Guide-9_steps-8A9A8C?style=flat-square)
 ![Skills](https://img.shields.io/badge/Skills-36-D7B9C8?style=flat-square)
 ![How-to](https://img.shields.io/badge/How--to-22_guides-C9A97A?style=flat-square)
 ![Wiki](https://img.shields.io/badge/Wiki-20_entries-9AA8C4?style=flat-square)
-![Languages](https://img.shields.io/badge/Languages-10-9AA8C4?style=flat-square)
+![Languages](https://img.shields.io/badge/Languages-11-9AA8C4?style=flat-square)
 ![Tools](https://img.shields.io/badge/Claude_Code_·_Cursor_·_Codex_·_Antigravity-✓-8A9A8C?style=flat-square)
 
 </div>
@@ -85,7 +85,7 @@ Plenty of people install it, try it once, think "it's not that different," and g
 - **Learn to read its replies**: where to find its restatement, its todo list and its checks, how to tell whether it did well, and what one line to send when it drifts.
 - **Learn prompt writing from an expert**: read the full text of all 36 skills, with a few sentences from each taken apart: what the line makes the AI do, why it's worded that way, and how to borrow it.
 - **Plain words**: every page opens with one line on what it helps you get done, and unfamiliar terms explain themselves on hover.
-- **Readable worldwide**: the whole site comes in 10 languages, from the first lesson to the skills' full text, so you can read it in your own.
+- **Readable worldwide**: the whole site comes in 11 languages, from the first lesson to the skills' full text, so you can read it in your own.
 - **Kept current**: checked against the current pstack release; every command matches the official repo.
 
 ## 🧭 How it works
@@ -171,7 +171,7 @@ This is where all the earlier steps pay off: only an AI that **can verify its ow
 - **[How-to](https://pstack.xiaoxiaodong.ai/en/howto/)**: 22 guides, one task each
 - **[Wiki](https://pstack.xiaoxiaodong.ai/en/wiki/)**: 20 concepts · one sentence → an analogy → in pstack → common mistakes; includes tables of the 24 principles and 22 playbooks
 - **[FAQ](https://pstack.xiaoxiaodong.ai/en/faq/)**: Does it cost money? Do I have to use Cursor? Will it mess up my code?
-- **Languages**: The whole site · 10 languages: beginner lessons, full guide, skills, how-tos, wiki and FAQ
+- **Languages**: The whole site · 11 languages: beginner lessons, full guide, skills, how-tos, wiki and FAQ
 
 Press <kbd>⌘</kbd> <kbd>K</kbd> at the top right of any page to search the whole site. In the text, **highlighter** and **bold underline** mark the key points, and dotted-underlined terms show a one-line explanation on hover.
 
