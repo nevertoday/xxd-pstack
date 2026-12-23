@@ -35,7 +35,11 @@ const L = { ...S.site, html: info.html,
 // 语言菜单：每种语言里的同一页；那种语言没有这一页就去它的首页
 const langLinks = LANGS.map((l) => ({ ...l, href: langHref(Astro.url.pathname, l.code) }));
 const rel = stripLang(Astro.url.pathname);
-const alternates = langLinks.filter((l) => l.code !== lang && hasPage(l.code, rel));
+// 搜索引擎用的标记（<head> 里）：404 不收录；其余页面 canonical 指自己，hreflang 列出有这一页的全部语言（含自己）。
+// x-default（没有对应语言的读者看哪一版）和站内一样退到英文版，没有英文版的页面用中文。构建后 scripts/check-seo.mjs 对着产物查
+const indexed = !/^\/404(\/|\.html)?$/.test(rel);
+const alternates = langLinks.filter((l) => hasPage(l.code, rel));
+const xDefault = alternates.find((l) => l.code === "en") ?? alternates.find((l) => l.code === "zh");
 // 外观面板的文字：中文、英文用 UI Kit 自带的，其他语言传进去
 // 顶栏的三个下拉都从触发按钮的末端垂下来。UI Kit 的定位按物理方向算，从右往左的语言里「末端」是左边
 const menuAt = info.dir === "rtl" ? "bottom-start" : "bottom-end";
@@ -85,7 +89,11 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
     <meta property="og:image" content={new URL(link(lang === "zh" ? "/og.png" : "/og-en.png"), Astro.site)} />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="640" />
-    {alternates.map((l) => <link rel="alternate" hreflang={l.html} href={new URL(l.href, Astro.site)} />)}
+    {indexed ? <>
+      <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+      {alternates.map((l) => <link rel="alternate" hreflang={l.html} href={new URL(l.href, Astro.site)} />)}
+      {xDefault && <link rel="alternate" hreflang="x-default" href={new URL(xDefault.href, Astro.site)} />}
+    </> : <meta name="robots" content="noindex" />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={new URL(link(lang === "zh" ? "/og.png" : "/og-en.png"), Astro.site)} />
     <style is:inline>@layer theme, base, xxd, components, utilities, site;</style>
