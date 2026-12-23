@@ -132,7 +132,7 @@ export const HOWTO = [
 // 视频解读：src/pages/talks/<slug>.mdx。目前只有简体中文，所以只在中文页的侧栏和搜索里出现，也不进翻译模板
 export const TALKS_LABEL = "视频解读";
 export const TALKS = [
-  { slug: "all-code-is-slop", title: "All Code Is Slop：先让 AI 写不错，再放手", keywords: "poteto Lauren Tan 土豆姐 演讲 AI Engineer 信任金字塔 lint 验证" },
+  { slug: "all-code-is-slop", title: "All Code Is Slop：先让 AI 很难写错，再放手", keywords: "poteto Lauren Tan 土豆姐 演讲 AI Engineer 信任金字塔 lint 验证" },
 ];
 export const talkHref = (slug) => link(`/talks/${slug}/`);
 export const howtoHref = (slug, lang = "zh") => href(`/howto/${slug}/`, lang);
