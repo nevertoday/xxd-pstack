@@ -1,0 +1,95 @@
+---
+layout: ../../layouts/Talk.astro
+slug: all-code-is-slop
+time: 读 5 分钟
+tldr: 看完你会知道，想放手让 AI 写代码，力气先花在哪、后花在哪。
+description: 解读 poteto 的演讲 All Code Is Slop (Except Mine)：信任金字塔、把纠正变成检查、看证据而不是逐行看代码、最后才自动化。每条要点附原视频时间点，对应到 pstack 的技能。
+video:
+  title: All Code Is Slop (Except Mine)
+  url: https://www.youtube.com/watch?v=O_zcc6Xl12g
+  speaker: Lauren Tan（poteto，pstack 的作者）
+  channel: AI Engineer
+  date: 2026 年 11 月 14 日
+  length: 17 分 31 秒
+  transcript: https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine
+---
+import Callout from "../../components/Callout.astro";
+import Term from "../../components/Term.astro";
+import Copy from "../../components/Copy.astro";
+
+## 讲了什么
+
+AI 写代码比人看得快，靠人逐行看跟不上。作者的办法是先改造 AI 干活的环境：让它很难写错，写错了自己能发现。<mark>环境靠得住了，才谈得上自动合并。</mark>
+
+## 力气按这个顺序花
+
+作者画了一个倒过来的金字塔，越靠前越值得先投入（[2:03](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=123s)）：
+
+1. **代码本身**：接口和架构设计好，错的写法根本写不出来。
+2. **自动检查**：lint（自动查代码写法的工具）、类型、编译器、测试。
+3. **验证**：把程序跑起来看，或者用<Term k="形式化验证" />。
+4. **写给 AI 的文字**：规则、技能、AGENTS.md，只留给需要判断的事。
+
+## 代码要让 AI 没机会写错
+
+- **AI 会照抄你的代码。** 代码库是它读得最多的东西。留着一个凑合的写法，下一个 AI 会当成惯例（[4:27](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=267s)）。
+- **要拿捏分寸的写法，干脆禁掉。** React 的 `useEffect` 有正当用途，但 AI 常用错。作者团队在产品代码里不许用，审代码时就不用再查这一项（[5:28](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=328s)）。
+- **用文件夹名告诉 AI 边界。** 他们的桌面应用把两类代码分进两个文件夹，互相引用会被检查拦下（[6:12](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=372s)）。
+- **注释会变成借口。** AI 用定时器绕过问题，再写注释说明为什么可以。后来定时器到处都是，应用变卡（[7:23](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=443s)）。
+- **所以注释几乎全禁。** 注释会过时，也拦不住谁。他们改用 lint 报错，直接告诉 AI 该修哪里（[8:24](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=504s)）。
+- **每纠正一次，就多一道检查。** 能改设计让错误消失更好。攒多了，审代码时要看的就少了（[9:12](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=552s)）。
+
+## 审证据，少审代码
+
+- **看录屏、截图和图。** 作者团队的代码审核，现在主要看这些（[9:50](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=590s)）。
+- **给 AI 一份功能地图。** 它按用户的角度列出应用有哪些功能。你说「左边栏那个东西」，AI 也知道指哪个（[10:20](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=620s)）。
+- **给 AI 一个固定的命令行工具。** 每次都用它操作应用，省 <Term k="token" />，工具本身也能测（[10:38](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=638s)）。
+- **形式化验证是多加的一层。** 他们用 TLA+ 查跨设备通知，用 Lean 查列表会不会闪。作者说找到了一些 bug，但还在试，也不是万能的（[10:50](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=650s)）。
+- **token 大多花在验证上。** 这些测试办法早就有，以前太费人工。现在 AI 能写能维护，才用得起（[12:19](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=739s)）。
+
+## 最后才自动化
+
+顺序是：先加检查拦住新的错，再清掉旧的，然后把验证做扎实（[15:21](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=921s)）。跳过这些直接自动化，作者的原话是：
+
+> “automating that loop just produces more slop”（Lauren Tan，[15:40](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=940s)）
+
+意思是，流程本身出烂代码，自动化只会出得更多。
+
+地基打好以后，作者举了一个例子。每次发新版，Grok Bot 会自动把应用当用户一样乱点一遍，找到 bug 就开 <Term k="PR" /> 修好，再自动合并（[16:21](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=981s)）。
+
+## 在 pstack 里怎么做
+
+- **把纠正变成检查**：[`/correct`](/skills/correct/)，用法看[用熟以后](/guide/8-make-it-yours/)。
+- **清掉注释和它背后的绕路写法**：[`/no-comments`](/skills/no-comments/)。
+- **精简写给 AI 的文字**：[`/no-prose`](/skills/no-prose/)。
+- **功能地图和命令行工具**：[`/create-verification-skill`](/skills/create-verification-skill/)，用法看[给项目配一个验证技能](/howto/verify-app/)。
+- **查所有可能的情况**：[`/create-formal-verification-skill`](/skills/create-formal-verification-skill/)，用法看[形式化验证](/howto/formal-verify/)。
+- **把用户会经历的状态画成图**：[`/statechart`](/skills/statechart/)，作者在 [13:03](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=783s) 提到它。
+
+## 照抄这两段
+
+这两段是本站按演讲的思路改写的，不是作者的原话。把里面的例子换成你自己的。
+
+<Copy id="talk-slop-correct" title="本站改写：把一个老毛病堵住" code="/correct AI 老是在组件里用 useEffect 拉数据。先加一条 lint 规则拦住新的，报错里写清该改用哪个函数。再把旧的清掉。最后拿一处真实的旧代码，证明这条规则会报错。" />
+
+<Copy id="talk-slop-evidence" title="本站改写：交证据，不只交代码" code="/poteto-mode 给订单列表加批量导出。做完用 /verify-<应用名> 像用户一样走一遍，给我录屏和截图。再用 /statechart 画出用户会经历的状态，标出哪几个你没有实际走到。" />
+
+第二段要先有验证技能。还没有的话，先跑一次 `/create-verification-skill`。
+
+## 这些数字是作者自己报的
+
+我们没有独立核实。这个团队投入很大，你用了不一定有同样的结果。
+
+- 作者一个月 3000 个 PR，准备了大约六个月（[0:45](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=45s)、[1:44](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=104s)）。
+- 整个团队一个月约 11000 个 PR，10 月有约 227 人参与（[13:40](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=820s)）。
+- 被撤回的 PR 约占 0.5%（[14:20](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=860s)）。之后另开 PR 修的 bug，不算在撤回里。
+- 启动、打字、切换聊天都比刚发布时快（[14:41](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=881s)）。同一段的幻灯片也列了变差的：空闲内存多了 12%，调整窗口大小变慢了。
+
+<Callout type="warn" title="和现在的 pstack 不一样的地方（核对到 0.15.51）">
+<ul>
+<li>作者说每次纠正都变成检查。<code>/correct</code> 更保守：同一类错出现过两次才算。</li>
+<li>作者团队禁掉 99% 的注释。<code>/no-comments</code> 会留下许可证、公开 API 文档和外部规则的说明。</li>
+<li>演讲里的 Dune 框架、界面测试库 Bombadil 和发版后自动找 bug，是作者团队自己的做法，装上 pstack 不会自带。</li>
+<li>作者团队让 AI 自动合并。pstack 盯 PR 时停在「可以合并」，<a href="/guide/6-verify-ship/">合并要你开口</a>。</li>
+</ul>
+</Callout>
