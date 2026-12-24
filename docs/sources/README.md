@@ -61,7 +61,7 @@
 | 资料 | 地址 | 要点 |
 | --- | --- | --- |
 | 演讲 All Code Is Slop (Except Mine)，2026-11（本站解读：`talks/all-code-is-slop`） | https://www.youtube.com/watch?v=O_zcc6Xl12g | 力气先花在代码和架构，再是 lint、类型、测试，再是运行时验证，规则文件最后；纠正写成确定的检查；大部分 token 花在验证；个人每月约 3000 个 PR，花了约半年 |
-| 和 Matt Pocock 的直播对谈，2026-10-02 | https://www.youtube.com/watch?v=MN9dGgmLyso | 机械的部分放进 CLI，AI 只做判断；坏模式先记进文件，过几天一起找共同原因；夜里放手，早上读提交记录，抽查而不是逐个审 |
+| 和 Matt Pocock 的直播对谈，2026-10-02（本站解读：`talks/matt-pocock-live`） | https://www.youtube.com/watch?v=MN9dGgmLyso | 机械的部分放进 CLI，AI 只做判断；坏模式先记进文件，过几天一起找共同原因；夜里放手，早上读提交记录，抽查而不是逐个审 |
 | Loops You Can Trust，2026-06-24 | https://x.com/poteto/article/2069824386283319343 | 验证是限制步骤；每一环都能叫停；复现要两次并录屏；第一份手做，再写脚本加检查；StyleX 迁移改成每天一个叶子组件 |
 | 「先从验证开始」帖子，2026-10-11 | https://x.com/poteto/status/2109436202554372476 | 先让 AI 能像用户一样跑自己的成果；好的证据比 diff 更容易审 |
 | How I Use Cursor，2026-05-25 | https://x.com/poteto/article/2058975157503570132 | 先往深里用再往宽里铺；七个带结束条件的提示词例子。里面的 `/orchestrate` 已删 |
@@ -82,7 +82,7 @@
 | V2EX 译文 [1247444](https://www.v2ex.com/t/1247444)、[1247460](https://www.v2ex.com/t/1247460)、[1247995](https://www.v2ex.com/t/1247995)、[1248228](https://www.v2ex.com/t/1248228) | 中（译文） | 回复里有人质疑「不看 PR」和 PR 数字 |
 | X 上的回复（10 秒教程那条 https://x.com/poteto/status/2110757066709356851 下面） | 一手，零散 | 一周额度 8 小时用光；预算管想多久不管总花费；自动套上 poteto-mode 待办太多 |
 
-没用上、可以再看的：知乎三篇（抓取时 403）、linux.do（403）、zenn 上 karamage 的文章、YC Lightcone 播客、作者 38 分钟的「2500 个 PR」视频。
+没用上、可以再看的：知乎三篇（抓取时 403）、linux.do（403）、zenn 上 karamage 的文章、YC Lightcone 播客。
 
 ## meow 整理的「跟着土豆姐学 AI 编程，11 个值得收藏的 Agent 实战技巧」（2026-12-11 收集）
 
@@ -112,23 +112,29 @@ https://x.com/meow2149/status/2131425675798270280 ，本地副本 `raw/meow-11-t
 
 给「视频解读」栏目（`src/pages/talks/`）挑题用，只列资料，不写解读。标题、频道、日期、时长、字幕用 `yt-dlp` 读 YouTube 页面得到；日期是这个视频的上传日期，不一定是录制日期。线索来自 [Yeeooc3 的帖子](https://x.com/Yeeooc3/status/2135586195921084770)，只用来找视频。
 
-**授权。** 下面的 YouTube 视频都没有标 Creative Commons，`license` 字段为空，按 YouTube 标准许可、保留所有权利对待。除 AI Engineer 外，没有查各频道自己的条款。AI Engineer 的[服务条款](https://ai.engineer/tos)第 6 条写明：活动内容归主办方等权利人；未经书面同意，参加者不得分发，也不得为商业目的改编。所以只写自己的笔记并链回原处。
+**授权和条款（2026-12-24 查）。** 下面的 YouTube 视频都没有标 Creative Commons，`license` 字段为空，按保留所有权利对待。我们只用自己的话写笔记、极少量短引用、链回原处。这是我们自己的理解，不是法律意见。
+
+- **AI Engineer**（[条款](https://ai.engineer/tos)第 6 条）：活动内容归主办方等权利人；未经书面同意，参加者不得分发，也不得为商业目的改编。
+- **Syntax**（[条款](https://syntax.fm/pages/terms-of-service)「Quoting Syntax」一节）：允许在文章里短引用，要写明 Syntax 并链到那一期；不许转载整期或大段逐字稿、不许让引用代替收听、不许暗示得到认可。其他用途要书面同意。
+- **X**（[条款](https://x.com/en/tos)）：内容归发布者；复制、改编、分发平台内容要用它提供的接口和方式；禁止抓取。没有写到自己写的笔记。解读页只链到作者原帖，不嵌视频、不搬内容。
+- **Matt Pocock**：视频在 YouTube，没有找到频道自己的条款；[AI Hero 的条款](https://www.aihero.dev/privacy)管的是那个网站。[YouTube 条款](https://www.youtube.com/static?template=terms)不许未经许可复制、分发内容，没有写到自己写的笔记。
+- **Maven**（[条款](https://maven.com/terms)）：未经讲师书面同意，不得把课程内容「或任何指向它的链接」分享给第三方；除明确允许的以外，不得作其他使用。**所以这一场不做解读。** 想做，要先拿到讲师的书面同意。
 
 「人工字幕」指上传者提供的字幕；写「没有」的，只有 YouTube 自动字幕。
 
 | 视频 | 频道、日期、时长 | 人工字幕 / 官方逐字稿 | 值得做吗 |
 | --- | --- | --- | --- |
 | [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g) | AI Engineer，2026-11-14，17:31 | 没有人工字幕；主办方有[逐字稿和幻灯片说明](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine) | **已做样稿** `talks/all-code-is-slop` |
-| [here's how i shipped 2,500 PRs last month to production](https://x.com/poteto/status/2102050467505430555) | 作者本人的 X，2026-09-21，38:02。YouTube 上的 [Z-jNqqIYGm4](https://www.youtube.com/watch?v=Z-jNqqIYGm4) 是别人转传 | 官方逐字稿查不到；转传版只有自动字幕 | **值得**。作者自己发的完整一讲，链接只给 X 原帖 |
-| [LIVE: Poteto (creator of pstack) on shipping 1,000's of PR's a month at SpaceX](https://www.youtube.com/watch?v=MN9dGgmLyso) | Matt Pocock，2026-10-03，65:36 | 没有；官方逐字稿查不到 | **值得**。`howto/field-notes` 已经引用过 |
-| [Poteto's secret to quality AI Code](https://www.youtube.com/watch?v=oUxt3qG3QvE)（线索里没有，搜到的） | Syntax，2026-12-16，28:46 | 有英文人工字幕；节目有[官方逐字稿](https://syntax.fm/show/1064/stop-writing-markdown-for-your-ai/transcript) | **值得**。短，文字资料最全；和样稿题目重合多，只写新增的 |
+| [here's how i shipped 2,500 PRs last month to production](https://x.com/poteto/status/2102050467505430555) | 作者本人的 X，2026-09-21，38:02。YouTube 上有别人转传的，时长一样 | 官方逐字稿查不到；解读依据转传版的英文自动字幕 | **已做** `talks/shipping-2500-prs`。链接只给 X 原帖 |
+| [LIVE: Poteto (creator of pstack) on shipping 1,000's of PR's a month at SpaceX](https://www.youtube.com/watch?v=MN9dGgmLyso) | Matt Pocock，2026-10-03，65:36 | 没有；官方逐字稿查不到 | **已做** `talks/matt-pocock-live`，依据英文自动字幕 |
+| [Poteto's secret to quality AI Code](https://www.youtube.com/watch?v=oUxt3qG3QvE)（线索里没有，搜到的） | Syntax，2026-12-16，28:46 | 有英文人工字幕；节目有[官方逐字稿](https://syntax.fm/show/1064/stop-writing-markdown-for-your-ai/transcript) | **已做** `talks/syntax-interview`，依据人工字幕，只写演讲里没有的 |
 | [Software factories, the future of engineering, and mindset](https://www.youtube.com/watch?v=7_kbBlaCQ9k)（线索里没有，搜到的） | Matt Palmer，2026-12-11，92:41 | 没有；官方逐字稿查不到 | **可以做**。章节里有金字塔第二版，但很长 |
 | [Why AI Agents Are Turning Into Bots](https://www.youtube.com/watch?v=wyM8cSv85hk) | Latent Space，2026-12-04，62:38 | 没有人工字幕；节目页有[官方逐字稿](https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/) | **可以做**。主要讲 Grok Bot，只挑评测技能那几段 |
 | [The Rise Of AI Coworkers](https://www.youtube.com/watch?v=y1-9yeYLJUo) | Y Combinator（Lightcone），2026-11-14，60:06 | 没有；官方逐字稿查不到 | 先不做。讲和 bot 共事，离 pstack 远 |
 | [Grok Bot Q&A with Lauren Tan](https://www.youtube.com/watch?v=doLKqG8TefU) | Matt Palmer，2026-11-20，86:32。线索写 11-13，可能是 X 直播的日期，没查到 | 有英文人工字幕 | 先不做。Grok Bot 产品问答 |
 | [We Built Grok Bot. Here Are Our 14 Best Bots](https://www.youtube.com/watch?v=xZ5TEaleUdg) | Peter Yang，2026-09-27，45:04 | 没有；[节目页](https://creatoreconomy.so/p/grok-bot-team-14-best-bots-peng-zheng-lauren-tan)的完整版要付费，有没有逐字稿查不到 | 先不做。讲 bot 用法 |
 | [Are Agents About to Replace Software Engineering?](https://www.youtube.com/watch?v=A63sedG-p5Q)（和 Roshan Sadanani） | MTS，2026-08-13，28:41 | 没有；官方逐字稿查不到 | 先不做。讲 Grok Bot 和模型 |
-| [How Cursor Turned AI Agents Into Better Engineers](https://maven.com/p/e23d9c/how-cursor-turned-ai-agents-into-better-engineers)（线索里的「Lauren Tan, xAI Grokbot」） | Maven 免费课，2026-08-12，页面写 60 分钟。YouTube 上的 [Cmoh-yR-usA](https://www.youtube.com/watch?v=Cmoh-yR-usA)、[ONeM6YDmvqA](https://www.youtube.com/watch?v=ONeM6YDmvqA)（都是 59:41）是别人转传 | 官方页有章节；逐字稿查不到 | **值得**。讲验证技能和功能地图，有 control-glass；链接只给 Maven |
-| [How a SpaceX AI Engineer Builds a Team of AI Agents](https://www.youtube.com/watch?v=7jeWwLvx0F0)（线索里的「Lauren Tan's Agent Team」） | Perfology，2026-09-26，55:04 | 没有 | **不做**。二次剪辑：自动字幕约九成和上面那节 Maven 课重合，标题也和内容不符 |
+| How Cursor Turned AI Agents Into Better Engineers（线索里的「Lauren Tan, xAI Grokbot」） | Maven 免费课，2026-08-12，页面写 60 分钟。YouTube 上的两份是别人转传，不给链接 | 逐字稿查不到 | **不做**。条款不许，见上面 Maven 一条 |
+| How a SpaceX AI Engineer Builds a Team of AI Agents（线索里的「Lauren Tan's Agent Team」） | Perfology，2026-09-26，55:04 | 没有 | **不做**。二次剪辑，不给链接：自动字幕约九成和上面那节 Maven 课重合，标题也和内容不符 |
 
-没有逐条看完这些视频。除样稿那条外，「值得做吗」是按标题、章节和简介判断的。
+标「已做」的四场，字幕全文读过。其余的「值得做吗」是按标题、章节和简介判断的。

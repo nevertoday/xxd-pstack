@@ -1,0 +1,93 @@
+---
+layout: ../../layouts/Talk.astro
+slug: syntax-interview
+time: 读 4 分钟
+tldr: 看完你会知道，额度有限时留下哪些做法，以及怎么用文件名管住 AI。
+description: 解读 poteto 在 Syntax 播客的访谈：普通订阅怎么用、AI 拿「你要小改动」当借口、哪种注释可以留、把边界写进文件名、形式化验证别太早上。每条要点附原视频时间点，对应到 pstack 的技能。
+video:
+  title: Poteto's secret to quality AI Code
+  url: https://www.youtube.com/watch?v=oUxt3qG3QvE
+  speaker: Lauren Tan（poteto，pstack 的作者），主持人 Scott Tolinski 和 CJ
+  channel: Syntax
+  date: 2026 年 12 月 16 日
+  length: 28 分 46 秒
+  transcript: https://syntax.fm/show/1064/stop-writing-markdown-for-your-ai/transcript
+  transcriptName: 节目的英文逐字稿
+  owner: 讲者和 Syntax
+---
+import Callout from "../../components/Callout.astro";
+import Term from "../../components/Term.astro";
+import Copy from "../../components/Copy.astro";
+
+## 讲了什么
+
+这是作者讲完 [All Code Is Slop](/talks/all-code-is-slop/) 当天的访谈。演讲讲过的不再重复，这里只写主持人追问出来的东西。
+
+## 额度有限，做法不用变
+
+- **作者也用过普通订阅。** 换工作中间那一个月，用的是每月 200 美元的套餐，只能省着用（[26:00](https://www.youtube.com/watch?v=oUxt3qG3QvE&t=1560s)）。
+- **省钱靠把检查写死。** 能用命令判断对错的，就不花 <Term k="token" /> 让 AI 想（[26:10](https://www.youtube.com/watch?v=oUxt3qG3QvE&t=1570s)）。
+- **<mark>要减的是同时开几个，流程照旧。</mark>** 作者说，如果离开公司自己干，会只留一两个项目同时跑（[26:31](https://www.youtube.com/watch?v=oUxt3qG3QvE&t=1591s)）。
+
+作者的口头禅是：
+
+> “when in doubt, you know, reach for determinism”（Lauren Tan，[Syntax 第 1064 期](https://syntax.fm/show/1064/stop-writing-markdown-for-your-ai/transcript)，[6:22](https://www.youtube.com/watch?v=oUxt3qG3QvE&t=382s)）
+
+意思是，拿不准时，选每次结果都一样的办法，比如类型检查和 lint。
+
+## 小心它拿你的话当借口
+
+- **「你说要小改动」。** AI 会承认有更彻底的修法，再用这句话选省事的那个（[8:50](https://www.youtube.com/watch?v=oUxt3qG3QvE&t=530s)）。
+- **借口写进注释，会传给下一个 AI。** 过时的、互相矛盾的说明越攒越多，AI 就越来越糊涂（[9:20](https://www.youtube.com/watch?v=oUxt3qG3QvE&t=560s)）。
+- **他们只留一种注释：带网址的。** 有网址，多半是在说别人家的问题，自己改不了（[9:56](https://www.youtube.com/watch?v=oUxt3qG3QvE&t=596s)）。
+- **说明文档还没有好办法。** 注释有固定格式，好拦。规则和技能是普通文字，只能靠评测把关。作者说这件事还没解决（[7:04](https://www.youtube.com/watch?v=oUxt3qG3QvE&t=424s)）。
+
+## 把边界写进文件名
+
+- **AI 不打开文件也看得到。** 文件名和路径里写明这段代码在哪里跑，lint 也能只看名字就拦（[14:48](https://www.youtube.com/watch?v=oUxt3qG3QvE&t=888s)）。
+- **例子：游戏里的 `.hot` 文件。** 作者的小游戏里，每一帧都要跑的代码用这个后缀。lint 禁止在里面申请内存，所以不会一卡一卡（[15:45](https://www.youtube.com/watch?v=oUxt3qG3QvE&t=945s)）。
+
+## 代码库就是记忆
+
+作者认为，专门的 AI 记忆系统还没有哪个做得够好（[4:02](https://www.youtube.com/watch?v=oUxt3qG3QvE&t=242s)）。类型写得严，就等于替你记住了规矩，不用每次再提醒（[4:43](https://www.youtube.com/watch?v=oUxt3qG3QvE&t=283s)）。
+
+## 形式化验证，别太早上
+
+- **先问规则本身对不对。** <Term k="形式化验证" />要另写一份规格，规格也可能写错（[11:10](https://www.youtube.com/watch?v=oUxt3qG3QvE&t=670s)）。
+- **产品还在摸索时先放着。** 想法没定就上，等于提前浇了水泥。等有了离不开的功能，再加（[11:54](https://www.youtube.com/watch?v=oUxt3qG3QvE&t=714s)）。
+- **难的是说清你要什么。** AI 写代码已经够好，卡点变成它懂不懂你的目标（[11:15](https://www.youtube.com/watch?v=oUxt3qG3QvE&t=675s)）。
+
+## 检查放在哪里跑
+
+AI 开得多，自己的电脑会先撑不住。作者改用云端的 AI，每个都有自己的机器（[2:38](https://www.youtube.com/watch?v=oUxt3qG3QvE&t=158s)）。PR 多了，自动检查的费用也会涨。作者在一个业余项目里试过不设自动检查，让 AI 合并前自己跑，效果不错（[3:19](https://www.youtube.com/watch?v=oUxt3qG3QvE&t=199s)）。这是个人项目的试验，团队项目别直接照搬。
+
+## 在 pstack 里怎么做
+
+- **省额度**：看[控制花费](/howto/cost/)。
+- **清掉找借口的注释**：[`/no-comments`](/skills/no-comments/)。
+- **给说明文档做评测和精简**：[`/no-prose`](/skills/no-prose/)。
+- **先对一遍你要什么**：[`/in-your-own-words`](/skills/in-your-own-words/)。
+- **判断该不该上形式化验证**：看[什么时候值得用](/howto/formal-verify/)。
+
+## 照抄这两段
+
+这两段是本站按访谈的思路改写的，不是作者的原话。
+
+<Copy id="talk-syntax-choice" title="本站改写：别让它替你选省事的" code="/poteto-mode 购物车数量偶尔会变成负数。先找到真正的原因，再告诉我：彻底的修法是什么，省事的修法是什么，各要改哪些文件。我选了你再动手。" />
+
+<Copy id="talk-syntax-suffix" title="本站改写：用文件名划边界" code="/poteto-mode 只能在后台跑的代码，文件名统一改成 .worker.ts 结尾。加一条 lint 规则：界面代码引用这种文件就报错。再故意写一处错误的引用，证明它拦得住，然后删掉。" />
+
+## 这些数字是作者自己报的
+
+我们没有独立核实。作者在节目里把主持人说的 2500 个 PR 更正为 3000 个（[0:47](https://www.youtube.com/watch?v=oUxt3qG3QvE&t=47s)）。作者也说，目标是高质量的 PR，不是数量（[1:44](https://www.youtube.com/watch?v=oUxt3qG3QvE&t=104s)）。
+
+<Callout type="warn" title="和现在的 pstack 不一样的地方（核对到 0.15.51）">
+<ul>
+<li>作者团队只留带网址的注释。<code>/no-comments</code> 还会留下许可证和公开 API 文档。</li>
+<li>云端 AI 是 Cursor 的功能。在 Claude Code 等工具里，<code>/swarm</code> 派出的帮手都在你自己的电脑上跑。</li>
+</ul>
+</Callout>
+
+## 这一篇没写什么
+
+新编程语言和证明工具那一大段（18:40–25:20）没有写，它离日常用 pstack 比较远。赞助内容和结尾闲聊也没写。Syntax 没有审过或认可这篇笔记。

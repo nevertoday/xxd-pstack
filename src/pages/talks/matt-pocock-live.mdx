@@ -1,0 +1,95 @@
+---
+layout: ../../layouts/Talk.astro
+slug: matt-pocock-live
+time: 读 5 分钟
+tldr: 看完你会知道，哪些事不该再由你转告 AI，以及 PR 多到看不完时怎么抽查。
+description: 解读 poteto 和 Matt Pocock 的直播：机械的活交给脚本、内循环和外循环、先记账再修、抽查代替逐个审、什么情况不能放手、从聊天记录里挖技能。每条要点附原视频时间点，对应到 pstack 的技能。
+video:
+  title: "LIVE: Poteto (creator of pstack) on shipping 1,000's of PR's a month at SpaceX"
+  url: https://www.youtube.com/watch?v=MN9dGgmLyso
+  speaker: Lauren Tan（poteto，pstack 的作者），主持人 Matt Pocock
+  channel: Matt Pocock
+  date: 2026 年 10 月 3 日
+  length: 65 分 36 秒
+  owner: 讲者和 Matt Pocock
+---
+import Callout from "../../components/Callout.astro";
+import Term from "../../components/Term.astro";
+import Copy from "../../components/Copy.astro";
+
+## 讲了什么
+
+Matt Pocock 看完作者的 [2500 个 PR 那一讲](/talks/shipping-2500-prs/)，拿着问题来追问。最有用的是后半场：活从哪来，PR 谁来看，什么时候不能放手。
+
+作者反复问自己的一句话是：
+
+> “where am I the bottleneck in this process?”（Lauren Tan，[38:04](https://www.youtube.com/watch?v=MN9dGgmLyso&t=2284s)）
+
+意思是，这件事卡在我身上的是哪一步。
+
+## 机械的活，别让 AI 每次重想
+
+- **先分清两种活。** 要判断的留给 AI，步骤固定的写成脚本（[21:18](https://www.youtube.com/watch?v=MN9dGgmLyso&t=1278s)）。
+- **不写成脚本，就会反复重造。** 早先每个 AI 验证时都现写一套工具，用完就扔，下一个再来一遍（[23:07](https://www.youtube.com/watch?v=MN9dGgmLyso&t=1387s)）。
+- **大批换写法也一样。** 能用脚本改的，不用让 AI 一处处改（[24:40](https://www.youtube.com/watch?v=MN9dGgmLyso&t=1480s)）。
+- **先看 AI 怎么失败，再定规矩。** Grok Bot 早期有八个上万行的大文件。拆开以后，改成一个功能一个文件夹（[31:34](https://www.youtube.com/watch?v=MN9dGgmLyso&t=1894s)）。
+
+## 别再当传话的人
+
+- **内循环是写代码，外循环是外面的消息。** 用户在聊天群、任务系统里报 bug，AI 看不到，就得靠你转告（[35:29](https://www.youtube.com/watch?v=MN9dGgmLyso&t=2129s)）。
+- **把两个循环接上。** 让 AI 自己盯着反馈频道，收到就去复现（[37:04](https://www.youtube.com/watch?v=MN9dGgmLyso&t=2224s)）。
+- **先确认 bug 还在。** 有的只是用户自己的环境问题，在最新代码上已经复现不出来（[37:32](https://www.youtube.com/watch?v=MN9dGgmLyso&t=2252s)）。
+- **一批反馈交给一个 AI 分派。** 一条反馈派一个，会重复干活。几条放在一起看，才看得出是同一个原因（[44:53](https://www.youtube.com/watch?v=MN9dGgmLyso&t=2693s)）。
+- **有些问题先别修，记下来。** 作者让 AI 找到坏写法就写进一份文件，隔几天一起看，常常是同一件事（[47:54](https://www.youtube.com/watch?v=MN9dGgmLyso&t=2874s)）。
+
+## PR 看不完，就抽查
+
+- **每天抽几个，仔细看。** 像质检员那样抽样，不用每个都看（[49:49](https://www.youtube.com/watch?v=MN9dGgmLyso&t=2989s)）。
+- **只错一次，可以放过。** 好几个 AI 走同一条捷径，就要改环境（[50:28](https://www.youtube.com/watch?v=MN9dGgmLyso&t=3028s)）。
+- **先验证再合并，人后看。** 每个 <Term k="PR" /> 都有几个 AI 真的去操作应用、找毛病、修好，再合并。作者早上看提交记录，有问题就撤回（[52:46](https://www.youtube.com/watch?v=MN9dGgmLyso&t=3166s)）。
+- **这样很费 <Term k="token" />。** 验证的 AI 可以减到一个（[53:29](https://www.youtube.com/watch?v=MN9dGgmLyso&t=3209s)）。
+- **第一晚很怕。** 作者说这一步要时间，不是装上 pstack 就能到（[51:22](https://www.youtube.com/watch?v=MN9dGgmLyso&t=3082s)、[54:25](https://www.youtube.com/watch?v=MN9dGgmLyso&t=3265s)）。
+
+## 什么时候不能放手
+
+Matt 问：合并以后撤不回来的改动怎么办，比如会丢数据的？作者说，要看结果能不能验证得很扎实。很难验证的领域，作者也没有答案（[56:29](https://www.youtube.com/watch?v=MN9dGgmLyso&t=3389s)–[57:39](https://www.youtube.com/watch?v=MN9dGgmLyso&t=3459s)）。
+
+<mark>会丢数据、撤不回来的改动，别让它自己合并。</mark>这一句是本站的建议。
+
+## 技能从你的聊天记录里来
+
+- **翻旧对话，找你反复纠正的地方。** 那是你真实的做事流程，比凭空想的准（[60:41](https://www.youtube.com/watch?v=MN9dGgmLyso&t=3641s)、[62:44](https://www.youtube.com/watch?v=MN9dGgmLyso&t=3764s)）。
+- **`/recall` 就是这么来的。** 作者每次开新对话，都要把上次的背景搬过来，后来做成了一个技能（[63:04](https://www.youtube.com/watch?v=MN9dGgmLyso&t=3784s)）。
+- **技能会越写越短。** 模型变强以后，具体命令可以删掉，留下步骤就够（[64:04](https://www.youtube.com/watch?v=MN9dGgmLyso&t=3844s)）。
+- **两家的技能可以混用。** 挑你信得过的，拼成自己的一套（[61:30](https://www.youtube.com/watch?v=MN9dGgmLyso&t=3690s)）。
+
+## 在 pstack 里怎么做
+
+- **找回上次的背景**：[`/recall`](/skills/recall/)。
+- **按你的习惯做一套技能**：[`/automate-me`](/skills/automate-me/)。
+- **坏写法先记账**：照抄的句子在[用过的人怎么说](/howto/field-notes/)。
+- **夜里自动干活**：看[放手让它跑](/guide/7-overnight/)，里面写了会合并和不合并两种做法。
+
+## 照抄这两段
+
+这两段是本站按对谈的思路改写的，不是作者的原话。
+
+<Copy id="talk-matt-triage" title="本站改写：一批反馈一起看" code="/poteto-mode 下面是这周的 8 条 bug 反馈。先不要修。逐条确认在 main 上还能不能复现，再看哪几条其实是同一个原因，按原因分组给我，每组附复现证据。" />
+
+<Copy id="talk-matt-mine" title="本站改写：找出你反复纠正的地方" code="/poteto-mode 翻我最近两周在这个项目里的对话，找出我反复纠正你的地方。每一种写清出现了几次，能不能做成 lint 规则或测试。先列清单，不要改代码。" />
+
+## 这些数字是作者自己报的
+
+我们没有独立核实。2500 个 PR 不等于 2500 个功能，作者说很多是清理代码（[46:04](https://www.youtube.com/watch?v=MN9dGgmLyso&t=2764s)）。
+
+<Callout type="warn" title="和现在的 pstack 不一样的地方（核对到 0.15.51）">
+<ul>
+<li>作者说的 full autopilot，在 pstack 里叫 Autopilot-full，会自动合并。想自己合，就用 Autopilot-stack。</li>
+<li><code>/recall</code> 现在不只翻你的对话，也看提交、issue 这些共享记录，默认只看最近 7 天。</li>
+<li>盯频道的 Grok Bot 和派活的 Cursor Projects 是另外的产品，pstack 不会自带。</li>
+</ul>
+</Callout>
+
+## 这一篇没写什么
+
+用词和语言的闲聊（8:00–10:30）、厨房的比喻（11:00–15:00）、TypeScript 类型（28:50–30:10）和 Bend 语言（57:50–59:00）没有写。想听就看原视频。

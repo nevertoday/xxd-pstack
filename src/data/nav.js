@@ -133,6 +133,9 @@ export const HOWTO = [
 export const TALKS_LABEL = "视频解读";
 export const TALKS = [
   { slug: "all-code-is-slop", title: "All Code Is Slop：先让 AI 很难写错，再放手", keywords: "poteto Lauren Tan 土豆姐 演讲 AI Engineer 信任金字塔 lint 验证" },
+  { slug: "shipping-2500-prs", title: "一个月 2500 个 PR：从盯着一个 AI 到放手", keywords: "poteto Lauren Tan 土豆姐 演讲 信任 米其林厨房 功能地图 园丁 Dune" },
+  { slug: "matt-pocock-live", title: "和 Matt Pocock 对谈：别再当传话的人", keywords: "poteto Lauren Tan 土豆姐 直播 内循环 外循环 抽查 自动合并 recall" },
+  { slug: "syntax-interview", title: "Syntax 访谈：额度有限，也能这样干", keywords: "poteto Lauren Tan 土豆姐 播客 注释 文件名 CI token 额度 形式化验证" },
 ];
 export const talkHref = (slug) => link(`/talks/${slug}/`);
 export const howtoHref = (slug, lang = "zh") => href(`/howto/${slug}/`, lang);
