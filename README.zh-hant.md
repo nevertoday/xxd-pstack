@@ -17,7 +17,7 @@
 ![技能](https://img.shields.io/badge/%E6%8A%80%E8%83%BD%E9%80%9F%E6%9F%A5-36_%E5%80%8B-D7B9C8?style=flat-square)
 ![How-to](https://img.shields.io/badge/How--to-22_%E7%AF%87-C9A97A?style=flat-square)
 ![Wiki](https://img.shields.io/badge/Wiki-20_%E6%A2%9D-9AA8C4?style=flat-square)
-![語言](https://img.shields.io/badge/%E8%AA%9E%E8%A8%80-10_%E7%A8%AE-9AA8C4?style=flat-square)
+![語言](https://img.shields.io/badge/%E8%AA%9E%E8%A8%80-11_%E7%A8%AE-9AA8C4?style=flat-square)
 ![工具](https://img.shields.io/badge/Claude_Code_·_Cursor_·_Codex_·_Antigravity-✓-8A9A8C?style=flat-square)
 
 </div>
