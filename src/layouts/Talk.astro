@@ -3,7 +3,7 @@
 import Site from "./Site.astro";
 import Feedback from "../components/Feedback.astro";
 import AskAgent from "../components/AskAgent.astro";
-import { TALKS, TALKS_LABEL, REPO } from "../data/nav.js";
+import { TALKS, TALKS_LABEL, talkHref, REPO } from "../data/nav.js";
 const { frontmatter, headings = [] } = Astro.props;
 const me = TALKS.find((x) => x.slug === frontmatter.slug);
 if (!me) throw new Error(`TALKS 里没有 ${frontmatter.slug}`);
@@ -21,12 +21,16 @@ const rights = `${REPO}/issues/new?title=${encodeURIComponent(`[更正 / 撤下]
     </div>
   </header>
   <article class="xxd-prose">
-    <p>原视频：<a href={video.url}>{video.title}</a>。讲者 {video.speaker}，{video.channel} 频道，{video.date}发布。想读原话，看<a href={video.transcript}>主办方的英文逐字稿</a>。</p>
-    <p>这是我们的学习笔记，不是官方内容，讲者和频道没有审过。时间点都能点，会跳到原视频那一秒。</p>
+    <p>原视频：<a href={video.url}>{video.title}</a>。讲者 {video.speaker}，{video.channel} 频道，{video.date}发布。{video.transcript && <>想读原话，看<a href={video.transcript}>{video.transcriptName}</a>。</>}</p>
+    <p>这是我们的学习笔记，不是官方内容，讲者和频道没有审过。{video.seek === false ? "原视频不能用链接跳到某一秒，请按写出的时间点自己拖过去。" : "时间点都能点，会跳到原视频那一秒。"}</p>
     <slot />
     <h2 id="rights">版权和更正</h2>
-    <p>演讲、画面和逐字稿的权利归讲者和 {video.channel}。这里只用自己的话写要点，不转载逐字稿和截图。你是权利人，想更正或撤下这一页，请<a href={rights}>在 GitHub 上告诉我们</a>。</p>
+    <p>演讲、画面和逐字稿的权利归{video.owner}。这里只用自己的话写要点，不转载逐字稿和截图。你是权利人，想更正或撤下这一页，请<a href={rights}>在 GitHub 上告诉我们</a>。</p>
   </article>
   <AskAgent title={me.title} tldr={frontmatter.tldr} />
   <Feedback page={`${TALKS_LABEL}：${me.title}`} />
+  <nav class="related" aria-label={`更多${TALKS_LABEL}`}>
+    <p class="related__title">更多{TALKS_LABEL}</p>
+    <ul>{TALKS.filter((x) => x !== me).map((x) => <li><a class="xxd-link" href={talkHref(x.slug)}>{x.title}</a></li>)}</ul>
+  </nav>
 </Site>

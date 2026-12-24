@@ -47,9 +47,10 @@ npm run build      # 输出到 dist/
 - **站点结构**只在 `src/data/nav.js` 改：主线 9 步（`STEPS`）、How-to 清单（`HOWTO`）、术语解释（`GLOSSARY`）、本站仓库地址（`REPO`）。How-to 新加一组，要给它一个 `id`（只用来对上另外 8 种语言的翻译）。
 - **主线教程**每一步是 `src/pages/guide/<n>-<slug>.mdx`，开头写 `layout: ../../layouts/Guide.astro` 和 `step: n`。
 - **How-to** 是 `src/pages/howto/<slug>.mdx`（`layout: ../../layouts/HowTo.astro`，`slug` 要和 `HOWTO` 里一致，`step` 是相关的主线步骤）。
-- **视频解读**（2026-12 加的样稿）是 `src/pages/talks/<slug>.mdx`（`layout: ../../layouts/Talk.astro`），清单在 `nav.js` 的 `TALKS`，候选视频在 `docs/sources/README.md`。
+- **视频解读**（2026-12 加的）是 `src/pages/talks/<slug>.mdx`（`layout: ../../layouts/Talk.astro`），清单在 `nav.js` 的 `TALKS`，候选视频在 `docs/sources/README.md`。
   - **只有简体中文**：`hasPage` 对 `/talks/` 只认中文，别的语言的侧栏、搜索、`hreflang` 都不出现它，语言菜单回到那种语言的首页；`l10n check` 也不查它。要翻译时先改这一处，再把它加进检查。
   - 必须依据字幕或逐字稿写，每条要点带 `&t=秒数s` 的链接，写完逐条对照。讲者的数字标明是自述，和当前 pstack 不一致的单独列出来。
+  - 动手前先查来源的条款，写进 `docs/sources/README.md`；条款不许的就不做。原视频不能用链接跳秒（比如 X），frontmatter 写 `seek: false`，时间点写成纯文字。
   - 不发逐字稿和整篇翻译，不放截图和封面。原话一次不超过一句，注明讲者和时间点。原视频信息和「版权和更正」由布局统一显示。
 - **技能速查**只改数据：`src/data/skills.js`（每个技能：一句话、什么时候用、名字的梗（`nick`，可选，只写名字真有来头的：字面意思、谐音、出处，一两句，好记也要准；它负责有趣，其余几栏负责准确，别把梗写进一句话里）、你会得到（`get`，跑完交回什么，照原文的输出那一节写，不编）、要点（`note`，可选，只写真要提醒的：费 token、要先装什么、会直接改代码或文件）、例句、要一起装的技能、谁来调用）。卡片和详情页页头都显示「你会得到」。页面是一组组卡片，上面能按名字、想做的事和「谁来调用」筛选（也搜例句和「用它和不用它」）。
 - **技能详情页**（`/skills/<名>/`）：页头卡片（一句话、什么时候用、能复制的例句），下面三个标签页一次只显示一块：**概览**（用它和不用它、文档每一节讲什么，点一节跳进全文）、**写法亮点**、**全文**（带「跳到」）。人话简介来自 `skills.js`；原文、中文译文、写法（`lessons`）和概览（`brief`）来自 `src/data/skill-docs/<名>.json`。
