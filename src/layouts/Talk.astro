@@ -21,7 +21,7 @@ const rights = `${REPO}/issues/new?title=${encodeURIComponent(`[更正 / 撤下]
     </div>
   </header>
   <article class="xxd-prose">
-    <p>原视频：<a href={video.url}>{video.title}</a>。讲者 {video.speaker}，{video.channel} 频道，{video.date}发布。{video.transcript && <>想读原话，看<a href={video.transcript}>{video.transcriptName}</a>。</>}</p>
+    <p>原视频：<a href={video.url}>{video.title}</a>。讲者 {video.speaker}，{video.from ?? `${video.channel} 频道`}，{video.date}发布。{video.transcript && <>想读原话，看<a href={video.transcript}>{video.transcriptName}</a>。</>}</p>
     <p>这是我们的学习笔记，不是官方内容，讲者和频道没有审过。{video.seek === false ? "原视频不能用链接跳到某一秒，请按写出的时间点自己拖过去。" : "时间点都能点，会跳到原视频那一秒。"}</p>
     <slot />
     <h2 id="rights">版权和更正</h2>
