@@ -17,7 +17,7 @@
 ![技能](https://img.shields.io/badge/技能速查-36_个-D7B9C8?style=flat-square)
 ![How-to](https://img.shields.io/badge/How--to-22_篇-C9A97A?style=flat-square)
 ![Wiki](https://img.shields.io/badge/Wiki-20_条-9AA8C4?style=flat-square)
-![语言](https://img.shields.io/badge/语言-10_种-9AA8C4?style=flat-square)
+![语言](https://img.shields.io/badge/语言-11_种-9AA8C4?style=flat-square)
 ![工具](https://img.shields.io/badge/Claude_Code_·_Cursor_·_Codex_·_Antigravity-✓-8A9A8C?style=flat-square)
 
 </div>

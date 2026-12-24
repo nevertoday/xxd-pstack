@@ -40,6 +40,7 @@
 npm install
 npm run dev        # http://localhost:4420
 npm run build      # 输出到 dist/
+npm run check:seo  # 构建后查 canonical、hreflang、站点地图（几秒）
 ```
 
 ## 怎么改
@@ -181,11 +182,18 @@ npm run build      # 输出到 dist/
 线上：<https://pstack.xiaoxiaodong.ai>　仓库：<https://github.com/nevertoday/xxd-pstack>（Cloudflare Workers 静态资源，2026-11-09 首次部署）。
 更新：`npm run release`（构建后 `wrangler deploy`，需要先 `npx wrangler login`），配置在 `wrangler.jsonc`。
 
+## 搜索引擎收录
+
+- 每页的 canonical 和 hreflang 在 `Site.astro` 的 `<head>` 里生成，哪种语言有这一页看 `nav.js` 的 `hasPage`。x-default 指英文版，没有英文版的页面指中文。
+- 不想收录的页面写 `<meta name="robots" content="noindex">`（现在只有各语言的 404）。`scripts/sitemap.mjs` 在构建最后把其余页面写进 `dist/sitemap.xml`，并在 `dist/robots.txt` 末尾加上 Sitemap 那一行。
+- `public/robots.txt` 是 Cloudflare 免费版在站点没有 robots.txt 时自动显示的那段内容信号说明，照抄过来的：它只解释含义，没有允许或禁止谁。要改 AI 使用策略是另一件事，由主人定。
+- 改了外壳、语言或加了新页面，构建后跑 `npm run check:seo`。
+
 ## README 插画和分享大图
 
 配色要干净通透：画布接近白（`#FAFAF8`，一圈 `#E9E7E4` 淡边），卡片纯白，线和次要文字用 UI Kit 的 `--line`、`--muted`，浅色块用去掉灰调的浅色（`build_assets.py` 顶部）。不要灰米色底和偏棕的阴影。
 
-README 顶部的三扇门（没写过代码 / 会写代码 / 想学写提示词）是 `assets/doors/<语言>-<1..3>.svg` 和 `-dark.svg`（GitHub 暗色时用后者，`<picture>` 切换），文字和量好的字宽在 `build_assets.py` 的 `DOORS`、`DOOR_TEXT_W` 里。样子和插画同一张纸：细线框、直角、顶上一条柔和色条，只有箭头隔几秒挪一下。改了文字要重新量字宽（Chrome 里 canvas 的 measureText）。卡片下面那行「免费 · 开源 · 10 种语言」写在 README 里，是文字。
+README 顶部的三扇门（没写过代码 / 会写代码 / 想学写提示词）是 `assets/doors/<语言>-<1..3>.svg` 和 `-dark.svg`（GitHub 暗色时用后者，`<picture>` 切换），文字和量好的字宽在 `build_assets.py` 的 `DOORS`、`DOOR_TEXT_W` 里。样子和插画同一张纸：细线框、直角、顶上一条柔和色条，只有箭头隔几秒挪一下。改了文字要重新量字宽（Chrome 里 canvas 的 measureText）。卡片下面那行「免费 · 开源 · 11 种语言」写在 README 里，是文字。
 
 `python3 tools/build_assets.py` 生成 `assets/*.svg`（README 插画、SVG 动画、分享图 `social.svg`）。分享图还要转成 PNG（用 Chrome 渲染，中文字体最准）：
 

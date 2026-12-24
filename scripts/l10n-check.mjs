@@ -17,7 +17,7 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { compile } from "@mdx-js/mdx";
-import { isFull, HOWTO_FLAT } from "../src/data/nav.js";
+import { isFull, HOWTO_FLAT, LANGS } from "../src/data/nav.js";
 import { LESSON_FIGS } from "../src/data/figs.js";
 import { L10N_DIR } from "../src/l10n/load.js";
 import { templates, zhTemplates, pageUnits, SHELLS } from "./l10n-units.mjs";
@@ -278,15 +278,21 @@ async function checkPage(R, rel) {
 }
 
 // ---------- 入口 ----------
-/** 10 份 README 的 How-to 徽章和列表行，数字要等于 nav.js 里的篇数（词的单复数、变格只能人看） */
-function readmeHowtoCounts() {
-  const want = HOWTO_FLAT.length, out = [];
-  for (const f of readdirSync(".").filter((f) => /^README(\.\w+)?\.md$/.test(f)).sort()) {
+/** README 里写语言数的说法，各语言一种 */
+const N_LANGS = /(\d+) ?(?:种语言|種語言|languages|言語|개 언어|idiomas|langues|Sprachen|язык|لغ)/;
+/** 每种语言一份 README。How-to 篇数、语言数要等于 nav.js 里的（词的单复数、变格只能人看） */
+function readmeCounts() {
+  const howto = HOWTO_FLAT.length, langs = LANGS.length, out = [];
+  const CHECKS = [ // 说的是什么、怎么找、应该有几处、应该是几
+    ["How-to 徽章", /badge\/How--to-(\d+)/, 1, howto], ["How-to 那一行", /\/howto\/\)\*\*[:：]\s*(\d+)/, 1, howto],
+    ["语言徽章", /badge\/(?!Wiki-)[^-]+-(\d+)[^-]*-9AA8C4/, 1, langs], ["正文里的语言数", N_LANGS, 3, langs],
+  ];
+  for (const f of readdirSync(".").filter((f) => /^README(\.[\w-]+)?\.md$/.test(f)).sort()) {
     const lines = readFileSync(f, "utf8").split("\n");
-    for (const [what, re] of [["徽章", /badge\/How--to-(\d+)/], ["How-to 那一行", /\/howto\/\)\*\*[:：]\s*(\d+)/]]) {
+    for (const [what, re, times, want] of CHECKS) {
       const hits = lines.flatMap((l, i) => { const m = l.match(re); return m ? [{ n: +m[1], line: i + 1 }] : []; });
-      if (hits.length !== 1) out.push(`${f}：找到 ${hits.length} 处 How-to ${what}，应该正好 1 处`);
-      for (const h of hits) if (h.n !== want) out.push(`${f}:${h.line}：How-to ${what}写的是 ${h.n} 篇，nav.js 里有 ${want} 篇`);
+      if (hits.length !== times) out.push(`${f}：找到 ${hits.length} 处${what}，应该正好 ${times} 处`);
+      for (const h of hits) if (h.n !== want) out.push(`${f}:${h.line}：${what}写的是 ${h.n}，nav.js 里是 ${want}`);
     }
   }
   return out;
@@ -300,7 +306,7 @@ export async function check(langs) {
   // src/l10n/en/ 是交给翻译的模板，要和源数据一致（改了中文 / 英文数据忘了 export，这里会说）
   const stale = Object.entries(tpl).filter(([u, v]) => { const p = join(L10N_DIR, "en", `${u}.json`); return !existsSync(p) || readFileSync(p, "utf8") !== JSON.stringify(v, null, 2) + "\n"; }).map(([u]) => u);
   if (stale.length) { bad++; console.log(`✗ 英文模板过期了（${stale.slice(0, 5).join("、")}${stale.length > 5 ? ` 等 ${stale.length} 个` : ""}）：跑 node scripts/l10n.mjs export`); }
-  const readmeErrors = readmeHowtoCounts();
+  const readmeErrors = readmeCounts();
   if (readmeErrors.length) { bad += readmeErrors.length; for (const e of readmeErrors) console.log(`✗ ${e}`); }
   for (const lang of langs) {
     const R = new Report(lang);
