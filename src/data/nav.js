@@ -41,10 +41,11 @@ export const fullLang = (lang) => (isFull(lang) ? lang : "en");
 /** 站内链接：部署在子路径时自动加前缀；非中文加 /<语言> */
 export const link = (path, lang = "zh") => `${BASE}${lang === "zh" ? "" : "/" + lang}${path}`;
 /**
- * 这种语言有没有这一页（path 不带语言前缀，如 /guide/1-install/）。中文、英文全都有；首页和新手入门每种语言都有；
+ * 这种语言有没有这一页（path 不带语言前缀，如 /guide/1-install/）。中文、英文全都有（视频解读除外，只有中文）；首页和新手入门每种语言都有；
  * 全站语言里，完整教程和 How-to 要 src/pages/<语言>/ 下有那篇 MDX（还没翻的那篇链到英文版），其余页面由数据生成，都有。
  */
 export const hasPage = (lang, path) => {
+  if (path.startsWith("/talks/")) return lang === "zh"; // 视频解读只有中文（见 TALKS）
   if (lang === "zh" || lang === "en") return true;
   if (path === "/" || path.startsWith("/start/")) return true;
   if (!isFull(lang) || /^\/404\/?$/.test(path)) return false;
@@ -128,6 +129,12 @@ export const HOWTO = [
     { slug: "field-notes", title: "用过的人怎么说：值得抄的用法和坑", en: { title: "What other users learned: tricks to copy, traps to skip" } },
   ]},
 ];
+// 视频解读：src/pages/talks/<slug>.mdx。目前只有简体中文，所以只在中文页的侧栏和搜索里出现，也不进翻译模板
+export const TALKS_LABEL = "视频解读";
+export const TALKS = [
+  { slug: "all-code-is-slop", title: "All Code Is Slop：先让 AI 很难写错，再放手", keywords: "poteto Lauren Tan 土豆姐 演讲 AI Engineer 信任金字塔 lint 验证" },
+];
+export const talkHref = (slug) => link(`/talks/${slug}/`);
 export const howtoHref = (slug, lang = "zh") => href(`/howto/${slug}/`, lang);
 export const wikiHref = (slug, lang = "zh") => href(`/wiki/${slug}/`, lang);
 

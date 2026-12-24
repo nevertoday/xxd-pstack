@@ -2,7 +2,7 @@
 // 外壳：顶栏（搜索、主题、语言、GitHub）、左侧导航（主线 8 步 + 栏目）、正文、右侧目录。界面全部用 xxd-ui-kit：
 // 顶栏 xxd-topbar、标志 xxd-logo、左侧 xxd-sidebar（How-to 分组是子菜单）、目录 xxd-toc（跟着滚动高亮）。
 // 中文在根路径，英文在 /en/ 下；语言看路径（langOf），界面文字在下面的 UI 里。
-import { LESSONS, lessonHref, STEPS, stepHref, HOWTO, HOWTO_FLAT, howtoHref, wikiHref, link, REPO, PSTACK, PSTACK_UPSTREAM, LANGS, langInfo, langOf, fullLang, isFull, hasPage, stripLang, langHref, t } from "../data/nav.js";
+import { LESSONS, lessonHref, STEPS, stepHref, HOWTO, HOWTO_FLAT, howtoHref, TALKS, TALKS_LABEL, talkHref, wikiHref, link, REPO, PSTACK, PSTACK_UPSTREAM, LANGS, langInfo, langOf, fullLang, isFull, hasPage, stripLang, langHref, t } from "../data/nav.js";
 import { ui } from "../data/ui.js";
 import { fmt } from "../l10n/load.js";
 import { wikiFor } from "../data/wiki.i18n.js";
@@ -59,6 +59,7 @@ const searchIndex = JSON.stringify([
   ...LESSONS.map((x) => ({ label: `${x.n}. ${t(x, "title", lang)}`, hint: L.hintLesson, keywords: t(x, "sum", lang), href: lessonHref(x, lang) })),
   ...STEPS.map((x) => ({ label: `${x.n}. ${t(x, "title", fl)}`, hint: L.hintMain, keywords: t(x, "sum", fl), href: stepHref(x, fl) })),
   ...HOWTO_FLAT.map((x) => ({ label: t(x, "title", fl), hint: `How-to · ${t(x.grp, "group", fl)}`, keywords: t(x.grp, "group", fl), href: howtoHref(x.slug, fl) })),
+  ...(lang === "zh" ? TALKS : []).map((x) => ({ label: x.title, hint: TALKS_LABEL, keywords: x.keywords, href: talkHref(x.slug) })),
   ...skillsFor(fl).flatMap((g) => g.items.map((x) => ({ label: `/${x.name}`, hint: `${L.hintSkill} · ${g.title}`, keywords: plain(`${x.zh} ${x.use}`), href: link(`/skills/${x.name}/`, fl) }))),
   ...wikiItems.map((x) => ({ label: x.title, hint: "Wiki", keywords: plain(x.one), href: wikiHref(x.slug, fl) })),
   ...faqGroups.flatMap((g) => g.items.map(([q, a], i) => ({ label: q, hint: `${L.hintFaq} · ${g.title}`, keywords: plain(a), href: link(`/faq/#${g.id}-${i + 1}`, fl) }))),
@@ -200,6 +201,14 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
                 </>
               );
             })}
+            {lang === "zh" && (
+              <>
+                <button class="xxd-sidebar__item site-nav__sub" type="button" aria-expanded={String(TALKS.some((x) => cur(talkHref(x.slug))))} data-sidebar-sub="site-nav-talks"><span>{TALKS_LABEL}</span></button>
+                <div class="xxd-sidebar__sub" id="site-nav-talks" hidden={!TALKS.some((x) => cur(talkHref(x.slug)))}>
+                  {TALKS.map((x) => <a class="xxd-sidebar__item" href={talkHref(x.slug)} aria-current={cur(talkHref(x.slug)) ? "page" : undefined}><span>{x.title}</span></a>)}
+                </div>
+              </>
+            )}
             <a class="xxd-sidebar__item" href={link("/wiki/", lang)} aria-current={cur(link("/wiki/", lang)) ? "page" : undefined}><span>{L.wiki}</span></a>
             <a class="xxd-sidebar__item site-nav__faq" href={link("/faq/", lang)} aria-current={cur(link("/faq/", lang)) ? "page" : undefined}><span>{L.faq}</span><span class="site-nav__ping" aria-hidden="true"></span></a>
           </section>

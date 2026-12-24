@@ -1,0 +1,32 @@
+---
+// 视频解读一篇：面包屑、标题、原视频信息、正文、版权说明。只有中文（见 nav.js 的 TALKS）
+import Site from "./Site.astro";
+import Feedback from "../components/Feedback.astro";
+import AskAgent from "../components/AskAgent.astro";
+import { TALKS, TALKS_LABEL, REPO } from "../data/nav.js";
+const { frontmatter, headings = [] } = Astro.props;
+const me = TALKS.find((x) => x.slug === frontmatter.slug);
+if (!me) throw new Error(`TALKS 里没有 ${frontmatter.slug}`);
+const { video } = frontmatter;
+const rights = `${REPO}/issues/new?title=${encodeURIComponent(`[更正 / 撤下] ${TALKS_LABEL}：${me.title}`)}`;
+---
+<Site title={me.title} description={frontmatter.description} headings={headings}>
+  <header class="step-head">
+    <ol class="xxd-breadcrumbs" data-size="sm"><li>{TALKS_LABEL}</li><li aria-current="page">{me.title}</li></ol>
+    <h1>{me.title}</h1>
+    <p class="page-tldr"><span class="page-tldr__label">一句话</span>{frontmatter.tldr}</p>
+    <div class="step-head__meta">
+      <span class="xxd-badge">{frontmatter.time}</span>
+      <span class="xxd-badge">原视频 {video.length}，英文</span>
+    </div>
+  </header>
+  <article class="xxd-prose">
+    <p>原视频：<a href={video.url}>{video.title}</a>。讲者 {video.speaker}，{video.channel} 频道，{video.date}发布。想读原话，看<a href={video.transcript}>主办方的英文逐字稿</a>。</p>
+    <p>这是我们的学习笔记，不是官方内容，讲者和频道没有审过。时间点都能点，会跳到原视频那一秒。</p>
+    <slot />
+    <h2 id="rights">版权和更正</h2>
+    <p>演讲、画面和逐字稿的权利归讲者和 {video.channel}。这里只用自己的话写要点，不转载逐字稿和截图。你是权利人，想更正或撤下这一页，请<a href={rights}>在 GitHub 上告诉我们</a>。</p>
+  </article>
+  <AskAgent title={me.title} tldr={frontmatter.tldr} />
+  <Feedback page={`${TALKS_LABEL}：${me.title}`} />
+</Site>

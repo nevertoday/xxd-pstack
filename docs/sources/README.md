@@ -60,7 +60,7 @@
 
 | 资料 | 地址 | 要点 |
 | --- | --- | --- |
-| 演讲 All Code Is Slop (Except Mine)，2026-11 | https://www.youtube.com/watch?v=O_zcc6Xl12g | 力气先花在代码和架构，再是 lint、类型、测试，再是运行时验证，规则文件最后；纠正写成确定的检查；大部分 token 花在验证；个人每月约 3000 个 PR，花了约半年 |
+| 演讲 All Code Is Slop (Except Mine)，2026-11（本站解读：`talks/all-code-is-slop`） | https://www.youtube.com/watch?v=O_zcc6Xl12g | 力气先花在代码和架构，再是 lint、类型、测试，再是运行时验证，规则文件最后；纠正写成确定的检查；大部分 token 花在验证；个人每月约 3000 个 PR，花了约半年 |
 | 和 Matt Pocock 的直播对谈，2026-10-02 | https://www.youtube.com/watch?v=MN9dGgmLyso | 机械的部分放进 CLI，AI 只做判断；坏模式先记进文件，过几天一起找共同原因；夜里放手，早上读提交记录，抽查而不是逐个审 |
 | Loops You Can Trust，2026-06-24 | https://x.com/poteto/article/2069824386283319343 | 验证是限制步骤；每一环都能叫停；复现要两次并录屏；第一份手做，再写脚本加检查；StyleX 迁移改成每天一个叶子组件 |
 | 「先从验证开始」帖子，2026-10-11 | https://x.com/poteto/status/2109436202554372476 | 先让 AI 能像用户一样跑自己的成果；好的证据比 diff 更容易审 |
@@ -107,3 +107,28 @@ https://x.com/meow2149/status/2131425675798270280 ，本地副本 `raw/meow-11-t
 另外用到的一条：用 `/create-formal-verification-skill` 给状态机建模、`/statechart` 画出最重要的用户流程（[2119521036660314339](https://x.com/poteto/status/2119521036660314339)），在 `howto/plan` 的「画图」一节。
 
 **和仓库不一致的地方。** 第 7 条作者说「会少用 `/interrogate`，可能删掉」。0.15.51 仍在用它，本站照仓库写，只在 `howto/review-branch` 的折叠项里讲作者的看法。下次同步 pstack 先看它还在不在。
+
+## 作者的公开演讲、播客视频清单（2026-12-23 核对）
+
+给「视频解读」栏目（`src/pages/talks/`）挑题用，只列资料，不写解读。标题、频道、日期、时长、字幕用 `yt-dlp` 读 YouTube 页面得到；日期是这个视频的上传日期，不一定是录制日期。线索来自 [Yeeooc3 的帖子](https://x.com/Yeeooc3/status/2135586195921084770)，只用来找视频。
+
+**授权。** 下面的 YouTube 视频都没有标 Creative Commons，`license` 字段为空，按 YouTube 标准许可、保留所有权利对待。除 AI Engineer 外，没有查各频道自己的条款。AI Engineer 的[服务条款](https://ai.engineer/tos)第 6 条写明：活动内容归主办方等权利人；未经书面同意，参加者不得分发，也不得为商业目的改编。所以只写自己的笔记并链回原处。
+
+「人工字幕」指上传者提供的字幕；写「没有」的，只有 YouTube 自动字幕。
+
+| 视频 | 频道、日期、时长 | 人工字幕 / 官方逐字稿 | 值得做吗 |
+| --- | --- | --- | --- |
+| [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g) | AI Engineer，2026-11-14，17:31 | 没有人工字幕；主办方有[逐字稿和幻灯片说明](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine) | **已做样稿** `talks/all-code-is-slop` |
+| [here's how i shipped 2,500 PRs last month to production](https://x.com/poteto/status/2102050467505430555) | 作者本人的 X，2026-09-21，38:02。YouTube 上的 [Z-jNqqIYGm4](https://www.youtube.com/watch?v=Z-jNqqIYGm4) 是别人转传 | 官方逐字稿查不到；转传版只有自动字幕 | **值得**。作者自己发的完整一讲，链接只给 X 原帖 |
+| [LIVE: Poteto (creator of pstack) on shipping 1,000's of PR's a month at SpaceX](https://www.youtube.com/watch?v=MN9dGgmLyso) | Matt Pocock，2026-10-03，65:36 | 没有；官方逐字稿查不到 | **值得**。`howto/field-notes` 已经引用过 |
+| [Poteto's secret to quality AI Code](https://www.youtube.com/watch?v=oUxt3qG3QvE)（线索里没有，搜到的） | Syntax，2026-12-16，28:46 | 有英文人工字幕；节目有[官方逐字稿](https://syntax.fm/show/1064/stop-writing-markdown-for-your-ai/transcript) | **值得**。短，文字资料最全；和样稿题目重合多，只写新增的 |
+| [Software factories, the future of engineering, and mindset](https://www.youtube.com/watch?v=7_kbBlaCQ9k)（线索里没有，搜到的） | Matt Palmer，2026-12-11，92:41 | 没有；官方逐字稿查不到 | **可以做**。章节里有金字塔第二版，但很长 |
+| [Why AI Agents Are Turning Into Bots](https://www.youtube.com/watch?v=wyM8cSv85hk) | Latent Space，2026-12-04，62:38 | 没有人工字幕；节目页有[官方逐字稿](https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/) | **可以做**。主要讲 Grok Bot，只挑评测技能那几段 |
+| [The Rise Of AI Coworkers](https://www.youtube.com/watch?v=y1-9yeYLJUo) | Y Combinator（Lightcone），2026-11-14，60:06 | 没有；官方逐字稿查不到 | 先不做。讲和 bot 共事，离 pstack 远 |
+| [Grok Bot Q&A with Lauren Tan](https://www.youtube.com/watch?v=doLKqG8TefU) | Matt Palmer，2026-11-20，86:32。线索写 11-13，可能是 X 直播的日期，没查到 | 有英文人工字幕 | 先不做。Grok Bot 产品问答 |
+| [We Built Grok Bot. Here Are Our 14 Best Bots](https://www.youtube.com/watch?v=xZ5TEaleUdg) | Peter Yang，2026-09-27，45:04 | 没有；[节目页](https://creatoreconomy.so/p/grok-bot-team-14-best-bots-peng-zheng-lauren-tan)的完整版要付费，有没有逐字稿查不到 | 先不做。讲 bot 用法 |
+| [Are Agents About to Replace Software Engineering?](https://www.youtube.com/watch?v=A63sedG-p5Q)（和 Roshan Sadanani） | MTS，2026-08-13，28:41 | 没有；官方逐字稿查不到 | 先不做。讲 Grok Bot 和模型 |
+| [How Cursor Turned AI Agents Into Better Engineers](https://maven.com/p/e23d9c/how-cursor-turned-ai-agents-into-better-engineers)（线索里的「Lauren Tan, xAI Grokbot」） | Maven 免费课，2026-08-12，页面写 60 分钟。YouTube 上的 [Cmoh-yR-usA](https://www.youtube.com/watch?v=Cmoh-yR-usA)、[ONeM6YDmvqA](https://www.youtube.com/watch?v=ONeM6YDmvqA)（都是 59:41）是别人转传 | 官方页有章节；逐字稿查不到 | **值得**。讲验证技能和功能地图，有 control-glass；链接只给 Maven |
+| [How a SpaceX AI Engineer Builds a Team of AI Agents](https://www.youtube.com/watch?v=7jeWwLvx0F0)（线索里的「Lauren Tan's Agent Team」） | Perfology，2026-09-26，55:04 | 没有 | **不做**。二次剪辑：自动字幕约九成和上面那节 Maven 课重合，标题也和内容不符 |
+
+没有逐条看完这些视频。除样稿那条外，「值得做吗」是按标题、章节和简介判断的。
